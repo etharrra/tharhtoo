@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TH monogram">
+  <rect width="64" height="64" rx="12" fill="#f5f0e8" />
+  <path d="M18 18h28v6H35v22h-7V24H18z" fill="#161311" />
+  <path d="M42 18h7v28h-7z" fill="#8b6b3f" />
+</svg>
