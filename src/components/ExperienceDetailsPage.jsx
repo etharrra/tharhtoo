@@ -1,0 +1,279 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import ContactSection from "./ContactSection.jsx";
+import { resumeExperienceDetails } from "../content.js";
+
+const detailNav = ["Home", "About", "Projects", "Contact"];
+
+function buildExperienceHash(number) {
+	return `#experience-details/${encodeURIComponent(number)}`;
+}
+
+function ExperienceDetailsNav() {
+	return (
+		<nav
+			className="experience-details-nav"
+			aria-label="Experience details navigation"
+		>
+			{detailNav.map((item) => (
+				<a key={item} href={`#${item.toLowerCase()}`}>
+					{item.toUpperCase()}
+				</a>
+			))}
+		</nav>
+	);
+}
+
+function ExperienceDetailsMobileHeader({ isMenuOpen, onToggle }) {
+	return (
+		<header className="experience-details-mobile-header">
+			<nav className="experience-details-mobile-nav" aria-label="Experience menu">
+				<a href="#home">THAR HTOO</a>
+				<button
+					aria-controls="experience-details-mobile-menu"
+					aria-expanded={isMenuOpen}
+					className="experience-details-mobile-menu-button"
+					onClick={onToggle}
+					type="button"
+				>
+					{isMenuOpen ? "CLOSE" : "MENU"}
+				</button>
+			</nav>
+
+			{isMenuOpen ? (
+				<div
+					className="experience-details-mobile-menu"
+					id="experience-details-mobile-menu"
+				>
+					{detailNav.map((item) => (
+						<a href={`#${item.toLowerCase()}`} key={item} onClick={onToggle}>
+							<span>{item.toUpperCase()}</span>
+							<span>-&gt;</span>
+						</a>
+					))}
+				</div>
+			) : null}
+
+			<div className="experience-details-mobile-rule" />
+		</header>
+	);
+}
+
+function ExperienceIndex({
+	activeNumber,
+	forwardedRef,
+	mobile = false,
+	roles,
+	onSelect,
+}) {
+	return (
+		<div
+			className={
+				mobile ? "experience-details-mobile-index" : "experience-details-index"
+			}
+			ref={forwardedRef}
+		>
+			{mobile ? (
+				<p className="experience-details-index-label">More experience</p>
+			) : null}
+			{roles.map((role) => {
+				const isActive = role.number === activeNumber;
+
+				return (
+					<button
+						className="experience-details-index-row"
+						data-active={isActive}
+						key={role.number}
+						onClick={() => onSelect(role.number)}
+						type="button"
+					>
+						{mobile ? (
+							<>
+								<span>{role.number}</span>
+								<div>
+									<p>{role.mobileCompany ?? role.company}</p>
+									<small>{role.mobileIndexMeta}</small>
+								</div>
+							</>
+						) : (
+							<>
+								<small>{role.period}</small>
+								<p>{role.company}</p>
+							</>
+						)}
+					</button>
+				);
+			})}
+		</div>
+	);
+}
+
+function ExperienceCase({ forwardedRef, mobile = false, role }) {
+	const overview = mobile ? role.mobileOverview ?? role.overview : role.overview;
+	const responsibilities = mobile
+		? role.mobileResponsibilities ?? role.responsibilities
+		: role.responsibilities;
+	const tools = mobile ? role.mobileTools ?? role.tools : role.tools;
+
+	return (
+		<article
+			className={
+				mobile ? "experience-details-mobile-case" : "experience-details-case"
+			}
+			ref={forwardedRef}
+		>
+			<div className="experience-details-case-header">
+				<p>{role.number}</p>
+				<div>
+					<h2>{role.title}</h2>
+					<p className="experience-details-case-meta">{role.meta}</p>
+				</div>
+			</div>
+
+			<div className="experience-details-case-block">
+				<p className="experience-details-case-label">OVERVIEW</p>
+				<p className="experience-details-overview">{overview}</p>
+			</div>
+
+			<div className="experience-details-case-block">
+				<p className="experience-details-case-label">RESPONSIBILITIES</p>
+				<ul className="experience-details-responsibilities">
+					{responsibilities.map((item) => (
+						<li key={item}>- {item}</li>
+					))}
+				</ul>
+			</div>
+
+			<div className="experience-details-case-block">
+				<p className="experience-details-case-label">TOOLS AND CONTEXT</p>
+				<p className="experience-details-tools">{tools}</p>
+			</div>
+		</article>
+	);
+}
+
+export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
+	const roles = useMemo(
+		() =>
+			resumeExperienceDetails.map((role) => ({
+				...role,
+				title: `${role.role} - ${role.company}`,
+			})),
+		[]
+	);
+	const firstRoleNumber = roles[0]?.number ?? "01";
+	const [activeNumber, setActiveNumber] = useState(
+		initialRoleNumber || firstRoleNumber
+	);
+	const [desktopHeight, setDesktopHeight] = useState(1240);
+	const [isMenuOpen, setIsMenuOpen] = useState(false);
+	const indexRef = useRef(null);
+	const caseRef = useRef(null);
+	const activeRole =
+		roles.find((role) => role.number === activeNumber) ?? roles[0];
+
+	useEffect(() => {
+		if (!initialRoleNumber) {
+			return;
+		}
+
+		setActiveNumber((current) =>
+			current === initialRoleNumber ? current : initialRoleNumber
+		);
+	}, [initialRoleNumber]);
+
+	useEffect(() => {
+		const measureLayout = () => {
+			const indexHeight = indexRef.current?.offsetHeight ?? 0;
+			const caseHeight = caseRef.current?.offsetHeight ?? 0;
+			const contentBottom = 560 + Math.max(indexHeight, caseHeight);
+			setDesktopHeight(Math.max(1240, contentBottom + 72));
+		};
+
+		measureLayout();
+		window.addEventListener("resize", measureLayout);
+		return () => window.removeEventListener("resize", measureLayout);
+	}, [activeRole]);
+
+	useEffect(() => {
+		if (!activeRole) {
+			return;
+		}
+
+		const nextHash = buildExperienceHash(activeRole.number);
+		if (window.location.hash !== nextHash) {
+			window.history.replaceState(null, "", nextHash);
+		}
+	}, [activeRole]);
+
+	return (
+		<>
+			<section
+				className="experience-details-page"
+				aria-labelledby="experience-details-title"
+			>
+				<div
+					className="experience-details-desktop"
+					style={{ minHeight: `${desktopHeight}px` }}
+				>
+					<a className="experience-details-brand" href="#home">
+						THAR HTOO / EXPERIENCE
+					</a>
+					<ExperienceDetailsNav />
+					<div className="experience-details-nav-rule" />
+
+					<p className="experience-details-label">
+						EXPERIENCE DETAILS / ROLE ARCHIVE
+					</p>
+					<h1 id="experience-details-title">
+						Role history with context, not just titles.
+					</h1>
+					<p className="experience-details-intro">
+						A detailed view of the teams, responsibilities, delivery habits,
+						infrastructure work, and backend systems behind the portfolio
+						timeline.
+					</p>
+					<div className="experience-details-content-rule" />
+
+					<ExperienceIndex
+						activeNumber={activeRole?.number}
+						forwardedRef={indexRef}
+						roles={roles}
+						onSelect={setActiveNumber}
+					/>
+					{activeRole ? (
+						<ExperienceCase forwardedRef={caseRef} role={activeRole} />
+					) : null}
+				</div>
+
+				<div className="experience-details-mobile">
+					<ExperienceDetailsMobileHeader
+						isMenuOpen={isMenuOpen}
+						onToggle={() => setIsMenuOpen((open) => !open)}
+					/>
+
+					<div className="experience-details-mobile-hero">
+						<p className="experience-details-label">EXPERIENCE DETAILS</p>
+						<h1>Role history with context.</h1>
+						<p>
+							A mobile archive of the teams, responsibilities, infrastructure
+							work, and backend delivery habits behind the timeline.
+						</p>
+					</div>
+
+					{activeRole ? <ExperienceCase mobile role={activeRole} /> : null}
+					<ExperienceIndex
+						mobile
+						activeNumber={activeRole?.number}
+						roles={roles}
+						onSelect={(roleNumber) => {
+							setActiveNumber(roleNumber);
+							setIsMenuOpen(false);
+						}}
+					/>
+				</div>
+			</section>
+
+			<ContactSection />
+		</>
+	);
+}

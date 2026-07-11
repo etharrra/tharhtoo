@@ -1,4 +1,135 @@
+import resumeMarkdown from "../my_resume.md?raw";
+
 const resumeHref = new URL("../my_resume.md", import.meta.url).href;
+
+function stripMarkdown(value) {
+  return value
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(/\[(.*?)\]\((.*?)\)/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function extractProjectField(block, label) {
+  const escapedLabel = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const regex = new RegExp(
+    `\\*\\*${escapedLabel}\\*\\*:\\s*([\\s\\S]*?)(?=\\n\\*\\*[A-Za-z][^\\n]*\\*\\*:|\\n\\[|$)`,
+    "i"
+  );
+  const match = block.match(regex);
+
+  return match ? stripMarkdown(match[1]) : "";
+}
+
+function splitIntoResponsibilities(value) {
+  return value
+    .split(/(?<=[.!?])\s+(?=[A-Z])/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function parseResumeProjects(markdown) {
+  const projectsSectionMatch = markdown.match(
+    /## Projects\s+([\s\S]*?)(?=\n## [^\n]+|$)/
+  );
+
+  if (!projectsSectionMatch) {
+    return [];
+  }
+
+  return projectsSectionMatch[1]
+    .split(/\n### /)
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+    .map((entry, index) => {
+      const normalizedEntry = entry.startsWith("### ")
+        ? entry.slice(4)
+        : entry;
+      const [rawTitleLine, ...rest] = normalizedEntry.split("\n");
+      const block = rest.join("\n").trim();
+      const roleText =
+        extractProjectField(block, "My Role") ||
+        extractProjectField(block, "Responsibilities");
+
+      return {
+        number: String(index + 1).padStart(2, "0"),
+        title: stripMarkdown(rawTitleLine),
+        objective: extractProjectField(block, "Objective"),
+        responsibilities: splitIntoResponsibilities(roleText),
+        technologies: extractProjectField(block, "Technologies"),
+      };
+    })
+    .filter((project) => project.title && project.objective);
+}
+
+function splitExperienceEntries(markdown) {
+  const sectionMatch = markdown.match(
+    /## Professional Experiences\s+([\s\S]*?)(?=\n## [^\n]+|$)/
+  );
+
+  if (!sectionMatch) {
+    return [];
+  }
+
+  return sectionMatch[1]
+    .split(/\n### /)
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+    .map((entry) => (entry.startsWith("### ") ? entry.slice(4) : entry));
+}
+
+function extractBulletItems(block) {
+  return block
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith("* "))
+    .map((line) => stripMarkdown(line.replace(/^\*\s+/, "")));
+}
+
+function extractRoleTitle(rawTitle) {
+  const match = rawTitle.match(/^(.*?)\s+at\s+/i);
+  return match ? stripMarkdown(match[1]) : stripMarkdown(rawTitle);
+}
+
+function extractCompany(rawTitle) {
+  const match = rawTitle.match(/\s+at\s+(.*)$/i);
+  return match ? stripMarkdown(match[1]) : stripMarkdown(rawTitle);
+}
+
+function summarizeTools(responsibilities) {
+  const joined = responsibilities.join(" ");
+  const toolMatches = joined.match(/\b(Laravel|Filament|Node\.js|PHP|JavaScript|MySQL|Redis|AWS|Bitbucket|Jira|Taiga|PrestaShop|Roach PHP|Google App Script|Excel VBA|Shell scripting|Debian)\b/gi) ?? [];
+  const uniqueTools = [...new Set(toolMatches.map((item) => item.trim()))];
+
+  return uniqueTools.join(", ");
+}
+
+function parseResumeExperience(markdown) {
+  return splitExperienceEntries(markdown).map((entry, index) => {
+    const lines = entry.split("\n").map((line) => line.trim()).filter(Boolean);
+    const rawTitle = lines[0] ?? "";
+    const period = lines[1] ?? "";
+    const responsibilities = extractBulletItems(entry);
+    const summary = responsibilities[0] ?? "";
+
+    return {
+      number: String(index + 1).padStart(2, "0"),
+      company: extractCompany(rawTitle),
+      role: extractRoleTitle(rawTitle),
+      period: stripMarkdown(period),
+      summary,
+      meta: stripMarkdown(period),
+      overview: summary,
+      responsibilities,
+      tools: summarizeTools(responsibilities) || "Backend development, collaboration, delivery",
+      mobileIndexMeta: `${extractRoleTitle(rawTitle)} | ${stripMarkdown(period)}`,
+    };
+  });
+}
+
+export const resumeProjectDetails = parseResumeProjects(resumeMarkdown);
+export const resumeExperienceDetails = parseResumeExperience(resumeMarkdown);
 
 export const portfolioContent = {
   hero: {
@@ -68,36 +199,7 @@ export const portfolioContent = {
       "Practical delivery with teams"
     ]
   },
-  experience: [
-    {
-      company: "High Ground",
-      role: "Backend Developer",
-      period: "June 2025 - Present",
-      summary:
-        "Build and maintain Laravel and Filament backends, admin panels, APIs, and testing workflows in a Scrum environment."
-    },
-    {
-      company: "Pixels Magic Asia",
-      role: "Backend Developer",
-      period: "December 2023 - May 2025 (Full-time), June 2025 - Present (Part-time)",
-      summary:
-        "Delivered CMS platforms, automations, and AWS-hosted systems across client projects for global brands."
-    },
-    {
-      company: "MySkinRecipes",
-      role: "Web Developer",
-      period: "February 2023 - December 2023",
-      summary:
-        "Built e-commerce modules, automation workflows, and performance and security improvements for a PrestaShop platform."
-    },
-    {
-      company: "Brain Myanmar Co., Ltd",
-      role: "Web Developer",
-      period: "June 2020 - February 2023",
-      summary:
-        "Worked across PHP, JavaScript, Google App Script, and VBA to build features, documentation, and process improvements."
-    }
-  ],
+  experience: parseResumeExperience(resumeMarkdown),
   skills: [
     {
       group: "Backend Systems",

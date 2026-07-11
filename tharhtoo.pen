@@ -16,7 +16,8 @@
         {
           "type": "frame",
           "id": "R5Mr5",
-          "name": "Hero",
+          "name": "Hero Section",
+          "reusable": true,
           "clip": true,
           "width": "fill_container",
           "height": 920,
@@ -7424,5 +7425,5 @@
       "value": "#40546A"
     }
   },
-  "fileToken": "1712f4bc-a206-45f5-aacd-ed3b0d3afc52"
+  "fileToken": "2c577b53-062b-47ed-908c-4f8bfb853ba9"
 }
