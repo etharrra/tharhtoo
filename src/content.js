@@ -29,6 +29,43 @@ function splitIntoResponsibilities(value) {
     .filter(Boolean);
 }
 
+function splitNarrative(value) {
+  return value
+    .split(/(?<=[.!?])\s+/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function createProjectId(title, fallbackIndex) {
+  const knownIds = {
+    "Streaming Service Backend for Korean Meditech Company": "streaming-service-backend",
+    "iPad Analytics CMS for US Pharmacy Company": "ipad-analytics-cms",
+    "MySkinRecipes E-commerce Platform Migration": "myskinrecipes-migration",
+    "CSV Upload Project (1 Million Records)": "csv-upload-project",
+    "CMS for the Broadcasting Corporation": "broadcasting-cms",
+    "Automated Log Data Processing and Integration System": "log-processing-system",
+    "Web Scraping Project: Extracting Data from Multiple Websites": "web-scraping-project",
+    "My Online Invitation Wedding Invitation": "wedding-invitation-site",
+    "Generating JSON for the Irodori Website and App": "irodori-json-generator",
+    "Souvenir Map of Japan": "souvenir-map-japan",
+    "Japan 47 Prefectures Game: An Interactive Experience": "japan-47-prefectures-game",
+  };
+  const generatedId = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  if (knownIds[title]) {
+    return knownIds[title];
+  }
+
+  if (generatedId) {
+    return generatedId;
+  }
+
+  return `project-${fallbackIndex + 1}`;
+}
+
 function parseResumeProjects(markdown) {
   const projectsSectionMatch = markdown.match(
     /## Projects\s+([\s\S]*?)(?=\n## [^\n]+|$)/
@@ -53,6 +90,7 @@ function parseResumeProjects(markdown) {
         extractProjectField(block, "Responsibilities");
 
       return {
+        id: createProjectId(stripMarkdown(rawTitleLine), index),
         number: String(index + 1).padStart(2, "0"),
         title: stripMarkdown(rawTitleLine),
         objective: extractProjectField(block, "Objective"),
@@ -130,7 +168,11 @@ function parseResumeExperience(markdown) {
 
 export const resumeProjectDetails = parseResumeProjects(resumeMarkdown);
 export const resumeExperienceDetails = parseResumeExperience(resumeMarkdown);
-
+export const featuredProjectIds = {
+  streamingServiceBackend: "streaming-service-backend",
+  ipadAnalyticsCms: "ipad-analytics-cms",
+  broadcastingCms: "broadcasting-cms",
+};
 export const portfolioContent = {
   hero: {
     name: "Thar Htoo",

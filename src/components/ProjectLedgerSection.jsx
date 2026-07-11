@@ -1,5 +1,8 @@
+import { featuredProjectIds } from "../content.js";
+
 const projectLedger = [
 	{
+		id: featuredProjectIds.streamingServiceBackend,
 		client: "Korean Meditech Company",
 		title: "Streaming Service Backend",
 		summary:
@@ -9,6 +12,7 @@ const projectLedger = [
 		tone: "bronze"
 	},
 	{
+		id: featuredProjectIds.ipadAnalyticsCms,
 		client: "US Pharmacy Company",
 		title: "iPad Analytics CMS",
 		summary:
@@ -18,11 +22,12 @@ const projectLedger = [
 		tone: "slate"
 	},
 	{
+		id: featuredProjectIds.broadcastingCms,
 		client: "Broadcasting Corporation",
 		title: "Broadcasting CMS",
 		summary:
 			"S3-backed publishing, role-aware APIs, scheduled workflows, and content operations for editorial teams.",
-		stack: "Laravel / S3 / REST APIs / Jobs",
+		stack: "Go / Gin / PostgreSQL / AWS S3",
 		highlights: ["S3 publishing", "role-aware APIs", "scheduled content"],
 		tone: "bronze"
 	}
@@ -45,7 +50,7 @@ function ProjectLedgerRow({ project, index }) {
 	const displayIndex = String(index + 1).padStart(2, "0");
 
 	return (
-		<a className="project-row" href={`#project-details/${displayIndex}`}>
+		<a className="project-row" href={`/project-details/${project.id}`}>
 			<div className="project-index-block">
 				<p className={`project-index project-index-${project.tone}`}>
 					{displayIndex}
@@ -67,7 +72,7 @@ function ProjectLedgerCard({ project, index }) {
 	const displayIndex = String(index + 1).padStart(2, "0");
 
 	return (
-		<a className="project-card" href={`#project-details/${displayIndex}`}>
+		<a className="project-card" href={`/project-details/${project.id}`}>
 			<div className="project-card-topline">
 				<p className={`project-index project-index-${project.tone}`}>
 					{displayIndex}
@@ -93,7 +98,9 @@ export default function ProjectLedgerSection() {
 						the work.
 						<br />
 						<br />
-						<a href="#project-details">VIEW PROJECT DETAILS -&gt;</a>
+						<a href={`/project-details/${featuredProjectIds.streamingServiceBackend}`}>
+							VIEW PROJECT DETAILS -&gt;
+						</a>
 					</p>
 				</header>
 
@@ -114,7 +121,9 @@ export default function ProjectLedgerSection() {
 				<p className="project-mobile-note">
 					The same proof-first structure adapted for mobile scanning.
 					<br />
-					<a href="#project-details">VIEW PROJECT DETAILS -&gt;</a>
+					<a href={`/project-details/${featuredProjectIds.streamingServiceBackend}`}>
+						VIEW PROJECT DETAILS -&gt;
+					</a>
 				</p>
 
 				<div className="project-card-list">

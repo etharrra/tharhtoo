@@ -35,7 +35,7 @@ const experienceRoles = [
 
 function ExperienceRow({ role }) {
 	return (
-		<a className="experience-row" href={`#experience-details/${role.number}`}>
+		<a className="experience-row" href={`/experience-details/${role.number}`}>
 			<p className="experience-dates">{role.dates}</p>
 			<h3>{role.company}</h3>
 			<p className="experience-role-title">{role.title}</p>
@@ -46,7 +46,7 @@ function ExperienceRow({ role }) {
 
 function ExperienceCard({ role }) {
 	return (
-		<a className="experience-card" href={`#experience-details/${role.number}`}>
+		<a className="experience-card" href={`/experience-details/${role.number}`}>
 			<p className="experience-dates">{role.dates}</p>
 			<div className="experience-card-heading">
 				<h3>{role.company}</h3>
@@ -72,7 +72,7 @@ export default function ExperienceSection() {
 						the work.
 						<br />
 						<br />
-						<a href="#experience-details">VIEW EXPERIENCE DETAILS -&gt;</a>
+						<a href="/experience-details/01">VIEW EXPERIENCE DETAILS -&gt;</a>
 					</p>
 				</header>
 
@@ -89,7 +89,7 @@ export default function ExperienceSection() {
 					Career context with the useful parts kept visible: role, dates,
 					company, and the kind of backend work delivered.
 				</p>
-				<a className="experience-mobile-link" href="#experience-details">
+				<a className="experience-mobile-link" href="/experience-details/01">
 					VIEW EXPERIENCE DETAILS -&gt;
 				</a>
 

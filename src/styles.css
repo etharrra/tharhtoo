@@ -291,6 +291,15 @@ a {
 	font-size: 12px;
 	letter-spacing: 0.7px;
 	line-height: 1.3;
+	transition: border-color 180ms ease, background-color 180ms ease,
+		transform 180ms ease, color 180ms ease;
+}
+
+.hero-meta span:hover {
+	border-color: var(--portfolio-bronze);
+	background: #f7f1e8;
+	color: #7b5f3d;
+	transform: translateY(-1px);
 }
 
 .hero-links {
@@ -314,6 +323,12 @@ a {
 	font-size: 12px;
 	letter-spacing: 1px;
 	line-height: 1.3;
+	transition: color 180ms ease, transform 180ms ease;
+}
+
+.hero-link:hover {
+	color: var(--portfolio-bronze);
+	transform: translateX(4px);
 }
 
 .hero-link span:last-child {
@@ -1123,6 +1138,8 @@ a {
 	color: var(--portfolio-bg);
 	font-family: var(--portfolio-mono);
 	text-transform: uppercase;
+	transition: color 180ms ease, border-color 180ms ease, transform 180ms ease,
+		background-color 180ms ease;
 }
 
 .contact-desktop .contact-link-row {
@@ -1135,6 +1152,12 @@ a {
 .contact-link-row span:last-child {
 	color: #cfa16c;
 	letter-spacing: 0;
+}
+
+.contact-link-row:hover {
+	border-color: #cfa16c;
+	color: #f4e8d6;
+	transform: translateX(4px);
 }
 
 .contact-desktop .contact-link-row span:last-child {

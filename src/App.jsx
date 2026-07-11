@@ -11,32 +11,62 @@ import ProjectDetailsPage from "./components/ProjectDetailsPage.jsx";
 import ExperienceDetailsPage from "./components/ExperienceDetailsPage.jsx";
 
 const navItems = ["Projects", "About", "Experience", "Contact"];
-const detailPrefixes = ["#project-details", "#experience-details"];
 const mobileMetaRows = [
 	(heroMeta) => heroMeta[0],
 	(heroMeta) =>
 		`${heroMeta[1]} / ${heroMeta[2]} / ${heroMeta[3]} / ${heroMeta[4]}`
 ];
 
-function parseDetailHash(hash) {
-	const [route, selectedId = ""] = hash.split("/");
-	return { route, selectedId: decodeURIComponent(selectedId) };
+function readLocation() {
+	return {
+		pathname: window.location.pathname || "/",
+		hash: window.location.hash || "#home",
+	};
+}
+
+function parseDetailPath(pathname) {
+	const segments = pathname.split("/").filter(Boolean);
+
+	if (segments[0] === "project-details") {
+		return {
+			route: "project-details",
+			selectedId: decodeURIComponent(segments[1] ?? ""),
+		};
+	}
+
+	if (segments[0] === "experience-details") {
+		return {
+			route: "experience-details",
+			selectedId: decodeURIComponent(segments[1] ?? ""),
+		};
+	}
+
+	return {
+		route: "home",
+		selectedId: "",
+	};
 }
 
 export default function App() {
 	const { hero } = portfolioContent;
 	const mobileMeta = mobileMetaRows.map((formatRow) => formatRow(hero.meta));
-	const [hash, setHash] = useState(() => window.location.hash || "#home");
-	const { route, selectedId } = parseDetailHash(hash);
+	const [locationState, setLocationState] = useState(readLocation);
+	const { pathname, hash } = locationState;
+	const { route, selectedId } = parseDetailPath(pathname);
 
 	useEffect(() => {
-		const handleHashChange = () => setHash(window.location.hash || "#home");
-		window.addEventListener("hashchange", handleHashChange);
-		return () => window.removeEventListener("hashchange", handleHashChange);
+		const handleLocationChange = () => setLocationState(readLocation());
+		window.addEventListener("popstate", handleLocationChange);
+		window.addEventListener("hashchange", handleLocationChange);
+
+		return () => {
+			window.removeEventListener("popstate", handleLocationChange);
+			window.removeEventListener("hashchange", handleLocationChange);
+		};
 	}, []);
 
 	useEffect(() => {
-		if (detailPrefixes.includes(route)) {
+		if (route !== "home") {
 			window.scrollTo({ top: 0, left: 0, behavior: "auto" });
 			return;
 		}
@@ -57,7 +87,7 @@ export default function App() {
 		return () => cancelAnimationFrame(frame);
 	}, [hash, route]);
 
-	if (route === "#project-details") {
+	if (route === "project-details") {
 		return (
 			<main className="app">
 				<ProjectDetailsPage initialProjectNumber={selectedId} />
@@ -65,7 +95,7 @@ export default function App() {
 		);
 	}
 
-	if (route === "#experience-details") {
+	if (route === "experience-details") {
 		return (
 			<main className="app">
 				<ExperienceDetailsPage initialRoleNumber={selectedId} />

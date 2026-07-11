@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 function getNavHref(item) {
-	return `#${item.toLowerCase()}`;
+	return `/#${item.toLowerCase()}`;
 }
 
 export default function HeroMobileSection({ hero, mobileMeta, navItems = [] }) {
@@ -10,7 +10,7 @@ export default function HeroMobileSection({ hero, mobileMeta, navItems = [] }) {
 	return (
 		<section className="hero-mobile" id="home" aria-labelledby="hero-mobile-title">
 			<nav className="hero-mobile-nav" aria-label="Mobile identity">
-				<a className="hero-mobile-wordmark" href="#home">
+				<a className="hero-mobile-wordmark" href="/#home">
 					THAR HTOO
 				</a>
 				<button

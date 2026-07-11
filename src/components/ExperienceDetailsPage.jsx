@@ -2,10 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import ContactSection from "./ContactSection.jsx";
 import { resumeExperienceDetails } from "../content.js";
 
-const detailNav = ["Home", "About", "Projects", "Contact"];
+const detailNav = ["Home", "About", "Projects", "Experience", "Contact"];
 
 function buildExperienceHash(number) {
-	return `#experience-details/${encodeURIComponent(number)}`;
+	return `/experience-details/${encodeURIComponent(number)}`;
 }
 
 function ExperienceDetailsNav() {
@@ -15,7 +15,7 @@ function ExperienceDetailsNav() {
 			aria-label="Experience details navigation"
 		>
 			{detailNav.map((item) => (
-				<a key={item} href={`#${item.toLowerCase()}`}>
+				<a key={item} href={`/#${item.toLowerCase()}`}>
 					{item.toUpperCase()}
 				</a>
 			))}
@@ -27,7 +27,7 @@ function ExperienceDetailsMobileHeader({ isMenuOpen, onToggle }) {
 	return (
 		<header className="experience-details-mobile-header">
 			<nav className="experience-details-mobile-nav" aria-label="Experience menu">
-				<a href="#home">THAR HTOO</a>
+				<a href="/#home">THAR HTOO</a>
 				<button
 					aria-controls="experience-details-mobile-menu"
 					aria-expanded={isMenuOpen}
@@ -45,7 +45,7 @@ function ExperienceDetailsMobileHeader({ isMenuOpen, onToggle }) {
 					id="experience-details-mobile-menu"
 				>
 					{detailNav.map((item) => (
-						<a href={`#${item.toLowerCase()}`} key={item} onClick={onToggle}>
+						<a href={`/#${item.toLowerCase()}`} key={item} onClick={onToggle}>
 							<span>{item.toUpperCase()}</span>
 							<span>-&gt;</span>
 						</a>
@@ -199,9 +199,9 @@ export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
 			return;
 		}
 
-		const nextHash = buildExperienceHash(activeRole.number);
-		if (window.location.hash !== nextHash) {
-			window.history.replaceState(null, "", nextHash);
+		const nextPath = buildExperienceHash(activeRole.number);
+		if (window.location.pathname !== nextPath) {
+			window.history.replaceState(null, "", nextPath);
 		}
 	}, [activeRole]);
 
@@ -215,7 +215,7 @@ export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
 					className="experience-details-desktop"
 					style={{ minHeight: `${desktopHeight}px` }}
 				>
-					<a className="experience-details-brand" href="#home">
+					<a className="experience-details-brand" href="/#home">
 						THAR HTOO / EXPERIENCE
 					</a>
 					<ExperienceDetailsNav />

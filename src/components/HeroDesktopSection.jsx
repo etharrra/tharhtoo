@@ -31,12 +31,12 @@ export default function HeroDesktopSection({ hero, navItems }) {
 				aria-label="Primary navigation"
 				data-scrolled={isScrolled}
 			>
-				<a className="hero-wordmark" href="#home">
+				<a className="hero-wordmark" href="/#home">
 					THAR HTOO / BACKEND
 				</a>
 				<div className="hero-nav-links">
 					{navItems.map((item) => (
-						<a key={item} href={`#${item.toLowerCase()}`}>
+						<a key={item} href={`/#${item.toLowerCase()}`}>
 							{item.toUpperCase()}
 						</a>
 					))}

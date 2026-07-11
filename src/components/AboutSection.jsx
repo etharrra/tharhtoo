@@ -1,6 +1,6 @@
 const aboutProfile = {
-	label: "About Variation B / Profile Dossier",
-	mobileLabel: "About Me / Profile Dossier",
+	label: "About / Backend Profile",
+	mobileLabel: "About / Backend Profile",
 	heading: "Backend-focused, Product-aware, Data-heavy.",
 	intro:
 		"I build the server-side systems that make product ideas usable: APIs, imports, authentication, background jobs, reporting flows, deployment paths, and operational scripts.",

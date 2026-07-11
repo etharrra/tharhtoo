@@ -64,7 +64,7 @@ export default function SkillsSection() {
 		<section className="skills-section" id="skills" aria-labelledby="skills-title">
 			<div className="skills-desktop">
 				<div className="skills-copy">
-					<p className="skills-label">SKILLS VARIATION B / SYSTEMS CONSOLE</p>
+					<p className="skills-label">SKILLS / PRODUCTION TOOLKIT</p>
 					<h2 id="skills-title">A backend toolkit with real production range.</h2>
 					<SkillsConsole className="skills-console" />
 				</div>
@@ -77,7 +77,7 @@ export default function SkillsSection() {
 			</div>
 
 			<div className="skills-mobile">
-				<p className="skills-label">SKILLS / SYSTEMS CONSOLE</p>
+				<p className="skills-label">SKILLS / PRODUCTION TOOLKIT</p>
 				<h2>A backend toolkit with real production range.</h2>
 				<SkillsConsole className="skills-mobile-console" />
 				<div className="skills-mobile-groups">

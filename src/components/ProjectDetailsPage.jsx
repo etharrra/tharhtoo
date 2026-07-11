@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 import ContactSection from "./ContactSection.jsx";
-import { resumeProjectDetails } from "../content.js";
+import { resumeProjectDetails, featuredProjectIds } from "../content.js";
 
-const detailNav = ["Home", "About", "Experience", "Contact"];
+const detailNav = ["Home", "About", "Projects", "Experience", "Contact"];
 
-function buildProjectHash(number) {
-	return `#project-details/${encodeURIComponent(number)}`;
+function buildProjectPath(projectId) {
+	return `/project-details/${encodeURIComponent(projectId)}`;
 }
 
 function ProjectDetailsNav() {
 	return (
 		<nav className="project-details-nav" aria-label="Project details navigation">
 			{detailNav.map((item) => (
-				<a key={item} href={`#${item.toLowerCase()}`}>
+				<a key={item} href={`/#${item.toLowerCase()}`}>
 					{item.toUpperCase()}
 				</a>
 			))}
@@ -24,7 +24,7 @@ function ProjectDetailsMobileHeader({ isMenuOpen, onToggle }) {
 	return (
 		<header className="project-details-mobile-header">
 			<nav className="project-details-mobile-nav" aria-label="Project menu">
-				<a href="#home">THAR HTOO</a>
+				<a href="/#home">THAR HTOO</a>
 				<button
 					aria-controls="project-details-mobile-menu"
 					aria-expanded={isMenuOpen}
@@ -42,7 +42,7 @@ function ProjectDetailsMobileHeader({ isMenuOpen, onToggle }) {
 					id="project-details-mobile-menu"
 				>
 					{detailNav.map((item) => (
-						<a href={`#${item.toLowerCase()}`} key={item} onClick={onToggle}>
+						<a href={`/#${item.toLowerCase()}`} key={item} onClick={onToggle}>
 							<span>{item.toUpperCase()}</span>
 							<span>-&gt;</span>
 						</a>
@@ -55,18 +55,18 @@ function ProjectDetailsMobileHeader({ isMenuOpen, onToggle }) {
 	);
 }
 
-function ProjectIndex({ mobile = false, projects, activeProjectNumber, onSelect }) {
+function ProjectIndex({ mobile = false, projects, activeProjectId, onSelect }) {
 	return (
 		<div className={mobile ? "project-details-mobile-index" : "project-details-index"}>
 			{mobile ? <p className="project-details-index-label">More projects</p> : null}
 			{projects.map((project) => {
-				const isActive = project.number === activeProjectNumber;
+				const isActive = project.id === activeProjectId;
 				return (
 					<button
 						className="project-details-index-row"
 						data-active={isActive}
-						key={project.number}
-						onClick={() => onSelect(project.number)}
+						key={project.id}
+						onClick={() => onSelect(project.id)}
 						type="button"
 					>
 						<span>{project.number}</span>
@@ -110,20 +110,22 @@ function CaseStudy({ project, mobile = false }) {
 
 export default function ProjectDetailsPage({ initialProjectNumber = "" }) {
 	const projects = useMemo(() => resumeProjectDetails, []);
-	const firstProjectNumber = projects[0]?.number ?? "01";
-	const [activeProjectNumber, setActiveProjectNumber] = useState(
-		initialProjectNumber || firstProjectNumber
+	const fallbackProjectId =
+		initialProjectNumber || featuredProjectIds.streamingServiceBackend;
+	const firstProjectId = projects[0]?.id ?? fallbackProjectId;
+	const [activeProjectId, setActiveProjectId] = useState(
+		fallbackProjectId || firstProjectId
 	);
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const activeProject =
-		projects.find((project) => project.number === activeProjectNumber) ?? projects[0];
+		projects.find((project) => project.id === activeProjectId) ?? projects[0];
 
 	useEffect(() => {
 		if (!initialProjectNumber) {
 			return;
 		}
 
-		setActiveProjectNumber((current) =>
+		setActiveProjectId((current) =>
 			current === initialProjectNumber ? current : initialProjectNumber
 		);
 	}, [initialProjectNumber]);
@@ -133,9 +135,9 @@ export default function ProjectDetailsPage({ initialProjectNumber = "" }) {
 			return;
 		}
 
-		const nextHash = buildProjectHash(activeProject.number);
-		if (window.location.hash !== nextHash) {
-			window.history.replaceState(null, "", nextHash);
+		const nextPath = buildProjectPath(activeProject.id);
+		if (window.location.pathname !== nextPath) {
+			window.history.replaceState(null, "", nextPath);
 		}
 	}, [activeProject]);
 
@@ -146,7 +148,7 @@ export default function ProjectDetailsPage({ initialProjectNumber = "" }) {
 				aria-labelledby="project-details-title"
 			>
 				<div className="project-details-desktop">
-					<a className="project-details-brand" href="#home">
+					<a className="project-details-brand" href="/#home">
 						THAR HTOO / PROJECTS
 					</a>
 					<ProjectDetailsNav />
@@ -167,8 +169,8 @@ export default function ProjectDetailsPage({ initialProjectNumber = "" }) {
 
 					<ProjectIndex
 						projects={projects}
-						activeProjectNumber={activeProject?.number}
-						onSelect={setActiveProjectNumber}
+						activeProjectId={activeProject?.id}
+						onSelect={setActiveProjectId}
 					/>
 					{activeProject ? <CaseStudy project={activeProject} /> : null}
 				</div>
@@ -193,9 +195,9 @@ export default function ProjectDetailsPage({ initialProjectNumber = "" }) {
 					<ProjectIndex
 						mobile
 						projects={projects}
-						activeProjectNumber={activeProject?.number}
-						onSelect={(projectNumber) => {
-							setActiveProjectNumber(projectNumber);
+						activeProjectId={activeProject?.id}
+						onSelect={(projectId) => {
+							setActiveProjectId(projectId);
 							setIsMenuOpen(false);
 						}}
 					/>
