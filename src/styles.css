@@ -498,7 +498,9 @@ a {
 
 .project-ledger-desktop {
 	position: relative;
+	width: min(100%, 1440px);
 	height: 940px;
+	margin: 0 auto;
 	padding: 77px 96px 0;
 }
 
@@ -690,7 +692,9 @@ a {
 
 .about-desktop {
 	position: relative;
+	width: min(100%, 1440px);
 	height: 650px;
+	margin: 0 auto;
 	overflow: hidden;
 }
 
@@ -723,6 +727,14 @@ a {
 	font-family: var(--portfolio-heading);
 	font-weight: 400;
 	letter-spacing: 0;
+}
+
+.about-heading-lock {
+	white-space: nowrap;
+}
+
+.about-heading-line {
+	display: inline;
 }
 
 .about-copy h2 {
@@ -825,7 +837,9 @@ a {
 }
 
 .experience-desktop {
+	width: min(100%, 1440px);
 	height: 780px;
+	margin: 0 auto;
 	padding: 84px 96px 0;
 }
 
@@ -933,7 +947,9 @@ a {
 
 .skills-desktop {
 	position: relative;
+	width: min(100%, 1440px);
 	height: 600px;
+	margin: 0 auto;
 	overflow: hidden;
 }
 
@@ -1081,7 +1097,7 @@ a {
 
 .contact-desktop .contact-label {
 	position: absolute;
-	left: 96px;
+	left: max(96px, calc((100vw - 1248px) / 2));
 	top: 86px;
 }
 
@@ -1096,7 +1112,7 @@ a {
 
 .contact-desktop h2 {
 	position: absolute;
-	left: 92px;
+	left: max(92px, calc((100vw - 1256px) / 2));
 	top: 146px;
 	width: 940px;
 	font-size: 86px;
@@ -1110,7 +1126,7 @@ a {
 
 .contact-desktop .contact-closing {
 	position: absolute;
-	left: 96px;
+	left: max(96px, calc((100vw - 1248px) / 2));
 	top: 390px;
 	width: 646px;
 	font-size: 20px;
@@ -1173,7 +1189,7 @@ a {
 
 .contact-desktop .contact-footer {
 	position: absolute;
-	left: 96px;
+	left: max(96px, calc((100vw - 1248px) / 2));
 	top: 568px;
 	font-size: 11px;
 	line-height: 1.3;
@@ -1696,7 +1712,7 @@ a {
 
 	.hero-mobile {
 		display: block;
-		min-height: 100vh;
+		min-height: 0;
 	}
 
 	.project-ledger {
@@ -1818,6 +1834,10 @@ a {
 		margin-top: 18px;
 		font-size: 34px;
 		line-height: 0.98;
+	}
+
+	.about-mobile .about-heading-line {
+		display: block;
 	}
 
 	.about-mobile-intro {

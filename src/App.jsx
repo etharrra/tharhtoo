@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { portfolioContent } from "./content.js";
-import HeroDesktopSection from "./components/HeroDesktopSection.jsx";
-import HeroMobileSection from "./components/HeroMobileSection.jsx";
+import HeroSection from "./components/HeroSection.jsx";
 import ProjectLedgerSection from "./components/ProjectLedgerSection.jsx";
 import AboutSection from "./components/AboutSection.jsx";
 import ExperienceSection from "./components/ExperienceSection.jsx";
@@ -105,8 +104,7 @@ export default function App() {
 
 	return (
 		<main className="app">
-			<HeroDesktopSection hero={hero} navItems={navItems} />
-			<HeroMobileSection hero={hero} mobileMeta={mobileMeta} navItems={navItems} />
+			<HeroSection hero={hero} mobileMeta={mobileMeta} navItems={navItems} />
 			<ProjectLedgerSection />
 			<AboutSection />
 			<ExperienceSection />

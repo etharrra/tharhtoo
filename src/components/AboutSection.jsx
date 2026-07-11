@@ -49,13 +49,24 @@ function EducationItems({ items, className }) {
 	);
 }
 
+function AboutHeading({ id }) {
+
+	return (
+		<h2 id={id}>
+			<span className="about-heading-line">Backend-focused,</span>{" "}
+			<span className="about-heading-line about-heading-lock">Product-aware,</span>{" "}
+			<span className="about-heading-line about-heading-lock">Data-heavy.</span>
+		</h2>
+	);
+}
+
 export default function AboutSection() {
 	return (
 		<section className="about-section" id="about" aria-labelledby="about-title">
 			<div className="about-desktop">
 				<div className="about-copy">
 					<p className="about-label">{aboutProfile.label.toUpperCase()}</p>
-					<h2 id="about-title">{aboutProfile.heading}</h2>
+					<AboutHeading id="about-title" />
 					<p>{aboutProfile.intro}</p>
 				</div>
 
@@ -68,7 +79,7 @@ export default function AboutSection() {
 
 			<div className="about-mobile">
 				<p className="about-label">{aboutProfile.mobileLabel.toUpperCase()}</p>
-				<h2>{aboutProfile.heading}</h2>
+				<AboutHeading />
 				<p className="about-mobile-intro">{aboutProfile.intro}</p>
 
 				<DossierRows
