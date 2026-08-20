@@ -38,12 +38,12 @@ function splitNarrative(value) {
 
 function createProjectId(title, fallbackIndex) {
   const knownIds = {
+    "Signature Fitout — AI-Assisted Fitout Estimation and Quotation Platform": "signature-fitout-ai-quotation-platform",
     "Streaming Service Backend for Korean Meditech Company": "streaming-service-backend",
+    "Aidely (Receipt Scanner SaaS)": "aidely-receipt-scanner-saas",
+    "Scalable CSV Ingestion and Processing Platform": "scalable-csv-ingestion-and-processing-platform",
     "iPad Analytics CMS for US Pharmacy Company": "ipad-analytics-cms",
     "MySkinRecipes E-commerce Platform Migration": "myskinrecipes-migration",
-    "CSV Upload Project (1 Million Records)": "csv-upload-project",
-    "CMS for the Broadcasting Corporation": "broadcasting-cms",
-    "Automated Log Data Processing and Integration System": "log-processing-system",
     "Web Scraping Project: Extracting Data from Multiple Websites": "web-scraping-project",
     "My Online Invitation Wedding Invitation": "wedding-invitation-site",
     "Generating JSON for the Irodori Website and App": "irodori-json-generator",
@@ -169,18 +169,21 @@ function parseResumeExperience(markdown) {
 export const resumeProjectDetails = parseResumeProjects(resumeMarkdown);
 export const resumeExperienceDetails = parseResumeExperience(resumeMarkdown);
 export const featuredProjectIds = {
-  streamingServiceBackend: "streaming-service-backend",
-  ipadAnalyticsCms: "ipad-analytics-cms",
-  broadcastingCms: "broadcasting-cms",
+	signatureFitout: "signature-fitout-ai-quotation-platform",
+	streamingServiceBackend: "streaming-service-backend",
+	aidely: "aidely-receipt-scanner-saas",
+	scalableCsvIngestion: "scalable-csv-ingestion-and-processing-platform",
+	ipadAnalyticsCms: "ipad-analytics-cms",
 };
 export const portfolioContent = {
   hero: {
     name: "Thar Htoo",
     role: "Backend Developer",
-    lead: "I build reliable systems for streaming, analytics, and data-heavy products with Laravel, Node.js, and AWS.",
+    lead: "I build production APIs, data-intensive workflows, and business applications with Laravel, Node.js, Python, Go, and AWS.",
+    mobileLead: "Production APIs, AI-assisted workflows, integrations, and data-heavy systems that stay practical as products grow.",
     intro:
-      "Backend-focused developer with 5+ years of experience building APIs, admin systems, ingestion pipelines, and real-time infrastructure. I care about systems that stay understandable as they grow.",
-    meta: ["Bangkok, Thailand", "5+ years", "Laravel", "Node.js", "AWS"],
+      "Backend developer with 5+ years of experience designing and delivering production APIs, data-intensive workflows, and business applications. I focus on maintainable systems, reliable integrations, and clear business outcomes.",
+    meta: ["Bangkok, Thailand", "5+ years"],
     links: [
       { label: "Email", href: "mailto:iterdare.2977@gmail.com" },
       { label: "GitHub", href: "https://github.com/etharrra" },
@@ -188,9 +191,16 @@ export const portfolioContent = {
       { label: "Resume", href: resumeHref }
     ]
   },
-  projects: [
-    {
-      title: "Streaming Service Backend for Korean Meditech Company",
+	projects: [
+	    {
+	      title: "Signature Fitout — AI-Assisted Fitout Estimation and Quotation Platform",
+	      mission: "Coordinate document analysis, scope extraction, quantity calculation, pricing, validation, and quotation drafting for fitout projects.",
+	      role: "Improved the multi-stage workflow, page-aware ingestion, Livewire agent workspace, chat UI, audit views, currency handling, and human-in-the-loop clarification gates.",
+	      stack: ["Laravel 13", "Livewire 4", "Python", "FastAPI", "PostgreSQL", "OpenRouter"],
+	      highlights: ["agent workflow", "source-grounded ingestion", "quotation delivery"]
+	    },
+	    {
+	      title: "Streaming Service Backend for Korean Meditech Company",
       mission:
         "Build a scalable API backend for host-client streaming, device validation, and usage analytics.",
       role:
@@ -202,7 +212,14 @@ export const portfolioContent = {
         "Built APIs consumed by multiple client apps and the streaming server."
       ]
     },
-    {
+	    {
+	      title: "Aidely (Receipt Scanner SaaS)",
+	      mission: "Build a receipt-scanning SaaS that combines OCR, AI parsing, Google Drive, and Google Sheets integrations.",
+	      role: "Owned Google and Stripe integrations, receipt history, duplicate detection, usage limits, billing workflows, and deployment pipelines.",
+	      stack: ["Next.js 16", "TypeScript", "Prisma", "MySQL", "Google APIs", "Stripe"],
+	      highlights: ["OCR and AI parsing", "Google integrations", "billing workflows"]
+	    },
+	    {
       title: "iPad Analytics CMS for US Pharmacy Company",
       mission:
         "Build a Laravel Filament CMS and analytics backend for a data-heavy internal iPad application.",
@@ -215,19 +232,6 @@ export const portfolioContent = {
         "Added progress and error feedback through Filament and Laravel Reverb."
       ]
     },
-    {
-      title: "CMS for the Broadcasting Corporation",
-      mission:
-        "Develop a secure CMS for content management, ZIP handling, and file publishing workflows.",
-      role:
-        "Built core backend capabilities including auth, file workflows, CLI support, and automation.",
-      stack: ["Go", "Gin", "PostgreSQL", "JWT", "AWS S3"],
-      highlights: [
-        "Designed secure JWT-based access to the CMS.",
-        "Implemented S3 upload and download workflows for ZIP assets.",
-        "Automated publishing and maintenance tasks with cron and CLI tooling."
-      ]
-    }
   ],
   about: {
     paragraphs: [
@@ -245,11 +249,11 @@ export const portfolioContent = {
   skills: [
     {
       group: "Backend Systems",
-      items: ["Laravel", "Node.js", "PHP", "REST APIs", "GraphQL", "WebSockets"]
+      items: ["Laravel", "Node.js", "PHP", "Python", "FastAPI", "Go", "REST APIs", "GraphQL", "WebSockets"]
     },
     {
       group: "Data and Infrastructure",
-      items: ["MySQL", "Redis", "PostgreSQL", "MongoDB", "AWS", "Cron", "Queues"]
+      items: ["MySQL", "Redis", "PostgreSQL", "MongoDB", "AWS", "Stripe", "Google APIs", "Cron", "Queues"]
     },
     {
       group: "Delivery and Quality",

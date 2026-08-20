@@ -12,9 +12,16 @@ import ExperienceDetailsPage from "./components/ExperienceDetailsPage.jsx";
 const navItems = ["Projects", "About", "Experience", "Contact"];
 const mobileMetaRows = [
 	(heroMeta) => heroMeta[0],
-	(heroMeta) =>
-		`${heroMeta[1]} / ${heroMeta[2]} / ${heroMeta[3]} / ${heroMeta[4]}`
+	(heroMeta) => heroMeta.slice(1).filter(Boolean).join(" / ")
 ];
+
+function readDesktopScale() {
+	if (window.innerWidth < 768 || window.innerWidth >= 1440) {
+		return 1;
+	}
+
+	return window.innerWidth / 1440;
+}
 
 function readLocation() {
 	return {
@@ -50,8 +57,16 @@ export default function App() {
 	const { hero } = portfolioContent;
 	const mobileMeta = mobileMetaRows.map((formatRow) => formatRow(hero.meta));
 	const [locationState, setLocationState] = useState(readLocation);
+	const [desktopScale, setDesktopScale] = useState(readDesktopScale);
 	const { pathname, hash } = locationState;
 	const { route, selectedId } = parseDetailPath(pathname);
+
+	useEffect(() => {
+		const updateDesktopScale = () => setDesktopScale(readDesktopScale());
+		window.addEventListener("resize", updateDesktopScale, { passive: true });
+
+		return () => window.removeEventListener("resize", updateDesktopScale);
+	}, []);
 
 	useEffect(() => {
 		const handleLocationChange = () => setLocationState(readLocation());
@@ -88,7 +103,7 @@ export default function App() {
 
 	if (route === "project-details") {
 		return (
-			<main className="app">
+			<main className="app" style={{ "--desktop-scale": desktopScale }}>
 				<ProjectDetailsPage initialProjectNumber={selectedId} />
 			</main>
 		);
@@ -96,14 +111,14 @@ export default function App() {
 
 	if (route === "experience-details") {
 		return (
-			<main className="app">
+			<main className="app" style={{ "--desktop-scale": desktopScale }}>
 				<ExperienceDetailsPage initialRoleNumber={selectedId} />
 			</main>
 		);
 	}
 
 	return (
-		<main className="app">
+		<main className="app" style={{ "--desktop-scale": desktopScale }}>
 			<HeroSection hero={hero} mobileMeta={mobileMeta} navItems={navItems} />
 			<ProjectLedgerSection />
 			<AboutSection />

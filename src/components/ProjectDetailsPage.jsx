@@ -111,7 +111,7 @@ function CaseStudy({ project, mobile = false }) {
 export default function ProjectDetailsPage({ initialProjectNumber = "" }) {
 	const projects = useMemo(() => resumeProjectDetails, []);
 	const fallbackProjectId =
-		initialProjectNumber || featuredProjectIds.streamingServiceBackend;
+		initialProjectNumber || featuredProjectIds.signatureFitout;
 	const firstProjectId = projects[0]?.id ?? fallbackProjectId;
 	const [activeProjectId, setActiveProjectId] = useState(
 		fallbackProjectId || firstProjectId

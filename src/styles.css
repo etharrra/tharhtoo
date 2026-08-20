@@ -3,7 +3,7 @@
 :root {
 	--portfolio-bg: #fcfaf7;
 	--portfolio-ink: #11100d;
-	--portfolio-muted: #6f695f;
+	--portfolio-muted: #625b52;
 	--portfolio-bronze: #9a6a33;
 	--portfolio-line: #d8d0c4;
 	--portfolio-fine-line: #e7ded2;
@@ -40,6 +40,12 @@ body {
 a {
 	color: inherit;
 	text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid var(--portfolio-bronze);
+	outline-offset: 4px;
 }
 
 .app {
@@ -463,14 +469,44 @@ a {
 	line-height: 1.35;
 }
 
+.hero-mobile-cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: nowrap;
+	white-space: nowrap;
+	width: 100%;
+	min-height: 42px;
+	margin-top: 18px;
+	padding: 0 12px;
+	border: 1px solid var(--portfolio-ink);
+	background: var(--portfolio-ink);
+	color: var(--portfolio-bg);
+	font-family: var(--portfolio-mono);
+	font-size: 11px;
+	letter-spacing: 1px;
+	transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.hero-mobile-cta:hover {
+	background: var(--portfolio-bronze);
+	border-color: var(--portfolio-bronze);
+	transform: translateY(-1px);
+}
+
+.hero-mobile-cta > span,
+.experience-mobile-link > span {
+	flex: 0 0 auto;
+}
+
 .hero-mobile-portrait {
 	margin-top: 22px;
 	width: 100%;
 	aspect-ratio: 346 / 220;
 	border: 1px solid #d8cabc;
-	background:
-		linear-gradient(rgba(247, 241, 232, 0.1), rgba(247, 241, 232, 0.1)),
-		url("/th_profile.webp") center 36% / cover no-repeat;
+	object-fit: cover;
+	object-position: center 36%;
+	filter: grayscale(1) contrast(0.9);
 }
 
 .hero-mobile-meta {
@@ -489,6 +525,13 @@ a {
 	font-size: 11px;
 	line-height: 1.3;
 	letter-spacing: 0.5px;
+	transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.hero-mobile-meta-row:hover {
+	border-color: var(--portfolio-bronze);
+	background: #f7f1e8;
+	transform: translateX(3px);
 }
 
 .project-ledger {
@@ -562,6 +605,14 @@ a {
 	transform: translateY(-1px);
 }
 
+.project-ledger-header a:active,
+.project-mobile-note a:active,
+.experience-header a:active,
+.experience-mobile-link:active,
+.hero-mobile-cta:active {
+	transform: translateY(1px);
+}
+
 .project-ledger-table {
 	margin-top: 59px;
 	border-top: 1px solid var(--portfolio-line);
@@ -581,7 +632,6 @@ a {
 
 .project-row:hover {
 	background: rgba(207, 161, 108, 0.08);
-	transform: translateX(4px);
 }
 
 .project-index-block {
@@ -639,6 +689,19 @@ a {
 	color: var(--portfolio-muted);
 	font-size: 15px;
 	line-height: 1.45;
+}
+
+.project-summary-block {
+	width: 372px;
+}
+
+.project-outcome {
+	width: 372px;
+	margin: 8px 0 0;
+	color: var(--portfolio-ink);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
 }
 
 .project-stack-box {
@@ -764,7 +827,7 @@ a {
 	grid-template-columns: 140px 1fr;
 	align-items: center;
 	gap: 22px;
-	height: 60px;
+	min-height: 60px;
 	border-bottom: 1px solid var(--portfolio-line);
 }
 
@@ -874,6 +937,7 @@ a {
 
 .experience-header a {
 	display: inline-flex;
+	white-space: nowrap;
 }
 
 .experience-timeline {
@@ -895,7 +959,6 @@ a {
 
 .experience-row:hover {
 	background: rgba(207, 161, 108, 0.08);
-	transform: translateX(4px);
 }
 
 .experience-dates {
@@ -1174,6 +1237,15 @@ a {
 	border-color: #cfa16c;
 	color: #f4e8d6;
 	transform: translateX(4px);
+}
+
+.contact-link-row[data-primary="true"] {
+	color: #f4e8d6;
+	font-weight: 500;
+}
+
+.contact-link-row[data-primary="true"] span:last-child {
+	color: #e4b477;
 }
 
 .contact-desktop .contact-link-row span:last-child {
@@ -1705,7 +1777,7 @@ a {
 	display: none;
 }
 
-@media (max-width: 1179px) {
+@media (max-width: 767px) {
 	.hero-desktop {
 		display: none;
 	}
@@ -1758,8 +1830,8 @@ a {
 		margin-top: 18px;
 	}
 
-	.project-card {
-		min-height: 280px;
+.project-card {
+	min-height: 0;
 		padding: 0 0 18px;
 		border-bottom: 1px solid var(--portfolio-line);
 		color: inherit;
@@ -1801,6 +1873,17 @@ a {
 		line-height: 1.42;
 	}
 
+	.project-card .project-summary-block {
+		width: 100%;
+	}
+
+	.project-card .project-outcome {
+		width: 100%;
+		margin-top: 7px;
+		font-size: 12px;
+		line-height: 1.38;
+	}
+
 	.project-stack-mobile {
 		margin-top: 10px;
 	}
@@ -1818,10 +1901,10 @@ a {
 		display: none;
 	}
 
-	.about-mobile {
-		display: block;
-		min-height: 750px;
-		padding: 38px 22px;
+.about-mobile {
+	display: block;
+	min-height: 0;
+	padding: 38px 22px 54px;
 	}
 
 	.about-mobile .about-label {
@@ -1911,10 +1994,10 @@ a {
 		display: none;
 	}
 
-	.experience-mobile {
-		display: block;
-		min-height: 900px;
-		padding: 36px 22px 0;
+.experience-mobile {
+	display: block;
+	min-height: 0;
+	padding: 36px 22px 54px;
 	}
 
 	.experience-mobile h2 {
@@ -1932,6 +2015,7 @@ a {
 	.experience-mobile-link {
 		margin-top: 18px;
 		font-size: 11px;
+		white-space: nowrap;
 	}
 
 	.experience-card-list {
@@ -1989,10 +2073,10 @@ a {
 		display: none;
 	}
 
-	.skills-mobile {
-		display: block;
-		min-height: 560px;
-		padding: 36px 22px 0;
+.skills-mobile {
+	display: block;
+	min-height: 0;
+	padding: 36px 22px 54px;
 	}
 
 	.skills-mobile .skills-label {
@@ -2050,10 +2134,10 @@ a {
 		display: none;
 	}
 
-	.contact-mobile {
-		display: block;
-		min-height: 523px;
-		padding: 38px 22px 0;
+.contact-mobile {
+	display: block;
+	min-height: 0;
+	padding: 38px 22px 54px;
 		background: var(--portfolio-ink);
 	}
 
@@ -2523,7 +2607,7 @@ a {
 	}
 }
 
-@media (min-width: 1180px) {
+@media (min-width: 768px) {
 	.hero-mobile {
 		display: none;
 	}
@@ -2546,5 +2630,14 @@ a {
 
 	.project-details-mobile {
 		display: none;
+	}
+}
+
+/* One desktop composition: scale the 1440px canvas as a single responsive unit. */
+@media (min-width: 768px) and (max-width: 1439px) {
+	.app {
+		width: 1440px;
+		min-height: 0;
+		zoom: var(--desktop-scale, 1);
 	}
 }

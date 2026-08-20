@@ -1,7 +1,10 @@
+import { portfolioContent } from "../content.js";
+
 const contactLinks = [
 	{ label: "Email", marker: "↗", href: "mailto:iterdare.2977@gmail.com" },
 	{ label: "GitHub", marker: "↗", href: "https://github.com/etharrra" },
 	{ label: "LinkedIn", marker: "↗", href: "https://linkedin.com/in/etharrra" },
+	{ label: "Resume", marker: "↗", href: portfolioContent.hero.links.find((link) => link.label === "Resume")?.href },
 	{ label: "Bangkok, Thailand", marker: "•" }
 ];
 
@@ -14,12 +17,15 @@ function ContactLinkRow({ item }) {
 	);
 
 	if (item.href) {
+		const isExternal = item.href.startsWith("http");
+
 		return (
 			<a
+				aria-label={`${item.label} link`}
 				className="contact-link-row"
+				data-primary={item.label === "Email" ? "true" : undefined}
 				href={item.href}
-				rel="noreferrer"
-				target="_blank"
+				{...(isExternal ? { rel: "noreferrer noopener", target: "_blank" } : {})}
 			>
 				{content}
 			</a>

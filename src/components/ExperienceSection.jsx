@@ -90,7 +90,8 @@ export default function ExperienceSection() {
 					company, and the kind of backend work delivered.
 				</p>
 				<a className="experience-mobile-link" href="/experience-details/01">
-					VIEW EXPERIENCE DETAILS -&gt;
+					<span>VIEW EXPERIENCE DETAILS</span>
+					<span aria-hidden="true">-&gt;</span>
 				</a>
 
 				<div className="experience-card-list">

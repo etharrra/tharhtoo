@@ -13,11 +13,11 @@
 
 ## Profile
 
-Backend-focused developer with 5+ years of experience designing and building scalable APIs and data-intensive backends. Strong in **PHP/Laravel** and **JavaScript/Node.js**, with hands-on experience delivering real-time streaming systems, analytics dashboards, and large-scale data ingestion pipelines. Comfortable working with **MySQL**, **Redis**, and other relational and NoSQL databases.
+Backend developer with 5+ years of experience designing and delivering production APIs, data-intensive workflows, and business applications. Specializes in **PHP/Laravel**, with additional experience in **JavaScript/Node.js**, **Python/FastAPI**, and **Go**.
 
-Recently led the development of a **streaming API backend** for a Korean meditech company (host–client B2B/B2C, WebSockets → MQTT, SSE) and a **Laravel Filament analytics CMS** powering an internal iPad app for a large US pharmacy company (big CSV/Excel imports, chart APIs, scheduled data sync via cron, Pest tests). Previously delivered production projects across e-commerce, CMS, and automation, including PrestaShop migrations, Go-based CMS backends, and log-processing pipelines on AWS.
+Built real-time streaming platforms, AI-assisted document and quotation workflows, analytics systems, large-scale CSV ingestion pipelines, and receipt-scanning SaaS integrations. Experienced with **MySQL**, **PostgreSQL**, **Redis**, queues, WebSockets, SSE, MQTT, Stripe, and Google APIs.
 
-Experienced in architecting, deploying, and operating systems on **AWS** (EC2, EBS, S3, API Gateway, Lambda) and in implementing CI/CD, background jobs, and cron-driven tasks. A collaborative team player used to Agile/Scrum environments, code reviews, and cross-functional communication, with a focus on clean, maintainable code and measurable business impact.
+Comfortable owning backend delivery from architecture and testing through **AWS** deployment, CI/CD, background processing, and production operations. Works effectively with product, frontend, QA, and AI teams in Agile environments, with a focus on maintainable systems, reliable integrations, and clear business outcomes.
 
 ## Skills
 
@@ -33,11 +33,11 @@ Experienced in architecting, deploying, and operating systems on **AWS** (EC2, E
 
 June 2025 – Present
 
-* **Backend Development**: Developed and maintained robust backend systems, including admin panels and APIs for frontend and mobile applications, primarily utilizing Laravel and Filament.
+* **Backend Engineering**: Designed, developed, and maintained scalable backend systems, REST APIs, admin panels, and data workflows using Laravel, Filament, Livewire, PHP, Python, and FastAPI.
 
-* **Agile Development & Collaboration**: Engaged in a dynamic Scrum environment, actively participating in daily stand-ups to align on plans and address blockers. Attended regular Scrum meetings for discussing features, bugs, implementation, and backlog planning with Project Managers, Product Owners, Head of IT, QAs, and other team members. Continuously tracked assigned tasks and integrated QA feedback from Jira/Taiga, ensuring high-quality code delivery and transparent communication. Produced daily reports for project management and CEO.
+* **Team Delivery**: Collaborated with project managers, product owners, QA engineers, and frontend/mobile developers in Scrum workflows to clarify requirements, resolve blockers, review implementations, and deliver production features.
 
-* **DevOps & Infrastructure**: Managed server configurations for hosting Laravel applications on Debian, and contributed to CI/CD pipelines using Bitbucket.
+* **Agile Development & Collaboration**: Participated in a Scrum environment with daily stand-ups to align on plans and address blockers. Attended meetings to discuss features, bugs, and backlog planning. Tracked tasks and integrated QA feedback for quality code delivery, producing daily reports for project management and the CEO.
 
 * **Quality Assurance & Testing**: Ensured the robustness and reliability of backend solutions by implementing comprehensive testing strategies and participating in code reviews.
 
@@ -76,80 +76,87 @@ June 2020 – February 2023 (Yangon, Myanmar)
 
 ## Projects
 
+### Signature Fitout — AI-Assisted Fitout Estimation and Quotation Platform
+
+**Objective**: Enhance an agentic AI system that coordinates document analysis, scope extraction, quantity calculation, pricing, validation, and quotation drafting for fitout projects.
+**My Role**:
+
+* Improved the multi-stage agent workflow with structured state exchange, tool use, output validation, provider fallbacks, workflow checkpoints, and human-in-the-loop clarification gates.
+* Strengthened page-aware document ingestion and scope consolidation so downstream agents could use relevant source evidence and traceable candidates.
+* Built the Laravel Livewire agent workspace and chat UI for monitoring stages, reviewing and correcting quote lines, inspecting audit and cost-basis data, managing currencies, and approving downloadable quotations.
+* Added regression tests and documentation while collaborating with the team lead who established the pipeline foundation.
+**Technologies**: **Laravel 13**, **Livewire 4**, **PHP 8.3**, **Tailwind CSS 4**, **Python**, **FastAPI**, **PostgreSQL**, **OpenRouter**, **Firecrawl**, **Docker**, **Bitbucket Pipelines**.
+
 ### Streaming Service Backend for Korean Meditech Company
 
-**Objective**: Build a scalable API-only backend to power real-time streaming between hosts and clients for B2B platforms and server-to-client streaming for B2C apps. The system tracks live connection sessions, calculates durations, and exposes analytics for organizations and programs, while providing validated APIs for the MQTT streaming server and multiple client applications.
-**My Role**: Started as the sole backend developer, designing the initial MVP with a Filament-based admin panel and Laravel WebSocket-based streaming, then evolving it into a dedicated API backend. Defined and implemented domain models for organizations, programs, devices (host/client), and detailed connection and streaming logs. Initially integrated real-time streaming directly in Laravel via WebSockets, and later migrated to a standalone MQTT streaming server as the system and feature requirements grew. Designed REST APIs consumed by the host app, multiple types of client apps (B2B and B2C), and the MQTT streaming server, which relies on this backend for authentication, authorization, and session validation between hosts and clients. Implemented device lifecycle and session management (connect/disconnect, on/off), enforced organization-level and role-based access control, and built endpoints for analytics dashboards that surface active streams, historical durations, and client counts.   
-**Technologies**: **Laravel 12**, **PHP 8.2**, **Laravel Sanctum**, **MySQL**, **Filament (admin MVP)**, **REST APIs**, **WebSockets (MVP)**, **MQTT (current)**, **Server-Sent Events (SSE)**, **Redis**.
+**Objective**: Build the Laravel system-of-record and API layer for a large real-time meditech streaming platform serving CRM tools, client and host applications, B2C apps, and Raspberry Pi devices.
+**My Role**:
+
+* Designed and implemented the Laravel backend, versioned REST APIs, domain models, and Filament administration for organizations, programs, users, devices, streaming sessions, and connection events.
+* Built Laravel Sanctum authentication, organization-scoped authorization, device lifecycle controls, host/client connection tracking, session duration calculations, activity logs, exports, and analytics summaries.
+* Added Server-Sent Events for live connection data and scheduled synchronization with the external streaming service to close stale sessions.
+* Integrated Stripe subscription and usage-based billing, and connected the wider architecture with a separate MQTT-based Raspberry Pi device server.
+* Maintained API documentation and Bitbucket CI/CD deployment pipelines while supporting B2B, B2C, CRM, client, host, and device-facing workflows.
+**Technologies**: **Laravel 12**, **PHP 8.2**, **Laravel Sanctum**, **MySQL**, **Filament 4**, **REST APIs**, **Server-Sent Events (SSE)**, **Laravel WebSockets**, **MQTT**, **Raspberry Pi**, **Redis**, **Stripe**, **Bitbucket Pipelines**.
+
+### Aidely (Receipt Scanner SaaS)
+
+**Objective**: Build a receipt-scanning SaaS that uses OCR and AI to extract structured receipt data, store receipt images in users' Google Drive, and write organized records to Google Sheets.
+**My Role**:
+
+* Owned backend integrations for Google OAuth, Google Drive and Sheets APIs, Google Cloud Vision OCR, and Groq-based receipt parsing with rule-based fallbacks.
+* Implemented receipt history, duplicate detection, user-specific spreadsheet management, usage limits, and billing workflows.
+* Integrated Stripe subscriptions and pay-as-you-go credit purchases, including checkout, customer portal, webhook synchronization, plan changes, cancellations, failed renewals, and refunds.
+* Established GitLab CI/CD pipelines with automated tests and Prisma generation, plus separate staging and production deployments with database migrations and PM2 process management.
+**Technologies**: **Next.js 16**, **TypeScript**, **React 19**, **Prisma**, **MySQL**, **NextAuth**, **Google OAuth**, **Google Drive API**, **Google Sheets API**, **Google Cloud Vision**, **Groq**, **Stripe**, **GitLab CI/CD**, **PM2**.
+
+### Scalable CSV Ingestion and Processing Platform
+
+**Objective**: Build a resilient ingestion pipeline for processing large CSV datasets, including imports with more than one million records.
+**My Role**:
+
+* Designed a Laravel asynchronous processing workflow with direct browser-to-AWS S3 uploads through presigned URLs.
+* Connected S3 object-created notifications to Amazon SQS and built a poller to trigger processing only after uploads completed.
+* Split CSV data into queue batches and chunks for background processing, updating or creating MySQL records by unique keys while tracking pending, processing, completed, and failed states.
+* Added Redis-backed Laravel Horizon queues and WebSocket events for live upload progress, completion, and failure updates in the browser.
+* Added Docker-based development setup and CI automation for environment setup and test execution.
+**Technologies**: **Laravel 10**, **PHP 8.3**, **MySQL 8**, **Redis**, **Laravel Horizon**, **AWS S3**, **Amazon SQS**, **Laravel WebSockets**, **Docker**, **GitHub Actions**.
+[Link](http://github.com/etharrra/csv-upload)
 
 ### iPad Analytics CMS for US Pharmacy Company
 
-**Objective**: Build a Laravel Filament CMS and analytics backend to power an internal iPad app for a large US-based pharmacy company. The system ingests large CSV/Excel datasets from external data sources, performs aggregations and calculations, and exposes optimized chart APIs consumed by the iPad app.
-**My Role**: Designed and implemented the Filament admin panel and underlying data model for pharmacy analytics data, including secure authentication and role-based access. Built robust CSV/Excel import workflows using Maatwebsite Excel (header validation, staged tables, chunked processing, background jobs) with user-facing progress and error notifications via Filament and Laravel Reverb, and scheduled Artisan commands via cron for weekly data refresh and synchronization. Implemented high-performance SQL queries and API endpoints for multiple chart types (such as market share pies and bar charts) tailored for the iPad app, with logging and validation around key parameters, and added automated tests with Pest to cover critical import and chart logic. Collaborated with stakeholders to iterate on new metrics and visualizations as requirements evolved.
-**Technologies**: **Laravel 12**, **PHP 8.2**, **Filament 3**, **Laravel Sanctum**, **MySQL**, **Maatwebsite Excel**, **Redis/Predis**, **REST APIs**, **Laravel Reverb**, **PestPHP**.
+**Objective**: Build a Laravel-based analytics CMS and API platform powering an internal iPad application for a large US pharmacy company.
+**My Role**:
+
+* Designed and implemented the Filament admin portal, relational data models, and authenticated REST APIs consumed by the iPad app.
+* Built validated CSV/XLSX ingestion and export workflows using staged tables, chunked background jobs, bulk database operations, file tracking, and user notifications.
+* Implemented SSO token exchange with Laravel Sanctum, optimized SQL aggregation endpoints for chart data, and scheduled synchronization jobs.
+* Created reusable import/export components and automated feature tests for API, calculation, and file workflows.
+* Maintained Docker/Azure runtime configuration and GitHub Actions deployment workflows for staging and production.
+**Technologies**: **Laravel 12**, **PHP 8.2**, **Filament 3**, **Laravel Sanctum**, **MySQL**, **Maatwebsite Excel**, **Redis/Predis**, **REST APIs**, **PestPHP**, **GitHub Actions**, **Azure**.
+
+### ProHR Admin — Multi-tenant HR Management Platform
+
+**Objective**: Develop and deliver a multi-tenant HR and administration platform for managing employee operations, attendance, leave, approvals, timesheets, overtime, and payroll workflows.
+**My Role**:
+
+* Joined part-time as a Senior Developer, leading three junior developers and helping the team meet client deadlines.
+* Managed task planning and prioritization, reviewed pull requests, and established development workflow guidelines.
+* Introduced GitHub Actions CI/CD for automated testing, asset builds, and deployment to AWS Lightsail.
+* Designed and implemented payroll runs, timesheet processing, overtime requests and approvals, attendance corrections, and role-based permission groups.
+* Added automated tests and performance coverage for key payroll, timesheet, attendance, and approval workflows.
+**Technologies**: **Laravel 12**, **PHP 8.2**, **Blade**, **jQuery**, **MySQL**, **Spatie Laravel Permission**, **Laravel Sanctum**, **Laravel Excel**, **Redis**, **GitHub Actions**, **AWS Lightsail**, **Nginx**, **PHP-FPM**, **Vite**.
 
 ### MySkinRecipes E-commerce Platform Migration
 
 **Objective**: Migration of MySkinRecipes' e-commerce platform to PrestaShop 8.0, significantly enhancing functionality and user experience.
-**My Role**: Develop custom PrestaShop modules to streamline product management, automate tax calculations, improve order management, and implement easy shipping setups with carriers like DHL Express. Additionally, I integrated Stripe for secure payments, designed user-friendly product search features, and implemented a contact form, order history, product review system, and data migration scripts for a seamless transition from the old database.
+**My Role**:
+
+* Developed custom PrestaShop modules for product management, tax calculation, order management, and shipping carriers such as DHL Express.
+* Integrated Stripe for secure payments and built product search, contact form, order history, and product review functionality.
+* Created data migration scripts to support the transition from the previous e-commerce database.
 **Technologies**: **PrestaShop**, **PHP**, **MySQL**, **Redis**, **Symfony Framework**, **MySQL**, **Twig Template Engine (or Smarty Templates)**, and **TypeScript**
 [Link](http://www.myskinrecipes.com/shop)
-
-### CSV Upload Project (1 Million Records)
-
-**Objective**: Streamlined data ingestion for massive CSV files (1M+ records) by building a high-performance Laravel application.
-**My Role**: I used the Laravel framework, utilizing its queue system for efficient background job processing and WebSocket for real-time data upload progress updates.
-**Technologies**: **Laravel**, **JavaScript**, **MySQL**, and **WebSocket**.
-[Link](http://github.com/etharrra/csv-upload)
-
-### CMS for the Broadcasting Corporation
-
-**Objective**: Developed a secure and user-friendly CMS for the International Broadcasting Corporation to facilitate efficient website content management.
-**My Role**: Designed and implemented secure user authentication using **JWT** to protect access to the CMS. Built CRUD functionality for managing ZIP files, including optimized uploads to the **S3 server** and streamlined file downloads. Developed a command-line interface (CLI) tool for efficient file uploads to servers. Automated file publishing and maintenance tasks using **crontab**, ensuring timely and consistent content updates.
-**Technologies**: Go, Gin, PostgreSQL, SQLC, AWS S3.
-
-### Automated Log Data Processing and Integration System
-
-**Objective**: To automate the processing of generating daily traffic logs for the server.
-**My Role**: Developed a **Shell script** to parse Apache logs into CSV files and a **Node.js script** to convert these files into JSON and send them to a **Google App Script WebApp**. For China servers, an **AWS API Gateway** and **Lambda function** was implemented to bypass the China firewall. Integrated the workflow with Google Sheets using Google App Script to dynamically store and organize data for reporting.
-**Technologies**: **Shell Scripting**, **Node.js**, **AWS Lambda**, **AWS API Gateway**, **Google App Script**, **Google Sheets**.
-
-### Web Scraping Project: Extracting Data from Multiple Websites
-
-**Objective**: To develop an automated web scraping system to efficiently collect targeted data from multiple websites.
-**My Role**: Utilized Roach PHP spiders to extract data from designated websites and store it in MySQL database tables. Additionally, I've integrated Laravel's task scheduler and queue system to automate the data extraction process at predefined intervals.
-**Technologies**: **Symfony Dom Crawler**, **Roach PHP**, **Laravel**, and **MySQL**
-
-### My Online Invitation Wedding Invitation
-
-**Objective**: Developed a personalized, bilingual (English & Myanmar) digital wedding invitation website to celebrate a special day, featuring elegant animations, ceremony details, a photo gallery, and a story section.
-**My Role**: Sole developer for front-end and back-end implementation; collaboratively designed the UI/UX with my wife using Canva, making all decisions on font selection, color schemes, and overall aesthetics. Implemented interactive elements, responsive design, and smooth animations to enhance user experience, and managed full lifecycle deployment.
-**Technologies**: React 18, Vite 6, TypeScript, Tailwind CSS v4, motion (animation library), embla-carousel-react.
-[Link](https://tharandyuforever.netlify.app/)
-[GitHub](https://github.com/etharrra/th-ynd-wedding)
-
-### Generating JSON for the Irodori Website and App
-
-**Android**: [Link](https://play.google.com/store/apps/details?id=jpf.go.jp.irodorionline.irodoriPractice&hl=en&gl=US)
-**iOS**: [Link](https://apps.apple.com/us/app/irodori-practice/id1609046625)
-**Web**: [Link](https://www.irodori-online.jpf.go.jp/)
-**Objective**: This project aims to generate JSON files to be used on the Irodori website and mobile apps.
-**Responsibilities**: I was responsible for using Google App Script to generate JSON files from Google Spreadsheets and VBA to create JSON files from Excel. Additionally, I exported these files to an Amazon S3 server.
-**Technologies**: **Google App Script**, **VBA**
-
-### Souvenir Map of Japan
-
-**Objective**: This project aimed to create a visually appealing webpage featuring an interactive map of Japan that showcases the unique local souvenirs of each prefecture.
-**My Role**: I made a slider to display souvenir items for each prefecture when hovered over on the map, along with an SVG map that highlights the region when hovered over and shows the associated souvenir items when clicked. The souvenir data is stored in a JSON file.
-**Technologies**: **HTML**, **CSS**, and **JavaScript**
-[Link](https://souvenir-map-japan-th.netlify.app/)
-
-### Japan 47 Prefectures Game: An Interactive Experience
-
-**Objective**: To develop a captivating and interactive game for the Japan Travel Fair, enhancing visitor engagement with Japanese prefectures.
-**My Role**: I developed user authorization checks, an interactive roulette game using JavaScript, and a Laravel CMS backend for managing prize items, users, and winning logs and sending emails to winners.
-**Technologies**: **JavaScript**, **Laravel**, and **MySQL**
-[Link](http://japanbyjapan.com/food/campaign)
 
 ## Education
 

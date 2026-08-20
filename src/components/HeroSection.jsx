@@ -1,8 +1,15 @@
 import { useEffect, useState } from "react";
 
 function HeroLink({ label, href }) {
+	const isExternal = href.startsWith("http");
+
 	return (
-		<a className="hero-link" href={href} rel="noreferrer" target="_blank">
+		<a
+			aria-label={`${label} link`}
+			className="hero-link"
+			href={href}
+			{...(isExternal ? { rel: "noreferrer noopener", target: "_blank" } : {})}
+		>
 			<span>{label.toUpperCase()}</span>
 			<span aria-hidden="true">↗</span>
 		</a>
@@ -120,11 +127,17 @@ export default function HeroSection({ hero, mobileMeta, navItems = [] }) {
 					<p>{hero.role}</p>
 				</div>
 
-				<p className="hero-mobile-lead">{hero.lead}</p>
+				<p className="hero-mobile-lead">{hero.mobileLead ?? hero.lead}</p>
 
-				<div
+				<a className="hero-mobile-cta" href="/#projects">
+					<span>VIEW PROJECTS</span>
+					<span aria-hidden="true">-&gt;</span>
+				</a>
+
+				<img
 					className="hero-mobile-portrait"
-					aria-label="Portrait of Thar Htoo"
+					src="/th_profile.webp"
+					alt="Portrait of Thar Htoo"
 				/>
 
 				<div className="hero-mobile-meta" aria-label="Mobile profile metadata">
