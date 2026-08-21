@@ -1,10 +1,7 @@
-import { portfolioContent } from "../content.js";
-
 const contactLinks = [
 	{ label: "Email", marker: "↗", href: "mailto:iterdare.2977@gmail.com" },
 	{ label: "GitHub", marker: "↗", href: "https://github.com/etharrra" },
 	{ label: "LinkedIn", marker: "↗", href: "https://linkedin.com/in/etharrra" },
-	{ label: "Resume", marker: "↗", href: portfolioContent.hero.links.find((link) => link.label === "Resume")?.href },
 	{ label: "Bangkok, Thailand", marker: "•" }
 ];
 

@@ -1,6 +1,6 @@
 const skillConsole = [
-	"languages: JavaScript, PHP, SQL, Go",
-	"frameworks: Laravel, Node.js, Gin",
+	"languages: JavaScript, PHP, Python, SQL, Go",
+	"frameworks: Laravel, Node.js, FastAPI, Gin",
 	"data: MySQL, MongoDB, Redis",
 	"ops: AWS, Nginx, Shell Script"
 ];
@@ -9,13 +9,13 @@ const skillGroups = [
 	{
 		title: "Languages and Databases",
 		detail:
-			"JavaScript, PHP, SQL, Go / MySQL, MongoDB, Redis, SQLite, PostgreSQL",
+			"JavaScript, PHP, Python, SQL, Go / MySQL, MongoDB, Redis, SQLite, PostgreSQL",
 		tone: "bronze"
 	},
 	{
 		title: "Frameworks",
 		detail:
-			"Laravel, Symfony, Yii, PrestaShop, Node.js, Express.js, Strapi, Jquery, Gin, Go Fiber, Hugo",
+			"Laravel, Symfony, Yii, PrestaShop, Node.js, Express.js, Strapi, FastAPI, Gin, Go Fiber",
 		tone: "slate"
 	},
 	{
@@ -36,9 +36,16 @@ function SkillsConsole({ className }) {
 	);
 }
 
-function SkillCapability({ group, index }) {
+function SkillCapability({ group, index, variant = "desktop" }) {
 	const displayIndex = String(index + 1).padStart(2, "0");
-
+	if (variant === "mobile") {
+		return (
+			<article className="skill-mobile-group">
+				<h3>{group.title}</h3>
+				<p>{group.detail}</p>
+			</article>
+		);
+	}
 	return (
 		<article className="skill-capability">
 			<p className={`skill-index skill-index-${group.tone}`}>{displayIndex}</p>
@@ -46,15 +53,6 @@ function SkillCapability({ group, index }) {
 				<h3>{group.title}</h3>
 				<p>{group.detail}</p>
 			</div>
-		</article>
-	);
-}
-
-function SkillMobileGroup({ group }) {
-	return (
-		<article className="skill-mobile-group">
-			<h3>{group.title}</h3>
-			<p>{group.detail}</p>
 		</article>
 	);
 }
@@ -81,8 +79,8 @@ export default function SkillsSection() {
 				<h2>A backend toolkit with real production range.</h2>
 				<SkillsConsole className="skills-mobile-console" />
 				<div className="skills-mobile-groups">
-					{skillGroups.map((group) => (
-						<SkillMobileGroup key={group.title} group={group} />
+					{skillGroups.map((group, index) => (
+						<SkillCapability key={group.title} group={group} index={index} variant="mobile" />
 					))}
 				</div>
 			</div>

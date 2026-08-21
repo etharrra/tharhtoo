@@ -94,8 +94,8 @@ function CaseStudy({ project, mobile = false }) {
 			<div className="project-details-case-block">
 				<p className="project-details-case-label">RESPONSIBILITIES</p>
 				<ul className="project-details-responsibilities">
-					{project.responsibilities.map((item) => (
-						<li key={item}>- {item}</li>
+					{project.responsibilities.map((item, idx) => (
+						<li key={`${project.id}-resp-${idx}`}>- {item}</li>
 					))}
 				</ul>
 			</div>
@@ -131,15 +131,37 @@ export default function ProjectDetailsPage({ initialProjectNumber = "" }) {
 	}, [initialProjectNumber]);
 
 	useEffect(() => {
+		if (!activeProject) return;
+		document.title = `${activeProject.title} — Projects | Thar Htoo`;
+	}, [activeProject]);
+
+	useEffect(() => {
 		if (!activeProject) {
 			return;
 		}
 
 		const nextPath = buildProjectPath(activeProject.id);
 		if (window.location.pathname !== nextPath) {
-			window.history.replaceState(null, "", nextPath);
+			// ponytail: replace for initial load, push for user nav (back button works)
+			const isInitial = initialProjectNumber && window.location.pathname.includes(encodeURIComponent(initialProjectNumber));
+			if (isInitial || window.history.length <= 1) {
+				window.history.replaceState(null, "", nextPath);
+			} else {
+				window.history.pushState(null, "", nextPath);
+			}
 		}
-	}, [activeProject]);
+	}, [activeProject, initialProjectNumber]);
+
+	useEffect(() => {
+		if (!isMenuOpen) return;
+		const onKey = (e) => { if (e.key === "Escape") setIsMenuOpen(false); };
+		window.addEventListener("keydown", onKey);
+		document.body.style.overflow = "hidden";
+		return () => {
+			window.removeEventListener("keydown", onKey);
+			document.body.style.overflow = "";
+		};
+	}, [isMenuOpen]);
 
 	return (
 		<>

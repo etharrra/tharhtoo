@@ -1,37 +1,25 @@
-const experienceRoles = [
-	{
-		number: "01",
-		dates: "2023 - Present",
-		company: "High Ground",
-		title: "Backend Developer",
-		impact:
-			"Build and maintain backend services for analytics-heavy healthcare and business workflows, including imports, APIs, background jobs, and reporting systems."
-	},
-	{
-		number: "02",
-		dates: "2021 - 2023",
-		company: "Pixels Magic Asia",
-		title: "Backend Developer",
-		impact:
-			"Worked on Laravel and Node.js systems for CMS, streaming, authentication, and cloud-backed product infrastructure."
-	},
-	{
-		number: "03",
-		dates: "2019 - 2021",
-		company: "MySkinRecipes",
-		title: "Web Developer",
-		impact:
-			"Delivered production web features, backend integrations, admin tooling, and operational fixes across commerce and content workflows."
-	},
-	{
-		number: "04",
-		dates: "2018 - 2019",
-		company: "Brain Myanmar Co., Ltd",
-		title: "Web Developer",
-		impact:
-			"Built early full-stack foundations across websites, internal tools, and client-facing systems while developing production delivery habits."
+import { resumeExperienceDetails } from "../content.js";
+
+// ponytail: ledger is cleaner with year-only first period; detail keeps full dual
+function toLedgerDates(period) {
+	const first = period.split(" / ")[0].trim();
+	const years = first.match(/\b(19|20)\d{2}\b/g);
+	if (!years) return first;
+	if (first.includes("Present") && years.length >= 1) return `${years[0]} - Present`;
+	if (years.length >= 2) {
+		if (years[0] === years[1]) return years[0];
+		return `${years[0]} - ${years[1]}`;
 	}
-];
+	return years[0];
+}
+
+const experienceRoles = resumeExperienceDetails.map((entry) => ({
+	number: entry.number,
+	dates: toLedgerDates(entry.period),
+	company: entry.company,
+	title: entry.role,
+	impact: entry.summary || entry.overview || entry.responsibilities[0] || "",
+}));
 
 function ExperienceRow({ role }) {
 	return (

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import ContactSection from "./ContactSection.jsx";
 import { resumeExperienceDetails } from "../content.js";
 
@@ -60,7 +60,6 @@ function ExperienceDetailsMobileHeader({ isMenuOpen, onToggle }) {
 
 function ExperienceIndex({
 	activeNumber,
-	forwardedRef,
 	mobile = false,
 	roles,
 	onSelect,
@@ -70,13 +69,15 @@ function ExperienceIndex({
 			className={
 				mobile ? "experience-details-mobile-index" : "experience-details-index"
 			}
-			ref={forwardedRef}
 		>
 			{mobile ? (
 				<p className="experience-details-index-label">More experience</p>
 			) : null}
 			{roles.map((role) => {
 				const isActive = role.number === activeNumber;
+				// ponytail: sidebar is cleaner with first period only; detail keeps full dual
+				const firstPeriod = role.period.split(" / ")[0].trim();
+				const firstMeta = role.mobileIndexMeta.split(" / ")[0].trim();
 
 				return (
 					<button
@@ -91,12 +92,12 @@ function ExperienceIndex({
 								<span>{role.number}</span>
 								<div>
 									<p>{role.mobileCompany ?? role.company}</p>
-									<small>{role.mobileIndexMeta}</small>
+									<small>{firstMeta}</small>
 								</div>
 							</>
 						) : (
 							<>
-								<small>{role.period}</small>
+								<small>{firstPeriod}</small>
 								<p>{role.company}</p>
 							</>
 						)}
@@ -107,7 +108,7 @@ function ExperienceIndex({
 	);
 }
 
-function ExperienceCase({ forwardedRef, mobile = false, role }) {
+function ExperienceCase({ mobile = false, role }) {
 	const overview = mobile ? role.mobileOverview ?? role.overview : role.overview;
 	const responsibilities = mobile
 		? role.mobileResponsibilities ?? role.responsibilities
@@ -119,13 +120,20 @@ function ExperienceCase({ forwardedRef, mobile = false, role }) {
 			className={
 				mobile ? "experience-details-mobile-case" : "experience-details-case"
 			}
-			ref={forwardedRef}
 		>
 			<div className="experience-details-case-header">
 				<p>{role.number}</p>
 				<div>
 					<h2>{role.title}</h2>
-					<p className="experience-details-case-meta">{role.meta}</p>
+					<p className="experience-details-case-meta">
+						{role.meta.includes(" / ")
+							? role.meta.split(" / ").map((part, i) => (
+									<span key={i} style={{ display: "block" }}>
+										{part.trim()}
+									</span>
+								))
+							: role.meta}
+					</p>
 				</div>
 			</div>
 
@@ -137,8 +145,8 @@ function ExperienceCase({ forwardedRef, mobile = false, role }) {
 			<div className="experience-details-case-block">
 				<p className="experience-details-case-label">RESPONSIBILITIES</p>
 				<ul className="experience-details-responsibilities">
-					{responsibilities.map((item) => (
-						<li key={item}>- {item}</li>
+					{responsibilities.map((item, idx) => (
+						<li key={`${role.number}-resp-${idx}`}>- {item}</li>
 					))}
 				</ul>
 			</div>
@@ -164,10 +172,7 @@ export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
 	const [activeNumber, setActiveNumber] = useState(
 		initialRoleNumber || firstRoleNumber
 	);
-	const [desktopHeight, setDesktopHeight] = useState(1240);
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
-	const indexRef = useRef(null);
-	const caseRef = useRef(null);
 	const activeRole =
 		roles.find((role) => role.number === activeNumber) ?? roles[0];
 
@@ -182,16 +187,8 @@ export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
 	}, [initialRoleNumber]);
 
 	useEffect(() => {
-		const measureLayout = () => {
-			const indexHeight = indexRef.current?.offsetHeight ?? 0;
-			const caseHeight = caseRef.current?.offsetHeight ?? 0;
-			const contentBottom = 560 + Math.max(indexHeight, caseHeight);
-			setDesktopHeight(Math.max(1240, contentBottom + 72));
-		};
-
-		measureLayout();
-		window.addEventListener("resize", measureLayout);
-		return () => window.removeEventListener("resize", measureLayout);
+		if (!activeRole) return;
+		document.title = `${activeRole.title} — Experience | Thar Htoo`;
 	}, [activeRole]);
 
 	useEffect(() => {
@@ -201,9 +198,22 @@ export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
 
 		const nextPath = buildExperienceHash(activeRole.number);
 		if (window.location.pathname !== nextPath) {
-			window.history.replaceState(null, "", nextPath);
+			const isInitial = initialRoleNumber && window.location.pathname.includes(encodeURIComponent(initialRoleNumber));
+			if (isInitial || window.history.length <= 1) window.history.replaceState(null, "", nextPath);
+			else window.history.pushState(null, "", nextPath);
 		}
-	}, [activeRole]);
+	}, [activeRole, initialRoleNumber]);
+
+	useEffect(() => {
+		if (!isMenuOpen) return;
+		const onKey = (e) => { if (e.key === "Escape") setIsMenuOpen(false); };
+		window.addEventListener("keydown", onKey);
+		document.body.style.overflow = "hidden";
+		return () => {
+			window.removeEventListener("keydown", onKey);
+			document.body.style.overflow = "";
+		};
+	}, [isMenuOpen]);
 
 	return (
 		<>
@@ -211,10 +221,7 @@ export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
 				className="experience-details-page"
 				aria-labelledby="experience-details-title"
 			>
-				<div
-					className="experience-details-desktop"
-					style={{ minHeight: `${desktopHeight}px` }}
-				>
+				<div className="experience-details-desktop">
 					<a className="experience-details-brand" href="/#home">
 						THAR HTOO / EXPERIENCE
 					</a>
@@ -236,13 +243,10 @@ export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
 
 					<ExperienceIndex
 						activeNumber={activeRole?.number}
-						forwardedRef={indexRef}
 						roles={roles}
 						onSelect={setActiveNumber}
 					/>
-					{activeRole ? (
-						<ExperienceCase forwardedRef={caseRef} role={activeRole} />
-					) : null}
+					{activeRole ? <ExperienceCase role={activeRole} /> : null}
 				</div>
 
 				<div className="experience-details-mobile">

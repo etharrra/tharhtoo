@@ -13,6 +13,17 @@ const projectLedger = [
 		tone: "bronze"
 	},
 	{
+		id: featuredProjectIds.streamingServiceBackend,
+		client: "Korean Meditech",
+		title: "Streaming Service Backend",
+		summary:
+			"Laravel system-of-record and API layer for real-time host-client streaming, device validation, and analytics.",
+		outcome: "Connected CRM, B2C apps, and Raspberry Pi devices through scalable APIs and live sync.",
+		stack: "Laravel / MySQL / Redis / MQTT / SSE / Stripe",
+		highlights: ["host-client streaming", "device validation", "analytics"],
+		tone: "slate"
+	},
+	{
 		id: featuredProjectIds.aidely,
 		client: "Aidely",
 		title: "Receipt Scanner SaaS",
@@ -21,17 +32,6 @@ const projectLedger = [
 		outcome: "Connected document extraction to organized records and dependable SaaS operations.",
 		stack: "Next.js / TypeScript / Prisma / Google APIs / Stripe",
 		highlights: ["OCR and AI", "Google integrations", "billing workflows"],
-		tone: "slate"
-	},
-	{
-		id: featuredProjectIds.scalableCsvIngestion,
-		client: "Data Platform",
-		title: "Scalable CSV Ingestion",
-		summary:
-			"Presigned S3 uploads, SQS-triggered processing, queue batches, chunked imports, and live progress updates.",
-		outcome: "Processed million-record CSV imports with observable background state transitions.",
-		stack: "Laravel / MySQL / Redis / S3 / SQS",
-		highlights: ["million-record imports", "queue processing", "live progress"],
 		tone: "bronze"
 	}
 ];

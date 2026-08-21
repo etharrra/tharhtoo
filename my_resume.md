@@ -110,6 +110,18 @@ June 2020 – February 2023 (Yangon, Myanmar)
 * Established GitLab CI/CD pipelines with automated tests and Prisma generation, plus separate staging and production deployments with database migrations and PM2 process management.
 **Technologies**: **Next.js 16**, **TypeScript**, **React 19**, **Prisma**, **MySQL**, **NextAuth**, **Google OAuth**, **Google Drive API**, **Google Sheets API**, **Google Cloud Vision**, **Groq**, **Stripe**, **GitLab CI/CD**, **PM2**.
 
+### ProHR Admin — Multi-tenant HR Management Platform
+
+**Objective**: Develop and deliver a multi-tenant HR and administration platform for managing employee operations, attendance, leave, approvals, timesheets, overtime, and payroll workflows.
+**My Role**:
+
+* Joined part-time as a Senior Developer, leading three junior developers and helping the team meet client deadlines.
+* Managed task planning and prioritization, reviewed pull requests, and established development workflow guidelines.
+* Introduced GitHub Actions CI/CD for automated testing, asset builds, and deployment to AWS Lightsail.
+* Designed and implemented payroll runs, timesheet processing, overtime requests and approvals, attendance corrections, and role-based permission groups.
+* Added automated tests and performance coverage for key payroll, timesheet, attendance, and approval workflows.
+**Technologies**: **Laravel 12**, **PHP 8.2**, **Blade**, **jQuery**, **MySQL**, **Spatie Laravel Permission**, **Laravel Sanctum**, **Laravel Excel**, **Redis**, **GitHub Actions**, **AWS Lightsail**, **Nginx**, **PHP-FPM**, **Vite**.
+
 ### Scalable CSV Ingestion and Processing Platform
 
 **Objective**: Build a resilient ingestion pipeline for processing large CSV datasets, including imports with more than one million records.
@@ -134,18 +146,6 @@ June 2020 – February 2023 (Yangon, Myanmar)
 * Created reusable import/export components and automated feature tests for API, calculation, and file workflows.
 * Maintained Docker/Azure runtime configuration and GitHub Actions deployment workflows for staging and production.
 **Technologies**: **Laravel 12**, **PHP 8.2**, **Filament 3**, **Laravel Sanctum**, **MySQL**, **Maatwebsite Excel**, **Redis/Predis**, **REST APIs**, **PestPHP**, **GitHub Actions**, **Azure**.
-
-### ProHR Admin — Multi-tenant HR Management Platform
-
-**Objective**: Develop and deliver a multi-tenant HR and administration platform for managing employee operations, attendance, leave, approvals, timesheets, overtime, and payroll workflows.
-**My Role**:
-
-* Joined part-time as a Senior Developer, leading three junior developers and helping the team meet client deadlines.
-* Managed task planning and prioritization, reviewed pull requests, and established development workflow guidelines.
-* Introduced GitHub Actions CI/CD for automated testing, asset builds, and deployment to AWS Lightsail.
-* Designed and implemented payroll runs, timesheet processing, overtime requests and approvals, attendance corrections, and role-based permission groups.
-* Added automated tests and performance coverage for key payroll, timesheet, attendance, and approval workflows.
-**Technologies**: **Laravel 12**, **PHP 8.2**, **Blade**, **jQuery**, **MySQL**, **Spatie Laravel Permission**, **Laravel Sanctum**, **Laravel Excel**, **Redis**, **GitHub Actions**, **AWS Lightsail**, **Nginx**, **PHP-FPM**, **Vite**.
 
 ### MySkinRecipes E-commerce Platform Migration
 

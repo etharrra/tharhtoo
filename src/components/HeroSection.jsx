@@ -32,6 +32,18 @@ export default function HeroSection({ hero, mobileMeta, navItems = [] }) {
 		return () => window.removeEventListener("scroll", updateScrolledState);
 	}, []);
 
+	useEffect(() => {
+		if (!isMenuOpen) return;
+		const onKey = (e) => { if (e.key === "Escape") setIsMenuOpen(false); };
+		window.addEventListener("keydown", onKey);
+		const prev = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
+		return () => {
+			window.removeEventListener("keydown", onKey);
+			document.body.style.overflow = prev;
+		};
+	}, [isMenuOpen]);
+
 	return (
 		<section className="hero-section" id="home" aria-label="Introduction">
 			<div className="hero hero-desktop" aria-labelledby="hero-title">
@@ -68,7 +80,38 @@ export default function HeroSection({ hero, mobileMeta, navItems = [] }) {
 				<div className="hero-bronze-marker" aria-hidden="true" />
 
 				<div className="hero-intro">
-					<p className="hero-lead">{hero.lead}</p>
+					{(() => {
+						const parts = hero.lead.split(" with ");
+						const leadText = parts[0] ? `${parts[0]}.` : hero.lead;
+						const stackRaw = parts[1] ? parts[1].replace(/\.$/, "") : "";
+						const stackItems = stackRaw
+							? stackRaw
+									.replace(/\s+and\s+/i, ", ")
+									.split(",")
+									.map((s) => s.trim())
+									.filter(Boolean)
+							: [];
+						return (
+							<>
+								<p className="hero-lead">{leadText}</p>
+								{stackItems.length ? (
+									<p className="hero-stack" aria-label="Core stack">
+										{stackItems.map((item, i) => (
+											<span key={item}>
+												{item.toUpperCase()}
+												{i < stackItems.length - 1 ? (
+													<span aria-hidden="true" className="hero-stack-sep">
+														{" "}
+														·{" "}
+													</span>
+												) : null}
+											</span>
+										))}
+									</p>
+								) : null}
+							</>
+						);
+					})()}
 					<p className="hero-support">
 						My work sits behind product surfaces: APIs that stay predictable,
 						jobs that keep moving, imports that survive messy data, and
@@ -138,6 +181,9 @@ export default function HeroSection({ hero, mobileMeta, navItems = [] }) {
 					className="hero-mobile-portrait"
 					src="/th_profile.webp"
 					alt="Portrait of Thar Htoo"
+					loading="lazy"
+					decoding="async"
+					fetchPriority="low"
 				/>
 
 				<div className="hero-mobile-meta" aria-label="Mobile profile metadata">

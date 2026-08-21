@@ -1,7 +1,5 @@
 import resumeMarkdown from "../my_resume.md?raw";
 
-const resumeHref = new URL("../my_resume.md", import.meta.url).href;
-
 function stripMarkdown(value) {
   return value
     .replace(/\*\*(.*?)\*\*/g, "$1")
@@ -29,13 +27,7 @@ function splitIntoResponsibilities(value) {
     .filter(Boolean);
 }
 
-function splitNarrative(value) {
-  return value
-    .split(/(?<=[.!?])\s+/)
-    .map((item) => item.trim())
-    .filter(Boolean);
-}
-
+// ponytail: keep simple slug; knownIds only for stable backwards compat
 function createProjectId(title, fallbackIndex) {
   const knownIds = {
     "Signature Fitout — AI-Assisted Fitout Estimation and Quotation Platform": "signature-fitout-ai-quotation-platform",
@@ -44,26 +36,10 @@ function createProjectId(title, fallbackIndex) {
     "Scalable CSV Ingestion and Processing Platform": "scalable-csv-ingestion-and-processing-platform",
     "iPad Analytics CMS for US Pharmacy Company": "ipad-analytics-cms",
     "MySkinRecipes E-commerce Platform Migration": "myskinrecipes-migration",
-    "Web Scraping Project: Extracting Data from Multiple Websites": "web-scraping-project",
-    "My Online Invitation Wedding Invitation": "wedding-invitation-site",
-    "Generating JSON for the Irodori Website and App": "irodori-json-generator",
-    "Souvenir Map of Japan": "souvenir-map-japan",
-    "Japan 47 Prefectures Game: An Interactive Experience": "japan-47-prefectures-game",
   };
-  const generatedId = title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-
-  if (knownIds[title]) {
-    return knownIds[title];
-  }
-
-  if (generatedId) {
-    return generatedId;
-  }
-
-  return `project-${fallbackIndex + 1}`;
+  if (knownIds[title]) return knownIds[title];
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return slug || `project-${fallbackIndex + 1}`;
 }
 
 function parseResumeProjects(markdown) {
@@ -139,7 +115,6 @@ function summarizeTools(responsibilities) {
   const joined = responsibilities.join(" ");
   const toolMatches = joined.match(/\b(Laravel|Filament|Node\.js|PHP|JavaScript|MySQL|Redis|AWS|Bitbucket|Jira|Taiga|PrestaShop|Roach PHP|Google App Script|Excel VBA|Shell scripting|Debian)\b/gi) ?? [];
   const uniqueTools = [...new Set(toolMatches.map((item) => item.trim()))];
-
   return uniqueTools.join(", ");
 }
 
@@ -147,7 +122,12 @@ function parseResumeExperience(markdown) {
   return splitExperienceEntries(markdown).map((entry, index) => {
     const lines = entry.split("\n").map((line) => line.trim()).filter(Boolean);
     const rawTitle = lines[0] ?? "";
-    const period = lines[1] ?? "";
+    const periodLines = [];
+    for (let i = 1; i < lines.length; i++) {
+      if (lines[i].startsWith("*")) break;
+      periodLines.push(lines[i]);
+    }
+    const period = periodLines.join(" / ") || lines[1] || "";
     const responsibilities = extractBulletItems(entry);
     const summary = responsibilities[0] ?? "";
 
@@ -179,7 +159,7 @@ export const portfolioContent = {
   hero: {
     name: "Thar Htoo",
     role: "Backend Developer",
-    lead: "I build production APIs, data-intensive workflows, and business applications with Laravel, Node.js, Python, Go, and AWS.",
+    lead: "I build production APIs, data-intensive workflows, and business applications with Laravel, Node.js, Python, and AWS.",
     mobileLead: "Production APIs, AI-assisted workflows, integrations, and data-heavy systems that stay practical as products grow.",
     intro:
       "Backend developer with 5+ years of experience designing and delivering production APIs, data-intensive workflows, and business applications. I focus on maintainable systems, reliable integrations, and clear business outcomes.",
@@ -187,8 +167,7 @@ export const portfolioContent = {
     links: [
       { label: "Email", href: "mailto:iterdare.2977@gmail.com" },
       { label: "GitHub", href: "https://github.com/etharrra" },
-      { label: "LinkedIn", href: "https://linkedin.com/in/etharrra" },
-      { label: "Resume", href: resumeHref }
+      { label: "LinkedIn", href: "https://linkedin.com/in/etharrra" }
     ]
   },
 	projects: [

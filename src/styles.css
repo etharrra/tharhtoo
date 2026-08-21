@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap");
-
 :root {
 	--portfolio-bg: #fcfaf7;
 	--portfolio-ink: #11100d;
@@ -62,6 +60,7 @@ button:focus-visible {
 	position: relative;
 	width: min(100%, 1440px);
 	min-width: 1180px;
+	min-height: 920px;
 	height: 920px;
 	margin: 0 auto;
 	overflow: hidden;
@@ -235,6 +234,7 @@ button:focus-visible {
 		linear-gradient(180deg, rgba(21, 19, 15, 0) 0%, rgba(21, 19, 15, 0.2) 100%),
 		linear-gradient(rgba(247, 241, 232, 0.12), rgba(247, 241, 232, 0.12)),
 		url("/th_profile.webp") center / cover no-repeat;
+	filter: grayscale(1) contrast(0.96);
 }
 
 .hero-bronze-marker {
@@ -252,7 +252,7 @@ button:focus-visible {
 	top: 522px;
 	display: flex;
 	flex-direction: column;
-	gap: 18px;
+	gap: 10px;
 	width: 650px;
 }
 
@@ -261,17 +261,48 @@ button:focus-visible {
 }
 
 .hero-lead {
-	font-size: 27px;
-	font-weight: 500;
-	line-height: 1.28;
+	font-family: var(--portfolio-heading);
+	font-size: 26px;
+	font-weight: 400;
+	line-height: 1.34;
+	letter-spacing: -0.015em;
 	color: var(--portfolio-ink);
 }
 
-.hero-support {
-	font-size: 17px;
+.hero-stack {
+	font-family: var(--portfolio-mono);
+	font-size: 11px;
 	font-weight: 400;
-	line-height: 1.55;
+	line-height: 1.4;
+	letter-spacing: 1.15px;
+	color: var(--portfolio-bronze);
+	text-transform: uppercase;
+}
+
+.hero-stack-sep {
+	color: var(--portfolio-line);
+	letter-spacing: 0;
+}
+
+.hero-support {
+	position: relative;
+	margin-top: 12px;
+	padding-left: 0;
+	border-left: none;
+	font-size: 15.5px;
+	font-weight: 400;
+	line-height: 1.62;
 	color: var(--portfolio-muted);
+}
+
+.hero-support::before {
+	content: "";
+	display: block;
+	width: 22px;
+	height: 1px;
+	margin-bottom: 12px;
+	background: var(--portfolio-bronze);
+	opacity: 0.9;
 }
 
 .hero-meta {
@@ -329,12 +360,12 @@ button:focus-visible {
 	font-size: 12px;
 	letter-spacing: 1px;
 	line-height: 1.3;
-	transition: color 180ms ease, transform 180ms ease;
+	transition: color 180ms ease, background-color 180ms ease;
 }
 
 .hero-link:hover {
 	color: var(--portfolio-bronze);
-	transform: translateX(4px);
+	background: rgba(207, 161, 108, 0.08);
 }
 
 .hero-link span:last-child {
@@ -464,9 +495,11 @@ button:focus-visible {
 .hero-mobile-lead {
 	margin: 22px 0 0;
 	color: var(--portfolio-ink);
-	font-size: 18px;
+	font-family: var(--portfolio-heading);
+	font-size: 19px;
 	font-weight: 400;
-	line-height: 1.35;
+	line-height: 1.38;
+	letter-spacing: -0.01em;
 }
 
 .hero-mobile-cta {
@@ -542,9 +575,10 @@ button:focus-visible {
 .project-ledger-desktop {
 	position: relative;
 	width: min(100%, 1440px);
-	height: 940px;
+	min-height: 940px;
+	height: auto;
 	margin: 0 auto;
-	padding: 77px 96px 0;
+	padding: 77px 96px 42px;
 }
 
 .project-ledger-header {
@@ -627,7 +661,7 @@ button:focus-visible {
 	border-bottom: 1px solid var(--portfolio-line);
 	color: inherit;
 	text-decoration: none;
-	transition: background-color 180ms ease, transform 180ms ease;
+	transition: background-color 180ms ease;
 }
 
 .project-row:hover {
@@ -756,7 +790,8 @@ button:focus-visible {
 .about-desktop {
 	position: relative;
 	width: min(100%, 1440px);
-	height: 650px;
+	min-height: 650px;
+	height: auto;
 	margin: 0 auto;
 	overflow: hidden;
 }
@@ -901,9 +936,10 @@ button:focus-visible {
 
 .experience-desktop {
 	width: min(100%, 1440px);
-	height: 780px;
+	min-height: 780px;
+	height: auto;
 	margin: 0 auto;
-	padding: 84px 96px 0;
+	padding: 84px 96px 42px;
 }
 
 .experience-header {
@@ -954,7 +990,7 @@ button:focus-visible {
 	border-bottom: 1px solid var(--portfolio-line);
 	color: inherit;
 	text-decoration: none;
-	transition: background-color 180ms ease, transform 180ms ease;
+	transition: background-color 180ms ease;
 }
 
 .experience-row:hover {
@@ -1011,9 +1047,11 @@ button:focus-visible {
 .skills-desktop {
 	position: relative;
 	width: min(100%, 1440px);
-	height: 600px;
+	min-height: 600px;
+	height: auto;
 	margin: 0 auto;
 	overflow: hidden;
+	padding-bottom: 42px;
 }
 
 .skills-copy {
@@ -1059,9 +1097,12 @@ button:focus-visible {
 .skills-console {
 	gap: 12px;
 	width: 514px;
-	height: 168px;
+	min-height: 168px;
+	height: auto;
 	margin-top: 29px;
 	padding: 24px;
+	background: #1d1b18;
+	border-color: #3a332b;
 }
 
 .skills-console p,
@@ -1143,10 +1184,17 @@ button:focus-visible {
 
 .contact-desktop {
 	position: relative;
-	width: 100%;
-	height: 640px;
+	width: min(100%, 1440px);
+	min-height: 640px;
+	height: auto;
 	overflow: hidden;
 	background: var(--portfolio-ink);
+	margin: 0 auto;
+	padding: 86px 96px 72px;
+	display: grid;
+	grid-template-columns: 1fr 320px;
+	column-gap: 60px;
+	align-items: start;
 }
 
 .contact-label {
@@ -1159,9 +1207,8 @@ button:focus-visible {
 }
 
 .contact-desktop .contact-label {
-	position: absolute;
-	left: max(96px, calc((100vw - 1248px) / 2));
-	top: 86px;
+	position: static;
+	grid-column: 1 / -1;
 }
 
 .contact-desktop h2,
@@ -1174,10 +1221,11 @@ button:focus-visible {
 }
 
 .contact-desktop h2 {
-	position: absolute;
-	left: max(92px, calc((100vw - 1256px) / 2));
-	top: 146px;
+	position: static;
+	grid-column: 1 / -1;
 	width: 940px;
+	max-width: 100%;
+	margin-top: 28px;
 	font-size: 86px;
 	line-height: 0.94;
 }
@@ -1188,10 +1236,10 @@ button:focus-visible {
 }
 
 .contact-desktop .contact-closing {
-	position: absolute;
-	left: max(96px, calc((100vw - 1248px) / 2));
-	top: 390px;
-	width: 646px;
+	position: static;
+	width: 100%;
+	max-width: 646px;
+	margin-top: 62px;
 	font-size: 20px;
 	line-height: 1.45;
 }
@@ -1202,11 +1250,10 @@ button:focus-visible {
 }
 
 .contact-desktop .contact-links {
-	position: absolute;
-	right: max(96px, calc((100vw - 1248px) / 2));
-	top: 410px;
+	position: static;
 	gap: 16px;
 	width: 320px;
+	margin-top: 72px;
 }
 
 .contact-link-row {
@@ -1217,8 +1264,7 @@ button:focus-visible {
 	color: var(--portfolio-bg);
 	font-family: var(--portfolio-mono);
 	text-transform: uppercase;
-	transition: color 180ms ease, border-color 180ms ease, transform 180ms ease,
-		background-color 180ms ease;
+	transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
 }
 
 .contact-desktop .contact-link-row {
@@ -1236,7 +1282,7 @@ button:focus-visible {
 .contact-link-row:hover {
 	border-color: #cfa16c;
 	color: #f4e8d6;
-	transform: translateX(4px);
+	background: rgba(207, 161, 108, 0.08);
 }
 
 .contact-link-row[data-primary="true"] {
@@ -1260,9 +1306,9 @@ button:focus-visible {
 }
 
 .contact-desktop .contact-footer {
-	position: absolute;
-	left: max(96px, calc((100vw - 1248px) / 2));
-	top: 568px;
+	position: static;
+	grid-column: 1 / -1;
+	margin-top: 40px;
 	font-size: 11px;
 	line-height: 1.3;
 	letter-spacing: 1.1px;
@@ -1280,8 +1326,14 @@ button:focus-visible {
 
 .project-details-desktop {
 	position: relative;
-	height: 1240px;
-	overflow: hidden;
+	min-height: 1240px;
+	height: auto;
+	overflow: visible;
+	display: grid;
+	grid-template-columns: 300px 856px;
+	column-gap: 64px;
+	align-items: start;
+	padding: 560px 96px 72px;
 }
 
 .project-details-brand {
@@ -1386,11 +1438,12 @@ button:focus-visible {
 }
 
 .project-details-index {
-	position: absolute;
-	left: 96px;
-	top: 560px;
+	position: relative;
+	left: auto;
+	top: auto;
 	width: 300px;
 	border-top: 1px solid var(--portfolio-line);
+	align-self: start;
 }
 
 .project-details-index-row {
@@ -1437,13 +1490,14 @@ button:focus-visible {
 }
 
 .project-details-case {
-	position: absolute;
-	left: 460px;
-	top: 560px;
-	width: 856px;
-	min-height: 610px;
+	position: relative;
+	left: auto;
+	top: auto;
+	width: auto;
+	min-height: 0;
 	padding-bottom: 42px;
 	border-bottom: 1px solid var(--portfolio-line);
+	align-self: start;
 }
 
 .project-details-case-header {
@@ -1528,6 +1582,13 @@ button:focus-visible {
 .experience-details-desktop {
 	position: relative;
 	min-height: 1240px;
+	height: auto;
+	overflow: visible;
+	display: grid;
+	grid-template-columns: 300px 856px;
+	column-gap: 64px;
+	align-items: start;
+	padding: 560px 96px 72px;
 }
 
 .experience-details-brand {
@@ -1632,11 +1693,12 @@ button:focus-visible {
 }
 
 .experience-details-index {
-	position: absolute;
-	left: 96px;
-	top: 560px;
+	position: relative;
+	left: auto;
+	top: auto;
 	width: 300px;
 	border-top: 1px solid var(--portfolio-line);
+	align-self: start;
 }
 
 .experience-details-index-row {
@@ -1686,13 +1748,14 @@ button:focus-visible {
 }
 
 .experience-details-case {
-	position: absolute;
-	left: 460px;
-	top: 560px;
-	width: 856px;
-	min-height: 610px;
+	position: relative;
+	left: auto;
+	top: auto;
+	width: auto;
+	min-height: 0;
 	padding-bottom: 42px;
 	border-bottom: 1px solid var(--portfolio-line);
+	align-self: start;
 }
 
 .experience-details-case-header {
@@ -2639,5 +2702,16 @@ button:focus-visible {
 		width: 1440px;
 		min-height: 0;
 		zoom: var(--desktop-scale, 1);
+	}
+}
+
+/* ponytail: Firefox fallback — zoom unsupported, use transform */
+@supports not (zoom: 1) {
+	@media (min-width: 768px) and (max-width: 1439px) {
+		.app {
+			zoom: unset;
+			transform: scale(var(--desktop-scale, 1));
+			transform-origin: top center;
+		}
 	}
 }

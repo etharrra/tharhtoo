@@ -101,6 +101,32 @@ export default function App() {
 		return () => cancelAnimationFrame(frame);
 	}, [hash, route]);
 
+	useEffect(() => {
+		if (route === "project-details") {
+			document.title = "Projects — Thar Htoo | Backend Developer";
+		} else if (route === "experience-details") {
+			document.title = "Experience — Thar Htoo | Backend Developer";
+		} else {
+			document.title = "Thar Htoo | Backend Developer";
+		}
+		const desc = document.querySelector('meta[name="description"]');
+		if (desc) {
+			if (route === "project-details") desc.setAttribute("content", "Detailed project notes for backend-heavy work — Thar Htoo.");
+			else if (route === "experience-details") desc.setAttribute("content", "Role history with context — Thar Htoo.");
+			else desc.setAttribute("content", "Portfolio of Thar Htoo, a backend developer focused on Laravel, Node.js, streaming systems, analytics, and data-heavy products.");
+		}
+	}, [route]);
+
+	useEffect(() => {
+		const onNotFound = () => {
+			if (route !== "home" && route !== "project-details" && route !== "experience-details") {
+				window.history.replaceState(null, "", "/");
+				setLocationState(readLocation());
+			}
+		};
+		onNotFound();
+	}, [route]);
+
 	if (route === "project-details") {
 		return (
 			<main className="app" style={{ "--desktop-scale": desktopScale }}>

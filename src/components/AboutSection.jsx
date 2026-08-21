@@ -6,9 +6,9 @@ const aboutProfile = {
 		"I build the server-side systems that make product ideas usable: APIs, imports, authentication, background jobs, reporting flows, deployment paths, and operational scripts.",
 	dossier: [
 		["Experience", "5+ years"],
-		["Core Stack", "Laravel, Node.js, PHP, MySQL, Redis"],
+		["Core Stack", "Laravel, Node.js, Python, FastAPI, PHP, MySQL, Redis"],
 		["Infrastructure", "AWS EC2, S3, Lambda, API Gateway, IAM"],
-		["Recent Focus", "Streaming backend and analytics CMS"]
+		["Recent Focus", "Signature Fitout AI workflow and analytics CMS"]
 	],
 	education: [
 		{
