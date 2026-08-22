@@ -57,7 +57,7 @@ export default function HeroSection({ hero, mobileMeta, navItems = [] }) {
 					aria-label="Primary navigation"
 					data-scrolled={isScrolled}
 				>
-					<a className="hero-wordmark" href="/#home">
+					<a className="hero-wordmark" href="/">
 						THAR HTOO / BACKEND
 					</a>
 					<div className="hero-nav-links">
@@ -136,7 +136,7 @@ export default function HeroSection({ hero, mobileMeta, navItems = [] }) {
 
 			<div className="hero-mobile" aria-labelledby="hero-mobile-title">
 				<nav className="hero-mobile-nav" aria-label="Mobile identity">
-					<a className="hero-mobile-wordmark" href="/#home">
+					<a className="hero-mobile-wordmark" href="/">
 						THAR HTOO
 					</a>
 					<div style={{ display: "flex", alignItems: "center", gap: "10px" }}>

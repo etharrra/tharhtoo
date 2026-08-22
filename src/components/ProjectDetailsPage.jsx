@@ -16,7 +16,7 @@ function getNavHref(item) {
 function ProjectDetailsNav({ isScrolled }) {
 	return (
 		<nav className="hero-nav hero-nav--detail" aria-label="Project details navigation" data-scrolled={isScrolled}>
-			<a className="hero-wordmark" href="/#home">
+			<a className="hero-wordmark" href="/">
 				THAR HTOO / BACKEND
 			</a>
 			<div className="hero-nav-links">
@@ -35,7 +35,7 @@ function ProjectDetailsMobileHeader({ isMenuOpen, onToggle }) {
 	return (
 		<header className="hero-mobile" style={{ display: "block", padding: "0 0 0" }}>
 			<nav className="hero-mobile-nav" aria-label="Project menu">
-				<a className="hero-mobile-wordmark" href="/#home">
+				<a className="hero-mobile-wordmark" href="/">
 					THAR HTOO
 				</a>
 				<div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
