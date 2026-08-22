@@ -1,59 +1,67 @@
 import { useEffect, useMemo, useState } from "react";
 import ContactSection from "./ContactSection.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 import { resumeExperienceDetails } from "../content.js";
 
-const detailNav = ["Home", "About", "Projects", "Experience", "Contact"];
+const detailNav = ["Projects", "About", "Experience", "Contact"];
 
 function buildExperienceHash(number) {
 	return `/experience-details/${encodeURIComponent(number)}`;
 }
 
-function ExperienceDetailsNav() {
+function getNavHref(item) {
+	return `/#${item.toLowerCase()}`;
+}
+
+function ExperienceDetailsNav({ isScrolled }) {
 	return (
-		<nav
-			className="experience-details-nav"
-			aria-label="Experience details navigation"
-		>
-			{detailNav.map((item) => (
-				<a key={item} href={`/#${item.toLowerCase()}`}>
-					{item.toUpperCase()}
-				</a>
-			))}
+		<nav className="hero-nav hero-nav--detail" aria-label="Experience details navigation" data-scrolled={isScrolled}>
+			<a className="hero-wordmark" href="/#home">
+				THAR HTOO / BACKEND
+			</a>
+			<div className="hero-nav-links">
+				{detailNav.map((item) => (
+					<a key={item} href={getNavHref(item)}>
+						{item.toUpperCase()}
+					</a>
+				))}
+				<ThemeToggle />
+			</div>
 		</nav>
 	);
 }
 
 function ExperienceDetailsMobileHeader({ isMenuOpen, onToggle }) {
 	return (
-		<header className="experience-details-mobile-header">
-			<nav className="experience-details-mobile-nav" aria-label="Experience menu">
-				<a href="/#home">THAR HTOO</a>
-				<button
-					aria-controls="experience-details-mobile-menu"
-					aria-expanded={isMenuOpen}
-					className="experience-details-mobile-menu-button"
-					onClick={onToggle}
-					type="button"
-				>
-					{isMenuOpen ? "CLOSE" : "MENU"}
-				</button>
+		<header className="hero-mobile" style={{ display: "block", padding: "0 0 0" }}>
+			<nav className="hero-mobile-nav" aria-label="Experience menu">
+				<a className="hero-mobile-wordmark" href="/#home">
+					THAR HTOO
+				</a>
+				<div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+					<ThemeToggle />
+					<button
+						aria-controls="experience-details-mobile-menu"
+						aria-expanded={isMenuOpen}
+						className="hero-mobile-menu-button"
+						onClick={onToggle}
+						type="button"
+					>
+						{isMenuOpen ? "CLOSE" : "MENU"}
+					</button>
+				</div>
 			</nav>
 
 			{isMenuOpen ? (
-				<div
-					className="experience-details-mobile-menu"
-					id="experience-details-mobile-menu"
-				>
+				<div className="hero-mobile-menu" id="experience-details-mobile-menu">
 					{detailNav.map((item) => (
-						<a href={`/#${item.toLowerCase()}`} key={item} onClick={onToggle}>
+						<a href={getNavHref(item)} key={item} onClick={onToggle}>
 							<span>{item.toUpperCase()}</span>
 							<span>-&gt;</span>
 						</a>
 					))}
 				</div>
 			) : null}
-
-			<div className="experience-details-mobile-rule" />
 		</header>
 	);
 }
@@ -173,8 +181,16 @@ export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
 		initialRoleNumber || firstRoleNumber
 	);
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
+	const [isScrolled, setIsScrolled] = useState(false);
 	const activeRole =
 		roles.find((role) => role.number === activeNumber) ?? roles[0];
+
+	useEffect(() => {
+		const updateScrolled = () => setIsScrolled(window.scrollY > 8);
+		updateScrolled();
+		window.addEventListener("scroll", updateScrolled, { passive: true });
+		return () => window.removeEventListener("scroll", updateScrolled);
+	}, []);
 
 	useEffect(() => {
 		if (!initialRoleNumber) {
@@ -198,11 +214,23 @@ export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
 
 		const nextPath = buildExperienceHash(activeRole.number);
 		if (window.location.pathname !== nextPath) {
-			const isInitial = initialRoleNumber && window.location.pathname.includes(encodeURIComponent(initialRoleNumber));
-			if (isInitial || window.history.length <= 1) window.history.replaceState(null, "", nextPath);
+			const isInitial = initialRoleNumber && window.location.pathname === buildExperienceHash(initialRoleNumber);
+			if (isInitial) window.history.replaceState(null, "", nextPath);
 			else window.history.pushState(null, "", nextPath);
 		}
 	}, [activeRole, initialRoleNumber]);
+
+	useEffect(() => {
+		const onPopState = () => {
+			const parts = window.location.pathname.split("/").filter(Boolean);
+			if (parts[0] === "experience-details" && parts[1]) {
+				const num = decodeURIComponent(parts[1]);
+				if (roles.some((r) => r.number === num)) setActiveNumber(num);
+			}
+		};
+		window.addEventListener("popstate", onPopState);
+		return () => window.removeEventListener("popstate", onPopState);
+	}, [roles]);
 
 	useEffect(() => {
 		if (!isMenuOpen) return;
@@ -222,11 +250,7 @@ export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
 				aria-labelledby="experience-details-title"
 			>
 				<div className="experience-details-desktop">
-					<a className="experience-details-brand" href="/#home">
-						THAR HTOO / EXPERIENCE
-					</a>
-					<ExperienceDetailsNav />
-					<div className="experience-details-nav-rule" />
+					<ExperienceDetailsNav isScrolled={isScrolled} />
 
 					<p className="experience-details-label">
 						EXPERIENCE DETAILS / ROLE ARCHIVE

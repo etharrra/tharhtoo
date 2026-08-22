@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 function HeroLink({ label, href }) {
 	const isExternal = href.startsWith("http");
@@ -65,6 +66,7 @@ export default function HeroSection({ hero, mobileMeta, navItems = [] }) {
 								{item.toUpperCase()}
 							</a>
 						))}
+						<ThemeToggle />
 					</div>
 				</nav>
 
@@ -137,15 +139,18 @@ export default function HeroSection({ hero, mobileMeta, navItems = [] }) {
 					<a className="hero-mobile-wordmark" href="/#home">
 						THAR HTOO
 					</a>
-					<button
-						aria-controls="hero-mobile-menu"
-						aria-expanded={isMenuOpen}
-						className="hero-mobile-menu-button"
-						onClick={() => setIsMenuOpen((open) => !open)}
-						type="button"
-					>
-						{isMenuOpen ? "CLOSE" : "MENU"}
-					</button>
+					<div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+						<ThemeToggle />
+						<button
+							aria-controls="hero-mobile-menu"
+							aria-expanded={isMenuOpen}
+							className="hero-mobile-menu-button"
+							onClick={() => setIsMenuOpen((open) => !open)}
+							type="button"
+						>
+							{isMenuOpen ? "CLOSE" : "MENU"}
+						</button>
+					</div>
 				</nav>
 
 				{isMenuOpen ? (

@@ -15,6 +15,17 @@
     />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var valid = stored === "dark" || stored === "light" ? stored : null;
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = valid || (prefersDark ? "dark" : "light");
+          if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

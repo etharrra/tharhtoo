@@ -1,56 +1,67 @@
 import { useEffect, useMemo, useState } from "react";
 import ContactSection from "./ContactSection.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 import { resumeProjectDetails, featuredProjectIds } from "../content.js";
 
-const detailNav = ["Home", "About", "Projects", "Experience", "Contact"];
+const detailNav = ["Projects", "About", "Experience", "Contact"];
 
 function buildProjectPath(projectId) {
 	return `/project-details/${encodeURIComponent(projectId)}`;
 }
 
-function ProjectDetailsNav() {
+function getNavHref(item) {
+	return `/#${item.toLowerCase()}`;
+}
+
+function ProjectDetailsNav({ isScrolled }) {
 	return (
-		<nav className="project-details-nav" aria-label="Project details navigation">
-			{detailNav.map((item) => (
-				<a key={item} href={`/#${item.toLowerCase()}`}>
-					{item.toUpperCase()}
-				</a>
-			))}
+		<nav className="hero-nav hero-nav--detail" aria-label="Project details navigation" data-scrolled={isScrolled}>
+			<a className="hero-wordmark" href="/#home">
+				THAR HTOO / BACKEND
+			</a>
+			<div className="hero-nav-links">
+				{detailNav.map((item) => (
+					<a key={item} href={getNavHref(item)}>
+						{item.toUpperCase()}
+					</a>
+				))}
+				<ThemeToggle />
+			</div>
 		</nav>
 	);
 }
 
 function ProjectDetailsMobileHeader({ isMenuOpen, onToggle }) {
 	return (
-		<header className="project-details-mobile-header">
-			<nav className="project-details-mobile-nav" aria-label="Project menu">
-				<a href="/#home">THAR HTOO</a>
-				<button
-					aria-controls="project-details-mobile-menu"
-					aria-expanded={isMenuOpen}
-					className="project-details-mobile-menu-button"
-					onClick={onToggle}
-					type="button"
-				>
-					{isMenuOpen ? "CLOSE" : "MENU"}
-				</button>
+		<header className="hero-mobile" style={{ display: "block", padding: "0 0 0" }}>
+			<nav className="hero-mobile-nav" aria-label="Project menu">
+				<a className="hero-mobile-wordmark" href="/#home">
+					THAR HTOO
+				</a>
+				<div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+					<ThemeToggle />
+					<button
+						aria-controls="project-details-mobile-menu"
+						aria-expanded={isMenuOpen}
+						className="hero-mobile-menu-button"
+						onClick={onToggle}
+						type="button"
+					>
+						{isMenuOpen ? "CLOSE" : "MENU"}
+					</button>
+				</div>
 			</nav>
 
 			{isMenuOpen ? (
-				<div
-					className="project-details-mobile-menu"
-					id="project-details-mobile-menu"
-				>
+				<div className="hero-mobile-menu" id="project-details-mobile-menu">
 					{detailNav.map((item) => (
-						<a href={`/#${item.toLowerCase()}`} key={item} onClick={onToggle}>
+						<a href={getNavHref(item)} key={item} onClick={onToggle}>
 							<span>{item.toUpperCase()}</span>
 							<span>-&gt;</span>
 						</a>
 					))}
 				</div>
 			) : null}
-
-			<div className="project-details-mobile-rule" />
 		</header>
 	);
 }
@@ -117,6 +128,14 @@ export default function ProjectDetailsPage({ initialProjectNumber = "" }) {
 		fallbackProjectId || firstProjectId
 	);
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
+	const [isScrolled, setIsScrolled] = useState(false);
+
+	useEffect(() => {
+		const updateScrolled = () => setIsScrolled(window.scrollY > 8);
+		updateScrolled();
+		window.addEventListener("scroll", updateScrolled, { passive: true });
+		return () => window.removeEventListener("scroll", updateScrolled);
+	}, []);
 	const activeProject =
 		projects.find((project) => project.id === activeProjectId) ?? projects[0];
 
@@ -142,15 +161,26 @@ export default function ProjectDetailsPage({ initialProjectNumber = "" }) {
 
 		const nextPath = buildProjectPath(activeProject.id);
 		if (window.location.pathname !== nextPath) {
-			// ponytail: replace for initial load, push for user nav (back button works)
-			const isInitial = initialProjectNumber && window.location.pathname.includes(encodeURIComponent(initialProjectNumber));
-			if (isInitial || window.history.length <= 1) {
+			const isInitial = initialProjectNumber && window.location.pathname === buildProjectPath(initialProjectNumber);
+			if (isInitial) {
 				window.history.replaceState(null, "", nextPath);
 			} else {
 				window.history.pushState(null, "", nextPath);
 			}
 		}
 	}, [activeProject, initialProjectNumber]);
+
+	useEffect(() => {
+		const onPopState = () => {
+			const parts = window.location.pathname.split("/").filter(Boolean);
+			if (parts[0] === "project-details" && parts[1]) {
+				const id = decodeURIComponent(parts[1]);
+				if (projects.some((p) => p.id === id)) setActiveProjectId(id);
+			}
+		};
+		window.addEventListener("popstate", onPopState);
+		return () => window.removeEventListener("popstate", onPopState);
+	}, [projects]);
 
 	useEffect(() => {
 		if (!isMenuOpen) return;
@@ -170,11 +200,7 @@ export default function ProjectDetailsPage({ initialProjectNumber = "" }) {
 				aria-labelledby="project-details-title"
 			>
 				<div className="project-details-desktop">
-					<a className="project-details-brand" href="/#home">
-						THAR HTOO / PROJECTS
-					</a>
-					<ProjectDetailsNav />
-					<div className="project-details-nav-rule" />
+					<ProjectDetailsNav isScrolled={isScrolled} />
 
 					<p className="project-details-label">
 						PROJECT DETAILS / CASE STUDY ARCHIVE
