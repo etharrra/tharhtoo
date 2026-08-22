@@ -20,3 +20,12 @@ See `docs/superpowers/specs/2026-06-27-backend-specialist-portfolio-design.md`.
 ## Responsive layout rule
 
 The 1440px desktop composition is the source layout for all desktop widths. Read [RESPONSIVE_DESIGN.md](RESPONSIVE_DESIGN.md) before changing responsive CSS or desktop section structure.
+
+## Netlify deployment
+
+Use the following Netlify build settings:
+
+- Build command: `npm run build`
+- Publish directory: `dist`
+
+This is a client-side routed single-page application. Keep `public/_redirects` in the published build so Netlify rewrites unknown paths to `index.html`. This allows direct visits and browser refreshes on routes such as `/project-details/01` and `/experience-details/01` to be handled by React instead of returning a 404.
