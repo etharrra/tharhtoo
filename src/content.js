@@ -150,7 +150,43 @@ function parseResumeExperience(markdown) {
   });
 }
 
-export const resumeProjectDetails = parseResumeProjects(resumeMarkdown);
+const projectLinks = {
+  "Aidely (Receipt Scanner SaaS)": [
+    { label: "WEBSITE", href: "https://www.aidely.app/" },
+  ],
+  "Scalable CSV Ingestion and Processing Platform": [
+    { label: "GITHUB REPOSITORY", href: "https://github.com/etharrra/csv-upload" },
+  ],
+  "MySkinRecipes E-commerce Platform Migration": [
+    { label: "WEBSITE", href: "http://www.myskinrecipes.com/shop" },
+  ],
+};
+
+const weddingInvitationProject = {
+  id: "th-ynd-wedding-invitation",
+  number: "08",
+  title: "Thar & Ynd Wedding Invitation",
+  objective:
+    "Create a personal wedding invitation website that brings together a distinctive visual identity and a complete digital invitation experience.",
+  responsibilities: [
+    "Designed every visual detail independently, including the color palette, typography, photo direction, layout, and overall visual identity.",
+    "Owned the project from initial concept and creative production through frontend coding and implementation.",
+    "Built and deployed the responsive invitation website as a complete personal project."
+  ],
+  technologies: "Visual design, typography, photography, frontend development, responsive implementation, Netlify",
+  links: [
+    { label: "LIVE WEBSITE", href: "https://tharandyuforever.netlify.app/" },
+    { label: "GITHUB REPOSITORY", href: "https://github.com/etharrra/th-ynd-wedding" }
+  ]
+};
+
+export const resumeProjectDetails = [
+  ...parseResumeProjects(resumeMarkdown).map((project) => ({
+    ...project,
+    links: projectLinks[project.title] ?? [],
+  })),
+  weddingInvitationProject,
+];
 export const resumeExperienceDetails = parseResumeExperience(resumeMarkdown);
 export const experienceDetailContext = {
   "High Ground":
@@ -161,6 +197,12 @@ export const experienceDetailContext = {
     "Client CMS projects for Qeelin, Shiseido, Serge Lutens, Issey Miyake, and Narciso Rodriguez. Tools: PHP, JavaScript, Node.js, Laravel, Yii, Strapi, Next.js, AWS EC2, EBS, Lambda, API Gateway, IAM, Shell scripting.",
   MySkinRecipes:
     "Project: MySkinRecipes e-commerce platform. Tools: PrestaShop, Laravel, Roach PHP, PHP, MySQL, Redis, Symfony, TypeScript.",
+};
+export const experienceCompanyLinks = {
+  "High Ground": "https://highground.life/",
+  ProHR: "https://prohrapp.com/",
+  "Pixels Magic Asia": "https://www.pixelsmagic.com/",
+  MySkinRecipes: "https://myskinrecipes.com/",
 };
 export const featuredProjectIds = {
 	signatureFitout: "signature-fitout-ai-quotation-platform",

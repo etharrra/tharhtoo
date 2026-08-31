@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import ContactSection from "./ContactSection.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
-import { experienceDetailContext, resumeExperienceDetails } from "../content.js";
+import {
+	experienceCompanyLinks,
+	experienceDetailContext,
+	resumeExperienceDetails,
+} from "../content.js";
 
 const detailNav = ["Projects", "About", "Experience", "Contact"];
 
@@ -133,6 +137,16 @@ function ExperienceCase({ mobile = false, role }) {
 				<p>{role.number}</p>
 				<div>
 					<h2>{role.title}</h2>
+					{experienceCompanyLinks[role.company] ? (
+						<a
+							className="experience-details-company-link"
+							href={experienceCompanyLinks[role.company]}
+							target="_blank"
+							rel="noreferrer noopener"
+						>
+							VISIT COMPANY ↗
+						</a>
+					) : null}
 					<p className="experience-details-case-meta">
 						{role.meta.includes(" / ")
 							? role.meta.split(" / ").map((part, i) => (

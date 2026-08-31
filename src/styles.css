@@ -1626,6 +1626,20 @@ button:focus-visible {
 	letter-spacing: 0.5px;
 }
 
+.project-details-project-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin-top: 14px;
+}
+
+.project-details-project-links a {
+	color: var(--portfolio-bronze);
+	font-family: var(--portfolio-mono);
+	font-size: 10px;
+	letter-spacing: 1px;
+}
+
 .project-details-mobile {
 	display: none;
 }
@@ -1838,6 +1852,15 @@ button:focus-visible {
 	font-weight: 400;
 	line-height: 1.02;
 	letter-spacing: 0;
+}
+
+.experience-details-company-link {
+	display: inline-block;
+	margin-top: 12px;
+	color: var(--portfolio-bronze);
+	font-family: var(--portfolio-mono);
+	font-size: 10px;
+	letter-spacing: 1px;
 }
 
 .experience-details-case-meta {

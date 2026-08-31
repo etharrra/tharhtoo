@@ -114,6 +114,15 @@ function CaseStudy({ project, mobile = false }) {
 			<div className="project-details-case-block">
 				<p className="project-details-case-label">TECHNOLOGIES</p>
 				<p className="project-details-technologies">{project.technologies}</p>
+				{project.links?.length ? (
+					<div className="project-details-project-links">
+						{project.links.map((link) => (
+							<a key={link.href} href={link.href} target="_blank" rel="noreferrer noopener">
+								{link.label} ↗
+							</a>
+						))}
+					</div>
+				) : null}
 			</div>
 		</article>
 	);
