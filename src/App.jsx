@@ -113,7 +113,7 @@ export default function App() {
 		if (desc) {
 			if (route === "project-details") desc.setAttribute("content", "Detailed project notes for backend-heavy work — Thar Htoo.");
 			else if (route === "experience-details") desc.setAttribute("content", "Role history with context — Thar Htoo.");
-			else desc.setAttribute("content", "Portfolio of Thar Htoo, a backend developer focused on Laravel, Node.js, streaming systems, analytics, and data-heavy products.");
+			else desc.setAttribute("content", "Portfolio of Thar Htoo, a backend developer focused on Laravel, Node.js, Python, production APIs, AI-assisted workflows, and data-intensive systems.");
 		}
 	}, [route]);
 

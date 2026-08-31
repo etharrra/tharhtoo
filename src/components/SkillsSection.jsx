@@ -1,8 +1,8 @@
 const skillConsole = [
 	"languages: JavaScript, PHP, Python, SQL, Go",
-	"frameworks: Laravel, Node.js, FastAPI, Gin",
-	"data: MySQL, MongoDB, Redis",
-	"ops: AWS, Nginx, Shell Script"
+	"frameworks: Laravel, Symfony, Yii, Node.js, Strapi, Gin",
+	"data: MySQL, MongoDB, Redis, SQLite, PostgreSQL",
+	"ops: AWS, Nginx, Apache, Supervisor, Shell Script"
 ];
 
 const skillGroups = [
@@ -15,7 +15,7 @@ const skillGroups = [
 	{
 		title: "Frameworks",
 		detail:
-			"Laravel, Symfony, Yii, PrestaShop, Node.js, Express.js, Strapi, FastAPI, Gin, Go Fiber",
+			"Laravel, Symfony, Yii, PrestaShop, Node.js, Express.js, Strapi, FastAPI, Jquery, Gin, Go Fiber, Hugo",
 		tone: "slate"
 	},
 	{

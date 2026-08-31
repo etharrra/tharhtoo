@@ -1603,11 +1603,19 @@ button:focus-visible {
 }
 
 .project-details-responsibilities {
-	padding: 0;
+	padding: 0 0 0 20px;
 	color: var(--portfolio-muted);
 	font-size: 14px;
 	line-height: 1.42;
-	list-style: none;
+	list-style: disc;
+}
+
+.project-details-responsibilities li {
+	padding-left: 4px;
+}
+
+.project-details-responsibilities li + li {
+	margin-top: 8px;
 }
 
 .project-details-technologies {

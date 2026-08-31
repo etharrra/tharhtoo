@@ -106,7 +106,7 @@ function CaseStudy({ project, mobile = false }) {
 				<p className="project-details-case-label">RESPONSIBILITIES</p>
 				<ul className="project-details-responsibilities">
 					{project.responsibilities.map((item, idx) => (
-						<li key={`${project.id}-resp-${idx}`}>- {item}</li>
+						<li key={`${project.id}-resp-${idx}`}>{item}</li>
 					))}
 				</ul>
 			</div>

@@ -64,13 +64,16 @@ function parseResumeProjects(markdown) {
       const roleText =
         extractProjectField(block, "My Role") ||
         extractProjectField(block, "Responsibilities");
+      const bulletResponsibilities = extractBulletItems(block);
 
       return {
         id: createProjectId(stripMarkdown(rawTitleLine), index),
         number: String(index + 1).padStart(2, "0"),
         title: stripMarkdown(rawTitleLine),
         objective: extractProjectField(block, "Objective"),
-        responsibilities: splitIntoResponsibilities(roleText),
+        responsibilities: bulletResponsibilities.length
+          ? bulletResponsibilities
+          : splitIntoResponsibilities(roleText),
         technologies: extractProjectField(block, "Technologies"),
       };
     })
@@ -108,7 +111,8 @@ function extractRoleTitle(rawTitle) {
 
 function extractCompany(rawTitle) {
   const match = rawTitle.match(/\s+at\s+(.*)$/i);
-  return match ? stripMarkdown(match[1]) : stripMarkdown(rawTitle);
+  const company = match ? stripMarkdown(match[1]) : stripMarkdown(rawTitle);
+  return company === "ProHR Admin" ? "ProHR" : company;
 }
 
 function summarizeTools(responsibilities) {
@@ -148,6 +152,16 @@ function parseResumeExperience(markdown) {
 
 export const resumeProjectDetails = parseResumeProjects(resumeMarkdown);
 export const resumeExperienceDetails = parseResumeExperience(resumeMarkdown);
+export const experienceDetailContext = {
+  "High Ground":
+    "Projects: Signature Fitout AI-assisted estimation and quotation platform; Korean Meditech streaming backend; iPad Analytics CMS for a US pharmacy company. Tools: Laravel, Filament, Livewire, PHP, Python, FastAPI, MySQL, PostgreSQL, Redis, AWS, Bitbucket Pipelines.",
+  ProHR:
+    "Project: ProHR Admin panel. Tools: Laravel, PHP, Blade, jQuery, MySQL, Redis, GitHub Actions, AWS Lightsail.",
+  "Pixels Magic Asia":
+    "Client CMS projects for Qeelin, Shiseido, Serge Lutens, Issey Miyake, and Narciso Rodriguez. Tools: PHP, JavaScript, Node.js, Laravel, Yii, Strapi, Next.js, AWS EC2, EBS, Lambda, API Gateway, IAM, Shell scripting.",
+  MySkinRecipes:
+    "Project: MySkinRecipes e-commerce platform. Tools: PrestaShop, Laravel, Roach PHP, PHP, MySQL, Redis, Symfony, TypeScript.",
+};
 export const featuredProjectIds = {
 	signatureFitout: "signature-fitout-ai-quotation-platform",
 	streamingServiceBackend: "streaming-service-backend",
@@ -159,10 +173,10 @@ export const portfolioContent = {
   hero: {
     name: "Thar Htoo",
     role: "Backend Developer",
-    lead: "I build production APIs, data-intensive workflows, and business applications with Laravel, Node.js, Python, and AWS.",
+    lead: "I build production APIs, data-intensive workflows, and business applications with Laravel, Node.js, Python, FastAPI, Go, and AWS.",
     mobileLead: "Production APIs, AI-assisted workflows, integrations, and data-heavy systems that stay practical as products grow.",
     intro:
-      "Backend developer with 5+ years of experience designing and delivering production APIs, data-intensive workflows, and business applications. I focus on maintainable systems, reliable integrations, and clear business outcomes.",
+      "Backend developer with 5+ years of experience designing and delivering production APIs, data-intensive workflows, and business applications. Primarily backend-focused, with the ability to deliver frontend work with React/Next.js and AI-assisted tooling when projects require it.",
     meta: ["Bangkok, Thailand", "5+ years"],
     links: [
       { label: "Email", href: "mailto:iterdare.2977@gmail.com" },
@@ -181,9 +195,9 @@ export const portfolioContent = {
 	    {
 	      title: "Streaming Service Backend for Korean Meditech Company",
       mission:
-        "Build a scalable API backend for host-client streaming, device validation, and usage analytics.",
+        "Build the Laravel system-of-record and API layer for a large real-time meditech streaming platform.",
       role:
-        "Designed the MVP, evolved the architecture from Laravel WebSockets to a dedicated MQTT-backed system, and owned the API and domain model design.",
+        "Designed the Laravel backend, versioned REST APIs, domain models, Filament administration, live connection data, billing, and device workflows.",
       stack: ["Laravel 12", "PHP 8.2", "MySQL", "Redis", "MQTT", "SSE"],
       highlights: [
         "Designed authentication and validation flows for host and client devices.",
@@ -193,8 +207,8 @@ export const portfolioContent = {
     },
 	    {
 	      title: "Aidely (Receipt Scanner SaaS)",
-	      mission: "Build a receipt-scanning SaaS that combines OCR, AI parsing, Google Drive, and Google Sheets integrations.",
-	      role: "Owned Google and Stripe integrations, receipt history, duplicate detection, usage limits, billing workflows, and deployment pipelines.",
+	      mission: "Build a receipt-scanning SaaS that uses OCR and AI to extract structured receipt data, store images in Google Drive, and write organized records to Google Sheets.",
+	      role: "Owned Google OAuth, Drive and Sheets APIs, Cloud Vision OCR, Groq parsing with fallbacks, receipt history, duplicate detection, usage limits, billing, and deployment pipelines.",
 	      stack: ["Next.js 16", "TypeScript", "Prisma", "MySQL", "Google APIs", "Stripe"],
 	      highlights: ["OCR and AI parsing", "Google integrations", "billing workflows"]
 	    },
@@ -203,18 +217,18 @@ export const portfolioContent = {
       mission:
         "Build a Laravel Filament CMS and analytics backend for a data-heavy internal iPad application.",
       role:
-        "Implemented import workflows, chart APIs, background jobs, and stakeholder-driven analytics features.",
+        "Designed the Filament portal, relational models, authenticated REST APIs, validated CSV/XLSX workflows, chart endpoints, synchronization jobs, and automated tests.",
       stack: ["Laravel 12", "Filament 3", "MySQL", "Redis", "Maatwebsite Excel", "Pest"],
       highlights: [
         "Built chunked CSV and Excel imports with validation, staged processing, and job queues.",
         "Implemented optimized SQL-backed chart endpoints for the iPad app.",
-        "Added progress and error feedback through Filament and Laravel Reverb."
+        "Added file tracking, user notifications, and reusable import/export components."
       ]
     },
   ],
   about: {
     paragraphs: [
-      "I enjoy building systems that sit behind the product surface: APIs, ingestion pipelines, scheduled jobs, admin backends, and the operational logic that keeps everything coherent.",
+      "I enjoy building systems that sit behind the product surface: production APIs, ingestion pipelines, scheduled jobs, admin backends, reporting flows, deployment paths, and operational scripts.",
       "My best work usually lives where product needs meet technical constraints, especially when the system has to stay reliable under growth, changing requirements, and messy real-world data."
     ],
     careAbout: [

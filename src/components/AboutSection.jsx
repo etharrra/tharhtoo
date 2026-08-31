@@ -3,12 +3,12 @@ const aboutProfile = {
 	mobileLabel: "About / Backend Profile",
 	heading: "Backend-focused, Product-aware, Data-heavy.",
 	intro:
-		"I build the server-side systems that make product ideas usable: APIs, imports, authentication, background jobs, reporting flows, deployment paths, and operational scripts.",
+		"My work sits behind product surfaces: predictable APIs, resilient jobs and imports, and practical infrastructure for complex systems. Backend-focused, with full-stack React/Next.js experience and AI-assisted workflows using Codex and Claude.",
 	dossier: [
 		["Experience", "5+ years"],
 		["Core Stack", "Laravel, Node.js, Python, FastAPI, PHP, MySQL, Redis"],
 		["Infrastructure", "AWS EC2, S3, Lambda, API Gateway, IAM"],
-		["Recent Focus", "Signature Fitout AI workflow and analytics CMS"]
+		["Recent Focus", "AI-assisted workflows, streaming systems, and analytics platforms"]
 	],
 	education: [
 		{

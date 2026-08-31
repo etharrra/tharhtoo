@@ -13,11 +13,9 @@
 
 ## Profile
 
-Backend developer with 5+ years of experience designing and delivering production APIs, data-intensive workflows, and business applications. Specializes in **PHP/Laravel**, with additional experience in **JavaScript/Node.js**, **Python/FastAPI**, and **Go**.
+Backend developer with 5+ years of experience designing and delivering production APIs, data-intensive workflows, and business applications. Specializes in **PHP/Laravel**, with additional experience in **JavaScript/Node.js**, **Python/FastAPI**, and **Go**. Primarily backend-focused, with the ability to deliver frontend work (**React/Next.js**, AI-assisted tooling) when projects require it.
 
-Built real-time streaming platforms, AI-assisted document and quotation workflows, analytics systems, large-scale CSV ingestion pipelines, and receipt-scanning SaaS integrations. Experienced with **MySQL**, **PostgreSQL**, **Redis**, queues, WebSockets, SSE, MQTT, Stripe, and Google APIs.
-
-Comfortable owning backend delivery from architecture and testing through **AWS** deployment, CI/CD, background processing, and production operations. Works effectively with product, frontend, QA, and AI teams in Agile environments, with a focus on maintainable systems, reliable integrations, and clear business outcomes.
+Built real-time streaming platforms, AI-assisted document and quotation workflows, and large-scale CSV ingestion pipelines. Experienced with **MySQL**, **PostgreSQL**, **Redis**, queues, WebSockets, SSE, Stripe, and Google APIs. Comfortable owning backend delivery end-to-end — architecture, testing, **AWS** deployment, CI/CD, background processing, and production operations. Has led a small development team, including task delegation, PR review, and delivery workflow.
 
 ## Skills
 
@@ -41,10 +39,17 @@ June 2025 – Present
 
 * **Quality Assurance & Testing**: Ensured the robustness and reliability of backend solutions by implementing comprehensive testing strategies and participating in code reviews.
 
+### Backend Developer (Part-time, 2 months) at [ProHR Admin](https://prohrapp.com/)
+
+April 2026 – June 2026
+
+* Led a team of three junior developers building a multi-tenant HR and payroll platform.
+* Managed task planning and prioritization, reviewed pull requests, and established development workflow guidelines.
+* Introduced GitHub Actions CI/CD for automated testing, asset builds, and deployment to AWS Lightsail.
+
 ### Backend Developer (Remote) at [Pixels Magic Asia](https://www.pixelsmagic.com/)
 
-December 2023 – May 2025 (Full-time)
-June 2025 – Present (Part-time) (Hong Kong)
+December 2023 – June 2025 (Hong Kong)
 
 * **Developed and maintained dynamic content management systems** using **PHP, JavaScript, Node.js** **Laravel**, **Strapi**, and **Yii** frameworks, delivering robust and scalable solutions that improved site performance and efficiency.
 
@@ -110,18 +115,6 @@ June 2020 – February 2023 (Yangon, Myanmar)
 * Established GitLab CI/CD pipelines with automated tests and Prisma generation, plus separate staging and production deployments with database migrations and PM2 process management.
 **Technologies**: **Next.js 16**, **TypeScript**, **React 19**, **Prisma**, **MySQL**, **NextAuth**, **Google OAuth**, **Google Drive API**, **Google Sheets API**, **Google Cloud Vision**, **Groq**, **Stripe**, **GitLab CI/CD**, **PM2**.
 
-### ProHR Admin — Multi-tenant HR Management Platform
-
-**Objective**: Develop and deliver a multi-tenant HR and administration platform for managing employee operations, attendance, leave, approvals, timesheets, overtime, and payroll workflows.
-**My Role**:
-
-* Joined part-time as a Senior Developer, leading three junior developers and helping the team meet client deadlines.
-* Managed task planning and prioritization, reviewed pull requests, and established development workflow guidelines.
-* Introduced GitHub Actions CI/CD for automated testing, asset builds, and deployment to AWS Lightsail.
-* Designed and implemented payroll runs, timesheet processing, overtime requests and approvals, attendance corrections, and role-based permission groups.
-* Added automated tests and performance coverage for key payroll, timesheet, attendance, and approval workflows.
-**Technologies**: **Laravel 12**, **PHP 8.2**, **Blade**, **jQuery**, **MySQL**, **Spatie Laravel Permission**, **Laravel Sanctum**, **Laravel Excel**, **Redis**, **GitHub Actions**, **AWS Lightsail**, **Nginx**, **PHP-FPM**, **Vite**.
-
 ### Scalable CSV Ingestion and Processing Platform
 
 **Objective**: Build a resilient ingestion pipeline for processing large CSV datasets, including imports with more than one million records.
@@ -146,6 +139,18 @@ June 2020 – February 2023 (Yangon, Myanmar)
 * Created reusable import/export components and automated feature tests for API, calculation, and file workflows.
 * Maintained Docker/Azure runtime configuration and GitHub Actions deployment workflows for staging and production.
 **Technologies**: **Laravel 12**, **PHP 8.2**, **Filament 3**, **Laravel Sanctum**, **MySQL**, **Maatwebsite Excel**, **Redis/Predis**, **REST APIs**, **PestPHP**, **GitHub Actions**, **Azure**.
+
+### ProHR Admin — Multi-tenant HR Management Platform
+
+**Objective**: Develop and deliver a multi-tenant HR and administration platform for managing employee operations, attendance, leave, approvals, timesheets, overtime, and payroll workflows.
+**My Role**:
+
+* Joined part-time as a Senior Developer, leading three junior developers and helping the team meet client deadlines.
+* Managed task planning and prioritization, reviewed pull requests, and established development workflow guidelines.
+* Introduced GitHub Actions CI/CD for automated testing, asset builds, and deployment to AWS Lightsail.
+* Designed and implemented payroll runs, timesheet processing, overtime requests and approvals, attendance corrections, and role-based permission groups.
+* Added automated tests and performance coverage for key payroll, timesheet, attendance, and approval workflows.
+**Technologies**: **Laravel 12**, **PHP 8.2**, **Blade**, **jQuery**, **MySQL**, **Spatie Laravel Permission**, **Laravel Sanctum**, **Laravel Excel**, **Redis**, **GitHub Actions**, **AWS Lightsail**, **Nginx**, **PHP-FPM**, **Vite**.
 
 ### MySkinRecipes E-commerce Platform Migration
 

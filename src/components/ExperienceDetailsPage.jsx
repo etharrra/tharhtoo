@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import ContactSection from "./ContactSection.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
-import { resumeExperienceDetails } from "../content.js";
+import { experienceDetailContext, resumeExperienceDetails } from "../content.js";
 
 const detailNav = ["Projects", "About", "Experience", "Contact"];
 
@@ -173,6 +173,7 @@ export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
 			resumeExperienceDetails.map((role) => ({
 				...role,
 				title: `${role.role} - ${role.company}`,
+				tools: experienceDetailContext[role.company] ?? role.tools,
 			})),
 		[]
 	);
