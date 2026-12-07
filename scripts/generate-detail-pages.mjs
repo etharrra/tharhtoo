@@ -3,6 +3,7 @@ import { createServer } from "vite";
 
 const server = await createServer({
   configFile: false,
+  optimizeDeps: { noDiscovery: true, include: [] },
   server: { middlewareMode: true, ws: false, watch: null },
 });
 

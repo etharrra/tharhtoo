@@ -190,7 +190,7 @@ export const resumeProjectDetails = [
 export const resumeExperienceDetails = parseResumeExperience(resumeMarkdown);
 export const experienceDetailContext = {
   "High Ground":
-    "PHP, Laravel, Python, FastAPI, MySQL, PostgreSQL, Redis, Docker, AWS, Azure deployment configuration, CI/CD",
+    "PHP, Laravel, Python, FastAPI, MySQL, PostgreSQL, Redis, Docker, AWS, CI/CD",
   ProHR:
     "Laravel, PHP, Blade, jQuery, MySQL, Redis, GitHub Actions, AWS Lightsail",
   "Pixels Magic Asia":
@@ -305,7 +305,7 @@ export const portfolioContent = {
     dossier: [
       ["Backend", "PHP, Laravel, Python, FastAPI, Node.js, Go"],
       ["Frontend & data", "React, Next.js, PostgreSQL, MySQL, Redis"],
-      ["Cloud delivery", "AWS, Docker, CI/CD. Hands-on Azure deployment configuration."],
+      ["Cloud delivery", "AWS, Docker, CI/CD"],
       ["Languages", "English C2 · Japanese JLPT N4"],
     ],
     education: [
@@ -323,13 +323,13 @@ export const portfolioContent = {
     ["languages", "JavaScript, TypeScript, PHP, Python, Go, SQL"],
     ["frameworks", "React, Next.js, Laravel, FastAPI, Node.js"],
     ["data", "PostgreSQL, MySQL, Redis, MongoDB"],
-    ["ops", "AWS, Azure, Docker, CI/CD"],
+    ["ops", "AWS, Docker, CI/CD"],
   ],
   skills: [
     ["Full-Stack Development", "PHP, Laravel, Python, FastAPI, Node.js, Go, REST APIs, GraphQL, React, Next.js, TypeScript, Livewire, Tailwind CSS, Filament"],
     ["Data & System Architecture", "MySQL, PostgreSQL, Redis, MongoDB, SQL optimization, data ingestion, asynchronous processing, queues, WebSockets, SSE, MQTT, event-driven workflows"],
     ["AI Integration", "Agentic AI workflows, LLM integration, structured outputs, OCR, OpenRouter, Groq"],
-    ["Cloud, DevOps & Testing", "AWS, Azure deployment configuration, Docker, Linux, CI/CD with GitHub Actions, Bitbucket Pipelines, and GitLab, automated testing with PHPUnit and PestPHP, code reviews, Agile, Scrum"],
+    ["Cloud, DevOps & Testing", "AWS, Docker, Linux, CI/CD with GitHub Actions, Bitbucket Pipelines, and GitLab, automated testing with PHPUnit and PestPHP, code reviews, Agile, Scrum"],
   ],
   contact: {
     heading: "Building something complex? Let’s make it practical.",

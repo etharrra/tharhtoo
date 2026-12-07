@@ -22,7 +22,7 @@ Built real-time streaming platforms, AI-assisted document and quotation workflow
 * **Backend Engineering**: PHP and Laravel (primary stack), Python, FastAPI, Node.js, Go, REST APIs, GraphQL
 * **Databases & Data Processing**: MySQL, PostgreSQL, Redis, MongoDB, SQL optimization, data ingestion
 * **AI Engineering & Integration**: Agentic AI workflows, LLM integration, structured outputs, OCR, OpenRouter, Groq
-* **Cloud & DevOps**: AWS, Azure (hands-on deployment and runtime configuration), Docker, GitHub Actions, Bitbucket Pipelines, GitLab CI/CD, Linux
+* **Cloud & DevOps**: AWS, Docker, GitHub Actions, Bitbucket Pipelines, GitLab CI/CD, Linux
 * **System Architecture**: Asynchronous processing, queues, WebSockets, SSE, MQTT, event-driven workflows
 * **Frontend Development**: React, Next.js, TypeScript, Livewire, Tailwind CSS, Filament
 * **Testing & Engineering Practices**: PHPUnit, PestPHP, automated testing, code reviews, Agile, Scrum
@@ -151,8 +151,8 @@ June 2020 – February 2023 (Yangon, Myanmar)
 * Built validated CSV/XLSX ingestion and export workflows using staged tables, chunked background jobs, bulk database operations, file tracking, and user notifications.
 * Implemented SSO token exchange with Laravel Sanctum, optimized SQL aggregation endpoints for chart data, and scheduled synchronization jobs.
 * Created reusable import/export components and automated feature tests for API, calculation, and file workflows.
-* Maintained Docker/Azure runtime configuration and GitHub Actions deployment workflows for staging and production.
-**Technologies**: **Laravel 12**, **PHP 8.2**, **Filament 3**, **Laravel Sanctum**, **MySQL**, **Maatwebsite Excel**, **Redis/Predis**, **REST APIs**, **PestPHP**, **GitHub Actions**, **Azure**.
+* Maintained Docker runtime configuration and GitHub Actions deployment workflows for staging and production.
+**Technologies**: **Laravel 12**, **PHP 8.2**, **Filament 3**, **Laravel Sanctum**, **MySQL**, **Maatwebsite Excel**, **Redis/Predis**, **REST APIs**, **PestPHP**, **GitHub Actions**.
 
 ### MySkinRecipes E-commerce Platform Migration
 
