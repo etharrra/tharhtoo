@@ -7,14 +7,10 @@ import ExperienceSection from "./components/ExperienceSection.jsx";
 import SkillsSection from "./components/SkillsSection.jsx";
 import ContactSection from "./components/ContactSection.jsx";
 import ProjectDetailsPage from "./components/ProjectDetailsPage.jsx";
+import { setPageMetadata } from "./pageMetadata.js";
 import ExperienceDetailsPage from "./components/ExperienceDetailsPage.jsx";
 
 const navItems = ["Projects", "About", "Experience", "Contact"];
-const mobileMetaRows = [
-	(heroMeta) => heroMeta[0],
-	(heroMeta) => heroMeta.slice(1).filter(Boolean).join(" / ")
-];
-
 function readDesktopScale() {
 	if (window.innerWidth < 768 || window.innerWidth >= 1440) {
 		return 1;
@@ -55,7 +51,6 @@ function parseDetailPath(pathname) {
 
 export default function App() {
 	const { hero } = portfolioContent;
-	const mobileMeta = mobileMetaRows.map((formatRow) => formatRow(hero.meta));
 	const [locationState, setLocationState] = useState(readLocation);
 	const [desktopScale, setDesktopScale] = useState(readDesktopScale);
 	const { pathname, hash } = locationState;
@@ -102,29 +97,9 @@ export default function App() {
 	}, [hash, route]);
 
 	useEffect(() => {
-		if (route === "project-details") {
-			document.title = "Projects — Thar Htoo | Backend Developer";
-		} else if (route === "experience-details") {
-			document.title = "Experience — Thar Htoo | Backend Developer";
-		} else {
-			document.title = "Thar Htoo | Backend Developer";
+		if (route === "home") {
+			setPageMetadata(portfolioContent.pageTitle, portfolioContent.description);
 		}
-		const desc = document.querySelector('meta[name="description"]');
-		if (desc) {
-			if (route === "project-details") desc.setAttribute("content", "Detailed project notes for backend-heavy work — Thar Htoo.");
-			else if (route === "experience-details") desc.setAttribute("content", "Role history with context — Thar Htoo.");
-			else desc.setAttribute("content", "Portfolio of Thar Htoo, a backend developer focused on Laravel, Node.js, Python, production APIs, AI-assisted workflows, and data-intensive systems.");
-		}
-	}, [route]);
-
-	useEffect(() => {
-		const onNotFound = () => {
-			if (route !== "home" && route !== "project-details" && route !== "experience-details") {
-				window.history.replaceState(null, "", "/");
-				setLocationState(readLocation());
-			}
-		};
-		onNotFound();
 	}, [route]);
 
 	if (route === "project-details") {
@@ -145,7 +120,7 @@ export default function App() {
 
 	return (
 		<main className="app" style={{ "--desktop-scale": desktopScale }}>
-			<HeroSection hero={hero} mobileMeta={mobileMeta} navItems={navItems} />
+			<HeroSection hero={hero} navItems={navItems} />
 			<ProjectLedgerSection />
 			<AboutSection />
 			<ExperienceSection />

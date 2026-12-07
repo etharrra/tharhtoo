@@ -82,7 +82,7 @@ function parseResumeProjects(markdown) {
 
 function splitExperienceEntries(markdown) {
   const sectionMatch = markdown.match(
-    /## Professional Experiences\s+([\s\S]*?)(?=\n## [^\n]+|$)/
+    /## Professional Experience\s+([\s\S]*?)(?=\n## [^\n]+|$)/
   );
 
   if (!sectionMatch) {
@@ -158,14 +158,14 @@ const projectLinks = {
     { label: "GITHUB REPOSITORY", href: "https://github.com/etharrra/csv-upload" },
   ],
   "MySkinRecipes E-commerce Platform Migration": [
-    { label: "WEBSITE", href: "http://www.myskinrecipes.com/shop" },
+    { label: "WEBSITE", href: "https://www.myskinrecipes.com/shop" },
   ],
 };
 
 const weddingInvitationProject = {
   id: "th-ynd-wedding-invitation",
-  number: "08",
   title: "Thar & Ynd Wedding Invitation",
+  category: "Personal projects",
   objective:
     "Create a personal wedding invitation website that brings together a distinctive visual identity and a complete digital invitation experience.",
   responsibilities: [
@@ -190,13 +190,13 @@ export const resumeProjectDetails = [
 export const resumeExperienceDetails = parseResumeExperience(resumeMarkdown);
 export const experienceDetailContext = {
   "High Ground":
-    "Projects: Signature Fitout AI-assisted estimation and quotation platform; Korean Meditech streaming backend; iPad Analytics CMS for a US pharmacy company. Tools: Laravel, Filament, Livewire, PHP, Python, FastAPI, MySQL, PostgreSQL, Redis, AWS, Bitbucket Pipelines.",
+    "PHP, Laravel, Python, FastAPI, MySQL, PostgreSQL, Redis, Docker, AWS, Azure deployment configuration, CI/CD",
   ProHR:
-    "Project: ProHR Admin panel. Tools: Laravel, PHP, Blade, jQuery, MySQL, Redis, GitHub Actions, AWS Lightsail.",
+    "Laravel, PHP, Blade, jQuery, MySQL, Redis, GitHub Actions, AWS Lightsail",
   "Pixels Magic Asia":
-    "Client CMS projects for Qeelin, Shiseido, Serge Lutens, Issey Miyake, and Narciso Rodriguez. Tools: PHP, JavaScript, Node.js, Laravel, Yii, Strapi, Next.js, AWS EC2, EBS, Lambda, API Gateway, IAM, Shell scripting.",
+    "PHP, JavaScript, Node.js, Laravel, Yii, Strapi, Next.js, AWS EC2, EBS, Lambda, API Gateway, IAM, shell scripting",
   MySkinRecipes:
-    "Project: MySkinRecipes e-commerce platform. Tools: PrestaShop, Laravel, Roach PHP, PHP, MySQL, Redis, Symfony, TypeScript.",
+    "PrestaShop, Laravel, Roach PHP, PHP, MySQL, Redis, Symfony, TypeScript",
 };
 export const experienceCompanyLinks = {
   "High Ground": "https://highground.life/",
@@ -211,96 +211,135 @@ export const featuredProjectIds = {
 	scalableCsvIngestion: "scalable-csv-ingestion-and-processing-platform",
 	ipadAnalyticsCms: "ipad-analytics-cms",
 };
+
+export const experienceProjects = {
+  "High Ground": [
+    { id: featuredProjectIds.signatureFitout, label: "Signature Fitout" },
+    { id: featuredProjectIds.streamingServiceBackend, label: "Korean Meditech Streaming Platform" },
+    { id: featuredProjectIds.ipadAnalyticsCms, label: "US Pharmacy Analytics CMS" },
+  ],
+  ProHR: [{ id: "prohr-admin-multi-tenant-hr-management-platform", label: "ProHR Admin" }],
+  MySkinRecipes: [{ id: "myskinrecipes-migration", label: "MySkinRecipes E-commerce Platform" }],
+};
+
+export const signatureFitoutCaseStudy = {
+  problem: "Fitout estimators need to turn specifications and drawings into a priced scope and a quotation. Each quote line must be reviewable against the original documents and its cost basis.",
+  workflow: ["Ingest documents", "Extract scope and quantities", "Calculate prices", "Validate quote lines", "Review and approve"],
+};
+
+export const projectLedger = [
+	{
+		id: featuredProjectIds.signatureFitout,
+		client: "Signature Fitout",
+		title: "AI-Assisted Fitout Estimation",
+		summary:
+			"Document ingestion, agent workflow checkpoints, source-grounded scope extraction, pricing, and quotation delivery.",
+		outcome: "Made complex fitout estimation more traceable, reviewable, and resilient.",
+		stack: "Laravel / Livewire / Python / FastAPI / PostgreSQL",
+		highlights: ["agent workflow", "source evidence", "quotation delivery"],
+		tone: "bronze"
+	},
+	{
+		id: featuredProjectIds.streamingServiceBackend,
+		client: "Korean Meditech",
+		title: "Streaming Service Backend",
+		summary:
+			"Laravel system-of-record and API layer for real-time host-client streaming, device validation, and analytics.",
+		outcome: "Connected CRM, B2C apps, and Raspberry Pi devices through scalable APIs and live sync.",
+		stack: "Laravel / MySQL / Redis / MQTT / SSE / Stripe",
+		highlights: ["host-client streaming", "device validation", "analytics"],
+		tone: "slate"
+	},
+	{
+		id: featuredProjectIds.scalableCsvIngestion,
+		client: "Data Engineering",
+		title: "Scalable CSV Ingestion",
+		summary: "Direct S3 uploads, SQS notifications, and queued MySQL writes with live progress updates.",
+		outcome: "Designed to support imports with more than one million records.",
+		stack: "Laravel / MySQL / Redis / AWS S3 / Amazon SQS",
+		highlights: ["batched jobs", "upload tracking", "live progress"],
+		tone: "slate"
+	},
+	{
+		id: featuredProjectIds.aidely,
+		client: "Aidely",
+		title: "Receipt Scanner SaaS",
+		summary:
+			"OCR and AI receipt parsing with Google Drive, Google Sheets, usage limits, duplicate detection, and Stripe billing.",
+		outcome: "Connected document extraction to organized records and dependable SaaS operations.",
+		stack: "Next.js / TypeScript / Prisma / Google APIs / Stripe",
+		highlights: ["OCR and AI", "Google integrations", "billing workflows"],
+		tone: "bronze"
+	}
+];
+
+const email = "tharhtoo.developer@gmail.com";
+const phone = "+66 64 746 8125";
+
 export const portfolioContent = {
+  pageTitle: "Thar Htoo | Sr. Software Engineer",
+  description: "Thar Htoo is a Sr. Software Engineer in Bangkok with 6+ years of experience in full-stack development, backend systems, AI integration, and cloud delivery.",
+  cv: { label: "Download CV", href: "/thar-htoo-cv.pdf" },
   hero: {
     name: "Thar Htoo",
-    role: "Backend Developer",
-    lead: "I build production APIs, data-intensive workflows, and business applications with Laravel, Node.js, Python, FastAPI, Go, and AWS.",
-    mobileLead: "Production APIs, AI-assisted workflows, integrations, and data-heavy systems that stay practical as products grow.",
-    intro:
-      "Backend developer with 5+ years of experience designing and delivering production APIs, data-intensive workflows, and business applications. Primarily backend-focused, with the ability to deliver frontend work with React/Next.js and AI-assisted tooling when projects require it.",
-    meta: ["Bangkok, Thailand", "5+ years"],
-    links: [
-      { label: "Email", href: "mailto:iterdare.2977@gmail.com" },
-      { label: "GitHub", href: "https://github.com/etharrra" },
-      { label: "LinkedIn", href: "https://linkedin.com/in/etharrra" }
-    ]
+    role: "Sr. Software Engineer",
+    kicker: "Sr. Software Engineer / 6+ years of experience",
+    lead: "I build full-stack applications, backend systems, and production APIs.",
+    stack: ["PHP", "Laravel", "Python", "FastAPI", "Node.js", "PostgreSQL", "AWS"],
+    intro: "I deliver production software for international clients, from system architecture and development through deployment and operations.",
+    meta: ["Bangkok, Thailand", "Open to opportunities"],
   },
-	projects: [
-	    {
-	      title: "Signature Fitout — AI-Assisted Fitout Estimation and Quotation Platform",
-	      mission: "Coordinate document analysis, scope extraction, quantity calculation, pricing, validation, and quotation drafting for fitout projects.",
-	      role: "Improved the multi-stage workflow, page-aware ingestion, Livewire agent workspace, chat UI, audit views, currency handling, and human-in-the-loop clarification gates.",
-	      stack: ["Laravel 13", "Livewire 4", "Python", "FastAPI", "PostgreSQL", "OpenRouter"],
-	      highlights: ["agent workflow", "source-grounded ingestion", "quotation delivery"]
-	    },
-	    {
-	      title: "Streaming Service Backend for Korean Meditech Company",
-      mission:
-        "Build the Laravel system-of-record and API layer for a large real-time meditech streaming platform.",
-      role:
-        "Designed the Laravel backend, versioned REST APIs, domain models, Filament administration, live connection data, billing, and device workflows.",
-      stack: ["Laravel 12", "PHP 8.2", "MySQL", "Redis", "MQTT", "SSE"],
-      highlights: [
-        "Designed authentication and validation flows for host and client devices.",
-        "Tracked connection sessions, streaming durations, and organization-level analytics.",
-        "Built APIs consumed by multiple client apps and the streaming server."
-      ]
-    },
-	    {
-	      title: "Aidely (Receipt Scanner SaaS)",
-	      mission: "Build a receipt-scanning SaaS that uses OCR and AI to extract structured receipt data, store images in Google Drive, and write organized records to Google Sheets.",
-	      role: "Owned Google OAuth, Drive and Sheets APIs, Cloud Vision OCR, Groq parsing with fallbacks, receipt history, duplicate detection, usage limits, billing, and deployment pipelines.",
-	      stack: ["Next.js 16", "TypeScript", "Prisma", "MySQL", "Google APIs", "Stripe"],
-	      highlights: ["OCR and AI parsing", "Google integrations", "billing workflows"]
-	    },
-	    {
-      title: "iPad Analytics CMS for US Pharmacy Company",
-      mission:
-        "Build a Laravel Filament CMS and analytics backend for a data-heavy internal iPad application.",
-      role:
-        "Designed the Filament portal, relational models, authenticated REST APIs, validated CSV/XLSX workflows, chart endpoints, synchronization jobs, and automated tests.",
-      stack: ["Laravel 12", "Filament 3", "MySQL", "Redis", "Maatwebsite Excel", "Pest"],
-      highlights: [
-        "Built chunked CSV and Excel imports with validation, staged processing, and job queues.",
-        "Implemented optimized SQL-backed chart endpoints for the iPad app.",
-        "Added file tracking, user notifications, and reusable import/export components."
-      ]
-    },
+  highlights: [
+    ["6+", "Years of experience"],
+    ["1M+", "Records supported by the CSV ingestion pipeline"],
+    ["3", "Developers led at ProHR"],
+    ["Global", "Enterprise client experience"],
   ],
   about: {
+    heading: "From system design to production.",
     paragraphs: [
-      "I enjoy building systems that sit behind the product surface: production APIs, ingestion pipelines, scheduled jobs, admin backends, reporting flows, deployment paths, and operational scripts.",
-      "My best work usually lives where product needs meet technical constraints, especially when the system has to stay reliable under growth, changing requirements, and messy real-world data."
+      "I’m a Sr. Software Engineer with 6+ years of experience delivering production software.",
+      "I build REST APIs, background jobs, data pipelines, and AI integrations. I also deliver full-stack features, automate tests and deployments, and support software in production.",
+      "My international client work includes CMS projects for Qeelin and Shiseido, real-time streaming for a Korean meditech company, and analytics for a US pharmacy company.",
     ],
-    careAbout: [
-      "Clarity in system design",
-      "Reliable background processing",
-      "Maintainable APIs",
-      "Practical delivery with teams"
-    ]
+    dossier: [
+      ["Backend", "PHP, Laravel, Python, FastAPI, Node.js, Go"],
+      ["Frontend & data", "React, Next.js, PostgreSQL, MySQL, Redis"],
+      ["Cloud delivery", "AWS, Docker, CI/CD. Hands-on Azure deployment configuration."],
+      ["Languages", "English C2 · Japanese JLPT N4"],
+    ],
+    education: [
+      { school: "University of West Yangon", meta: "Bachelor of Arts in English / 2015–2019" },
+      { school: "KMD Institute", meta: "Diploma in Web Development / 2019" },
+    ],
+    certifications: [
+      { label: "SQL (Advanced) · HackerRank", href: "https://www.hackerrank.com/certificates/88b934b9eacd" },
+      { label: "JavaScript Algorithms and Data Structures · freeCodeCamp", href: "https://www.freecodecamp.org/certification/fcc210b3c7c-347b-4a64-9a9b-0b40d6f05d21/javascript-algorithms-and-data-structures" },
+      { label: "Back End Development and APIs · freeCodeCamp", href: "https://www.freecodecamp.org/certification/fcc210b3c7c-347b-4a64-9a9b-0b40d6f05d21/back-end-development-and-apis" },
+    ],
   },
-  experience: parseResumeExperience(resumeMarkdown),
+  skillsHeading: "A full-stack toolkit with real production range.",
+  skillsOverview: [
+    ["languages", "JavaScript, TypeScript, PHP, Python, Go, SQL"],
+    ["frameworks", "React, Next.js, Laravel, FastAPI, Node.js"],
+    ["data", "PostgreSQL, MySQL, Redis, MongoDB"],
+    ["ops", "AWS, Azure, Docker, CI/CD"],
+  ],
   skills: [
-    {
-      group: "Backend Systems",
-      items: ["Laravel", "Node.js", "PHP", "Python", "FastAPI", "Go", "REST APIs", "GraphQL", "WebSockets"]
-    },
-    {
-      group: "Data and Infrastructure",
-      items: ["MySQL", "Redis", "PostgreSQL", "MongoDB", "AWS", "Stripe", "Google APIs", "Cron", "Queues"]
-    },
-    {
-      group: "Delivery and Quality",
-      items: ["PHPUnit", "Pest", "CI/CD", "Code Reviews", "Agile/Scrum", "Automation"]
-    }
+    ["Full-Stack Development", "PHP, Laravel, Python, FastAPI, Node.js, Go, REST APIs, GraphQL, React, Next.js, TypeScript, Livewire, Tailwind CSS, Filament"],
+    ["Data & System Architecture", "MySQL, PostgreSQL, Redis, MongoDB, SQL optimization, data ingestion, asynchronous processing, queues, WebSockets, SSE, MQTT, event-driven workflows"],
+    ["AI Integration", "Agentic AI workflows, LLM integration, structured outputs, OCR, OpenRouter, Groq"],
+    ["Cloud, DevOps & Testing", "AWS, Azure deployment configuration, Docker, Linux, CI/CD with GitHub Actions, Bitbucket Pipelines, and GitLab, automated testing with PHPUnit and PestPHP, code reviews, Agile, Scrum"],
   ],
   contact: {
-    closing:
-      "If you're building a backend-heavy product and need someone who can make complex systems practical, I'd be glad to talk.",
+    heading: "Building something complex? Let’s make it practical.",
+    closing: "I’m exploring software engineering opportunities in Thailand, Singapore, and international remote teams.",
     location: "Bangkok, Thailand",
-    email: "iterdare.2977@gmail.com",
-    github: "https://github.com/etharrra",
-    linkedin: "https://linkedin.com/in/etharrra"
-  }
+    links: [
+      { label: email, href: `mailto:${email}` },
+      { label: phone, href: `tel:${phone.replaceAll(" ", "")}` },
+      { label: "LinkedIn", href: "https://linkedin.com/in/etharrra" },
+      { label: "GitHub", href: "https://github.com/etharrra" },
+    ],
+  },
 };

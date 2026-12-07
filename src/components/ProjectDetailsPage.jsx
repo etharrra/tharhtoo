@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import ContactSection from "./ContactSection.jsx";
+import DetailBreadcrumbs from "./DetailBreadcrumbs.jsx";
+import { setPageMetadata } from "../pageMetadata.js";
 import ThemeToggle from "./ThemeToggle.jsx";
-import { resumeProjectDetails, featuredProjectIds } from "../content.js";
+import { resumeProjectDetails, featuredProjectIds, signatureFitoutCaseStudy, portfolioContent } from "../content.js";
 
 const detailNav = ["Projects", "About", "Experience", "Contact"];
 
@@ -17,7 +19,7 @@ function ProjectDetailsNav({ isScrolled }) {
 	return (
 		<nav className="hero-nav hero-nav--detail" aria-label="Project details navigation" data-scrolled={isScrolled}>
 			<a className="hero-wordmark" href="/">
-				THAR HTOO / BACKEND
+				THAR HTOO
 			</a>
 			<div className="hero-nav-links">
 				{detailNav.map((item) => (
@@ -25,6 +27,7 @@ function ProjectDetailsNav({ isScrolled }) {
 						{item.toUpperCase()}
 					</a>
 				))}
+				<a href={portfolioContent.cv.href} download>{portfolioContent.cv.label.toUpperCase()}</a>
 				<ThemeToggle />
 			</div>
 		</nav>
@@ -39,6 +42,7 @@ function ProjectDetailsMobileHeader({ isMenuOpen, onToggle }) {
 					THAR HTOO
 				</a>
 				<div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+					<a className="detail-mobile-cv" href={portfolioContent.cv.href} download>{portfolioContent.cv.label.toUpperCase()}</a>
 					<ThemeToggle />
 					<button
 						aria-controls="project-details-mobile-menu"
@@ -67,43 +71,62 @@ function ProjectDetailsMobileHeader({ isMenuOpen, onToggle }) {
 }
 
 function ProjectIndex({ mobile = false, projects, activeProjectId, onSelect }) {
+	const groups = [
+		["Engineering projects", projects.filter((project) => !project.category)],
+		["Personal projects", projects.filter((project) => project.category)],
+	];
 	return (
 		<div className={mobile ? "project-details-mobile-index" : "project-details-index"}>
-			{mobile ? <p className="project-details-index-label">More projects</p> : null}
-			{projects.map((project) => {
-				const isActive = project.id === activeProjectId;
-				return (
-					<button
-						className="project-details-index-row"
-						data-active={isActive}
-						key={project.id}
-						onClick={() => onSelect(project.id)}
-						type="button"
-					>
-						<span>{project.number}</span>
-						<p>{project.title}</p>
-					</button>
-				);
-			})}
+			{groups.map(([label, entries]) => (
+				<div key={label} className="project-index-group">
+					<h2 className="project-details-index-label">{label}</h2>
+					{entries.map((project) => {
+						const isActive = project.id === activeProjectId;
+						return (
+							<button
+								aria-current={isActive ? "page" : undefined}
+								className="project-details-index-row"
+								data-active={isActive}
+								key={project.id}
+								onClick={() => onSelect(project.id)}
+								type="button"
+							>
+								{project.number && <span>{project.number}</span>}
+								<p>{project.title}</p>
+							</button>
+						);
+					})}
+				</div>
+			))}
 		</div>
 	);
 }
 
-function CaseStudy({ project, mobile = false }) {
+function CaseStudy({ project, mobile = false, headingRef }) {
+	const study = project.id === featuredProjectIds.signatureFitout ? signatureFitoutCaseStudy : null;
 	return (
 		<article className={mobile ? "project-details-mobile-case" : "project-details-case"}>
 			<div className="project-details-case-header">
-				<p>{project.number}</p>
-				<h2>{project.title}</h2>
+				{project.number && <p>{project.number}</p>}
+				<h2 ref={headingRef} tabIndex={mobile ? -1 : undefined}>{project.title}</h2>
 			</div>
 
 			<div className="project-details-case-block">
-				<p className="project-details-case-label">OBJECTIVE</p>
-				<p className="project-details-objective">{project.objective}</p>
+				<h3 className="project-details-case-label">{project.category ? "Project goal" : "Business problem"}</h3>
+				<p className="project-details-objective">{study?.problem ?? project.objective}</p>
 			</div>
 
+			{study && (
+				<figure className="project-details-case-block case-workflow">
+					<figcaption className="project-details-case-label">System overview · Conceptual workflow</figcaption>
+					<ol>
+						{study.workflow.map((step) => <li key={step}>{step}</li>)}
+					</ol>
+				</figure>
+			)}
+
 			<div className="project-details-case-block">
-				<p className="project-details-case-label">RESPONSIBILITIES</p>
+				<h3 className="project-details-case-label">My contributions</h3>
 				<ul className="project-details-responsibilities">
 					{project.responsibilities.map((item, idx) => (
 						<li key={`${project.id}-resp-${idx}`}>{item}</li>
@@ -112,7 +135,7 @@ function CaseStudy({ project, mobile = false }) {
 			</div>
 
 			<div className="project-details-case-block">
-				<p className="project-details-case-label">TECHNOLOGIES</p>
+				<h3 className="project-details-case-label">Technology stack</h3>
 				<p className="project-details-technologies">{project.technologies}</p>
 				{project.links?.length ? (
 					<div className="project-details-project-links">
@@ -138,6 +161,7 @@ export default function ProjectDetailsPage({ initialProjectNumber = "" }) {
 	);
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isScrolled, setIsScrolled] = useState(false);
+	const mobileHeading = useRef(null);
 
 	useEffect(() => {
 		const updateScrolled = () => setIsScrolled(window.scrollY > 8);
@@ -160,7 +184,7 @@ export default function ProjectDetailsPage({ initialProjectNumber = "" }) {
 
 	useEffect(() => {
 		if (!activeProject) return;
-		document.title = `${activeProject.title} — Projects | Thar Htoo`;
+		setPageMetadata(`${activeProject.title} — ${portfolioContent.pageTitle}`, activeProject.objective);
 	}, [activeProject]);
 
 	useEffect(() => {
@@ -206,22 +230,13 @@ export default function ProjectDetailsPage({ initialProjectNumber = "" }) {
 		<>
 			<section
 				className="project-details-page"
-				aria-labelledby="project-details-title"
+				aria-label="Engineering Case Studies"
 			>
 				<div className="project-details-desktop">
 					<ProjectDetailsNav isScrolled={isScrolled} />
 
-					<p className="project-details-label">
-						PROJECT DETAILS / CASE STUDY ARCHIVE
-					</p>
-					<h1 id="project-details-title">
-						Detailed project notes for backend-heavy work.
-					</h1>
-					<p className="project-details-intro">
-						Each project is structured for a detail page: objective,
-						responsibilities, and technologies. Larger production systems get
-						more room than smaller archive work.
-					</p>
+					<DetailBreadcrumbs section="Projects" current={activeProject?.title} />
+					<h1>Engineering Case Studies</h1>
 					<div className="project-details-content-rule" />
 
 					<ProjectIndex
@@ -239,23 +254,18 @@ export default function ProjectDetailsPage({ initialProjectNumber = "" }) {
 					/>
 
 					<div className="project-details-mobile-hero">
-						<p className="project-details-label">PROJECT DETAILS</p>
-						<h1>Detailed project notes for backend-heavy work.</h1>
-						<p>
-							A compact mobile version of the case-study archive. Each project
-							keeps the same Objective, Responsibilities, and Technologies
-							structure.
-						</p>
+						<DetailBreadcrumbs section="Projects" current={activeProject?.title} />
+						<h1>Engineering Case Studies</h1>
 					</div>
 
-					{activeProject ? <CaseStudy mobile project={activeProject} /> : null}
+					{activeProject ? <CaseStudy mobile project={activeProject} headingRef={mobileHeading} /> : null}
 					<ProjectIndex
 						mobile
 						projects={projects}
 						activeProjectId={activeProject?.id}
 						onSelect={(projectId) => {
 							setActiveProjectId(projectId);
-							setIsMenuOpen(false);
+							requestAnimationFrame(() => mobileHeading.current?.focus());
 						}}
 					/>
 				</div>

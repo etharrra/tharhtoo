@@ -1,19 +1,20 @@
+import { portfolioContent } from "../content.js";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle.jsx";
 
-function HeroLink({ label, href }) {
-	const isExternal = href.startsWith("http");
+function HeroActions({ mobile = false }) {
+	const { cv } = portfolioContent;
+	const className = mobile ? "hero-mobile-cta" : "hero-link";
 
 	return (
-		<a
-			aria-label={`${label} link`}
-			className="hero-link"
-			href={href}
-			{...(isExternal ? { rel: "noreferrer noopener", target: "_blank" } : {})}
-		>
-			<span>{label.toUpperCase()}</span>
-			<span aria-hidden="true">↗</span>
-		</a>
+		<div className={mobile ? "hero-mobile-actions" : "hero-links"}>
+			<a className={className} href="/#projects">
+				<span>View Projects</span><span aria-hidden="true">→</span>
+			</a>
+			<a className={`${className} cv-action`} href={cv.href} download>
+				<span>{cv.label}</span><span aria-hidden="true">↓</span>
+			</a>
+		</div>
 	);
 }
 
@@ -21,7 +22,7 @@ function getNavHref(item) {
 	return `/#${item.toLowerCase()}`;
 }
 
-export default function HeroSection({ hero, mobileMeta, navItems = [] }) {
+export default function HeroSection({ hero, navItems = [] }) {
 	const [isScrolled, setIsScrolled] = useState(false);
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -58,7 +59,7 @@ export default function HeroSection({ hero, mobileMeta, navItems = [] }) {
 					data-scrolled={isScrolled}
 				>
 					<a className="hero-wordmark" href="/">
-						THAR HTOO / BACKEND
+						{hero.name.toUpperCase()}
 					</a>
 					<div className="hero-nav-links">
 						{navItems.map((item) => (
@@ -71,54 +72,20 @@ export default function HeroSection({ hero, mobileMeta, navItems = [] }) {
 				</nav>
 
 				<div className="hero-heading-block">
-					<p className="hero-kicker">BACKEND SPECIALIST / 5+ YEARS</p>
+					<p className="hero-kicker">{hero.kicker.toUpperCase()}</p>
 					<h1 id="hero-title">
 						<span>{hero.name}</span>
 						<span>{hero.role}</span>
 					</h1>
 				</div>
 
-				<div className="hero-portrait" aria-label="Portrait of Thar Htoo" />
+				<div className="hero-portrait" role="img" aria-label="Portrait of Thar Htoo" />
 				<div className="hero-bronze-marker" aria-hidden="true" />
 
 				<div className="hero-intro">
-					{(() => {
-						const parts = hero.lead.split(" with ");
-						const leadText = parts[0] ? `${parts[0]}.` : hero.lead;
-						const stackRaw = parts[1] ? parts[1].replace(/\.$/, "") : "";
-						const stackItems = stackRaw
-							? stackRaw
-									.replace(/\s+and\s+/i, ", ")
-									.split(",")
-									.map((s) => s.trim())
-									.filter(Boolean)
-							: [];
-						return (
-							<>
-								<p className="hero-lead">{leadText}</p>
-								{stackItems.length ? (
-									<p className="hero-stack" aria-label="Core stack">
-										{stackItems.map((item, i) => (
-											<span key={item}>
-												{item.toUpperCase()}
-												{i < stackItems.length - 1 ? (
-													<span aria-hidden="true" className="hero-stack-sep">
-														{" "}
-														·{" "}
-													</span>
-												) : null}
-											</span>
-										))}
-									</p>
-								) : null}
-							</>
-						);
-					})()}
-					<p className="hero-support">
-						My work sits behind product surfaces: APIs that stay predictable,
-						jobs that keep moving, imports that survive messy data, and
-						infrastructure that makes complex systems practical for teams.
-					</p>
+					<p className="hero-lead">{hero.lead}</p>
+					<p className="hero-stack">{hero.stack.join(" · ")}</p>
+					<p className="hero-support">{hero.intro}</p>
 				</div>
 
 				<div className="hero-meta" aria-label="Profile metadata">
@@ -127,11 +94,7 @@ export default function HeroSection({ hero, mobileMeta, navItems = [] }) {
 					))}
 				</div>
 
-				<div className="hero-links" aria-label="Contact links">
-					{hero.links.map((link) => (
-						<HeroLink key={link.label} {...link} />
-					))}
-				</div>
+				<HeroActions />
 			</div>
 
 			<div className="hero-mobile" aria-labelledby="hero-mobile-title">
@@ -168,37 +131,35 @@ export default function HeroSection({ hero, mobileMeta, navItems = [] }) {
 					</div>
 				) : null}
 
-				<p className="hero-mobile-kicker">BACKEND SPECIALIST / 5+ YEARS</p>
+				<p className="hero-mobile-kicker">{hero.kicker.toUpperCase()}</p>
 
 				<div className="hero-mobile-heading">
 					<h1 id="hero-mobile-title">{hero.name}</h1>
 					<p>{hero.role}</p>
 				</div>
 
-				<p className="hero-mobile-lead">{hero.mobileLead ?? hero.lead}</p>
+				<p className="hero-mobile-lead">{hero.lead}</p>
+				<p className="hero-stack">{hero.stack.join(" · ")}</p>
+				<HeroActions mobile />
 
-				<a className="hero-mobile-cta" href="/#projects">
-					<span>VIEW PROJECTS</span>
-					<span aria-hidden="true">-&gt;</span>
-				</a>
+				<div className="hero-mobile-portrait" role="img" aria-label="Portrait of Thar Htoo" />
 
-				<img
-					className="hero-mobile-portrait"
-					src="/th_profile.webp"
-					alt="Portrait of Thar Htoo"
-					loading="lazy"
-					decoding="async"
-					fetchPriority="low"
-				/>
-
-				<div className="hero-mobile-meta" aria-label="Mobile profile metadata">
-					{mobileMeta.map((item) => (
+				<div className="hero-mobile-meta" aria-label="Profile metadata">
+					{hero.meta.map((item) => (
 						<div key={item} className="hero-mobile-meta-row">
 							{item}
 						</div>
 					))}
 				</div>
 			</div>
+			<dl className="professional-highlights" aria-label="Professional highlights">
+				{portfolioContent.highlights.map(([value, label]) => (
+					<div key={label}>
+						<dt>{label}</dt>
+						<dd>{value}</dd>
+					</div>
+				))}
+			</dl>
 		</section>
 	);
 }

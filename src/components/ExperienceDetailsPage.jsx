@@ -1,9 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import ContactSection from "./ContactSection.jsx";
+import DetailBreadcrumbs from "./DetailBreadcrumbs.jsx";
+import { setPageMetadata } from "../pageMetadata.js";
 import ThemeToggle from "./ThemeToggle.jsx";
 import {
 	experienceCompanyLinks,
 	experienceDetailContext,
+	experienceProjects,
+	portfolioContent,
 	resumeExperienceDetails,
 } from "../content.js";
 
@@ -21,7 +25,7 @@ function ExperienceDetailsNav({ isScrolled }) {
 	return (
 		<nav className="hero-nav hero-nav--detail" aria-label="Experience details navigation" data-scrolled={isScrolled}>
 			<a className="hero-wordmark" href="/">
-				THAR HTOO / BACKEND
+				THAR HTOO
 			</a>
 			<div className="hero-nav-links">
 				{detailNav.map((item) => (
@@ -29,6 +33,7 @@ function ExperienceDetailsNav({ isScrolled }) {
 						{item.toUpperCase()}
 					</a>
 				))}
+				<a href={portfolioContent.cv.href} download>{portfolioContent.cv.label.toUpperCase()}</a>
 				<ThemeToggle />
 			</div>
 		</nav>
@@ -43,6 +48,7 @@ function ExperienceDetailsMobileHeader({ isMenuOpen, onToggle }) {
 					THAR HTOO
 				</a>
 				<div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+					<a className="detail-mobile-cv" href={portfolioContent.cv.href} download>{portfolioContent.cv.label.toUpperCase()}</a>
 					<ThemeToggle />
 					<button
 						aria-controls="experience-details-mobile-menu"
@@ -94,6 +100,7 @@ function ExperienceIndex({
 				return (
 					<button
 						className="experience-details-index-row"
+						aria-current={isActive ? "page" : undefined}
 						data-active={isActive}
 						key={role.number}
 						onClick={() => onSelect(role.number)}
@@ -120,8 +127,7 @@ function ExperienceIndex({
 	);
 }
 
-function ExperienceCase({ mobile = false, role }) {
-	const overview = mobile ? role.mobileOverview ?? role.overview : role.overview;
+function ExperienceCase({ mobile = false, role, headingRef }) {
 	const responsibilities = mobile
 		? role.mobileResponsibilities ?? role.responsibilities
 		: role.responsibilities;
@@ -136,7 +142,7 @@ function ExperienceCase({ mobile = false, role }) {
 			<div className="experience-details-case-header">
 				<p>{role.number}</p>
 				<div>
-					<h2>{role.title}</h2>
+					<h2 ref={headingRef} tabIndex={mobile ? -1 : undefined}>{role.title}</h2>
 					{experienceCompanyLinks[role.company] ? (
 						<a
 							className="experience-details-company-link"
@@ -160,21 +166,27 @@ function ExperienceCase({ mobile = false, role }) {
 			</div>
 
 			<div className="experience-details-case-block">
-				<p className="experience-details-case-label">OVERVIEW</p>
-				<p className="experience-details-overview">{overview}</p>
-			</div>
-
-			<div className="experience-details-case-block">
-				<p className="experience-details-case-label">RESPONSIBILITIES</p>
+				<h3 className="experience-details-case-label">Contributions</h3>
 				<ul className="experience-details-responsibilities">
 					{responsibilities.map((item, idx) => (
-						<li key={`${role.number}-resp-${idx}`}>- {item}</li>
+						<li key={`${role.number}-resp-${idx}`}>{item}</li>
 					))}
 				</ul>
 			</div>
 
+			{experienceProjects[role.company] && (
+				<div className="experience-details-case-block">
+					<h3 className="experience-details-case-label">Selected projects</h3>
+					<ul className="experience-project-links">
+						{experienceProjects[role.company].map(({ id, label }) => (
+							<li key={id}><a href={`/project-details/${id}`}>{label} →</a></li>
+						))}
+					</ul>
+				</div>
+			)}
+
 			<div className="experience-details-case-block">
-				<p className="experience-details-case-label">TOOLS AND CONTEXT</p>
+				<h3 className="experience-details-case-label">Technologies</h3>
 				<p className="experience-details-tools">{tools}</p>
 			</div>
 		</article>
@@ -197,6 +209,7 @@ export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
 	);
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isScrolled, setIsScrolled] = useState(false);
+	const mobileHeading = useRef(null);
 	const activeRole =
 		roles.find((role) => role.number === activeNumber) ?? roles[0];
 
@@ -219,7 +232,7 @@ export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
 
 	useEffect(() => {
 		if (!activeRole) return;
-		document.title = `${activeRole.title} — Experience | Thar Htoo`;
+		setPageMetadata(`${activeRole.title} — ${portfolioContent.pageTitle}`, activeRole.summary);
 	}, [activeRole]);
 
 	useEffect(() => {
@@ -262,22 +275,13 @@ export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
 		<>
 			<section
 				className="experience-details-page"
-				aria-labelledby="experience-details-title"
+				aria-label="Professional Experience"
 			>
 				<div className="experience-details-desktop">
 					<ExperienceDetailsNav isScrolled={isScrolled} />
 
-					<p className="experience-details-label">
-						EXPERIENCE DETAILS / ROLE ARCHIVE
-					</p>
-					<h1 id="experience-details-title">
-						Role history with context, not just titles.
-					</h1>
-					<p className="experience-details-intro">
-						A detailed view of the teams, responsibilities, delivery habits,
-						infrastructure work, and backend systems behind the portfolio
-						timeline.
-					</p>
+					<DetailBreadcrumbs section="Experience" current={activeRole?.company} />
+					<h1>Professional Experience</h1>
 					<div className="experience-details-content-rule" />
 
 					<ExperienceIndex
@@ -295,22 +299,18 @@ export default function ExperienceDetailsPage({ initialRoleNumber = "" }) {
 					/>
 
 					<div className="experience-details-mobile-hero">
-						<p className="experience-details-label">EXPERIENCE DETAILS</p>
-						<h1>Role history with context.</h1>
-						<p>
-							A mobile archive of the teams, responsibilities, infrastructure
-							work, and backend delivery habits behind the timeline.
-						</p>
+						<DetailBreadcrumbs section="Experience" current={activeRole?.company} />
+						<h1>Professional Experience</h1>
 					</div>
 
-					{activeRole ? <ExperienceCase mobile role={activeRole} /> : null}
+					{activeRole ? <ExperienceCase mobile role={activeRole} headingRef={mobileHeading} /> : null}
 					<ExperienceIndex
 						mobile
 						activeNumber={activeRole?.number}
 						roles={roles}
 						onSelect={(roleNumber) => {
 							setActiveNumber(roleNumber);
-							setIsMenuOpen(false);
+							requestAnimationFrame(() => mobileHeading.current?.focus());
 						}}
 					/>
 				</div>

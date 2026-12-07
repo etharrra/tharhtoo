@@ -2,8 +2,8 @@
 
 ## Contact Information
 
-* **Phone**: +959450042974, +66 804513385
-* **Email**: <iterdare.2977@gmail.com>
+* **Email**: <tharhtoo.developer@gmail.com>
+* **Phone**: +66 64 746 8125
 * **Website**: [tharhtoo.netlify.app](https://tharhtoo.netlify.app)
 * **Address**: Bangkok, Thailand
 * **LinkedIn**: [linkedin.com/in/etharrra](https://linkedin.com/in/etharrra)
@@ -13,31 +13,33 @@
 
 ## Profile
 
-Backend developer with 5+ years of experience designing and delivering production APIs, data-intensive workflows, and business applications. Specializes in **PHP/Laravel**, with additional experience in **JavaScript/Node.js**, **Python/FastAPI**, and **Go**. Primarily backend-focused, with the ability to deliver frontend work (**React/Next.js**, AI-assisted tooling) when projects require it.
+Senior Software Engineer with 6+ years of experience delivering production software for international clients. Specializes in **PHP/Laravel**, with hands-on experience in **Python/FastAPI**, **Node.js**, and **Go**. Builds production APIs, data pipelines, AI integrations, and full-stack features with **React** and **Next.js**.
 
 Built real-time streaming platforms, AI-assisted document and quotation workflows, and large-scale CSV ingestion pipelines. Experienced with **MySQL**, **PostgreSQL**, **Redis**, queues, WebSockets, SSE, Stripe, and Google APIs. Comfortable owning backend delivery end-to-end — architecture, testing, **AWS** deployment, CI/CD, background processing, and production operations. Has led a small development team, including task delegation, PR review, and delivery workflow.
 
 ## Skills
 
-* **Languages**: JavaScript, PHP, SQL, Go
-* **Frameworks**: Laravel, Symfony, Yii, PrestaShop, Node.js, Express.js, Strapi, Jquery, Gin, Go Fiber, Hugo
-* **Databases**: MySQL, MongoDB, Redis, SQLite, PostgreSQL
-* **DevOps/Tools**: AWS (EC2, Light Sail, Lambda, API Gateway, IAM), Nginx, Apache Supervisor, Shell Script
-* **Others**: WebSockets, PHPUnit, REST, GraphQL
+* **Backend Engineering**: PHP and Laravel (primary stack), Python, FastAPI, Node.js, Go, REST APIs, GraphQL
+* **Databases & Data Processing**: MySQL, PostgreSQL, Redis, MongoDB, SQL optimization, data ingestion
+* **AI Engineering & Integration**: Agentic AI workflows, LLM integration, structured outputs, OCR, OpenRouter, Groq
+* **Cloud & DevOps**: AWS, Azure (hands-on deployment and runtime configuration), Docker, GitHub Actions, Bitbucket Pipelines, GitLab CI/CD, Linux
+* **System Architecture**: Asynchronous processing, queues, WebSockets, SSE, MQTT, event-driven workflows
+* **Frontend Development**: React, Next.js, TypeScript, Livewire, Tailwind CSS, Filament
+* **Testing & Engineering Practices**: PHPUnit, PestPHP, automated testing, code reviews, Agile, Scrum
 
-## Professional Experiences
+## Professional Experience
 
 ### Backend Developer (Remote) at [High Ground](https://highground.life/)
 
 June 2025 – Present
 
-* **Backend Engineering**: Designed, developed, and maintained scalable backend systems, REST APIs, admin panels, and data workflows using Laravel, Filament, Livewire, PHP, Python, and FastAPI.
-
-* **Team Delivery**: Collaborated with project managers, product owners, QA engineers, and frontend/mobile developers in Scrum workflows to clarify requirements, resolve blockers, review implementations, and deliver production features.
-
-* **Agile Development & Collaboration**: Participated in a Scrum environment with daily stand-ups to align on plans and address blockers. Attended meetings to discuss features, bugs, and backlog planning. Tracked tasks and integrated QA feedback for quality code delivery, producing daily reports for project management and the CEO.
-
-* **Quality Assurance & Testing**: Ensured the robustness and reliability of backend solutions by implementing comprehensive testing strategies and participating in code reviews.
+* Designed and maintained production APIs, agentic AI workflows, and data pipelines using Laravel, Python, and FastAPI for international clients.
+* Improved an AI-assisted estimation and quotation platform by validating structured agent outputs, adding provider fallbacks, and preserving source evidence for human review.
+* Built APIs for a real-time streaming platform, including device validation, session tracking, live connection updates, and synchronization with an external streaming service.
+* Developed queued CSV and Excel imports and optimized SQL aggregation for an enterprise analytics platform. Added automated tests for API, import, and quotation workflows.
+* Worked with frontend and backend engineers, QA, project managers, and product owners to clarify requirements, coordinate integrations, and resolve issues before release.
+* Reviewed pull requests from peers and junior developers on selected backend tasks, with feedback on implementation, edge cases, and test coverage.
+* Participated in sprint planning, reviews, and retrospectives. Shared daily updates on completed work, upcoming tasks, and blockers.
 
 ### Backend Developer (Part-time, 2 months) at [ProHR Admin](https://prohrapp.com/)
 
@@ -51,7 +53,7 @@ April 2026 – June 2026
 
 December 2023 – June 2025 (Hong Kong)
 
-* **Developed and maintained dynamic content management systems** using **PHP, JavaScript, Node.js** **Laravel**, **Strapi**, and **Yii** frameworks, delivering robust and scalable solutions that improved site performance and efficiency.
+* **Developed and maintained dynamic content management systems** using **PHP, JavaScript, Node.js**, **Laravel**, **Strapi**, and **Yii** frameworks, delivering robust and scalable solutions that improved site performance and efficiency.
 
 * **Client Projects**: Contributed to the development of CMS solutions for major global brands including **Qeelin**, **Shiseido**, **Serge Lutens**, **Issey Miyake**, and **Narciso Rodriguez**, enhancing their digital presence and content management capabilities.
 
@@ -66,7 +68,7 @@ December 2023 – June 2025 (Hong Kong)
 February 2023 – December 2023 (Bangkok, Thailand)
 
 * E-commerce Platform Development: **Developed and maintained** an e-commerce platform using **Prestashop 8.0**. **Implemented customized modules** for payment processing, tax calculations, and shipping functionalities, ensuring a **seamless user experience**.
-* Web Application Development with Automation: Developed a web application utilizing **Laravel**and **Roach PHP** to automate **hourly data scraping**. This project demonstrates proficiency in **data extraction**and **efficient scheduling**.
+* Web Application Development with Automation: Developed a web application utilizing **Laravel** and **Roach PHP** to automate **hourly data scraping**. This project demonstrates proficiency in **data extraction** and **efficient scheduling**.
 * Cross-functional Collaboration: **Collaborated effectively** with **cross-functional teams** to **identify and resolve technical website issues**. **Optimized website performance** and **implemented robust security protocols**, contributing to a **secure and efficient e-commerce platform**.
 * Quality Assurance and Documentation: Conducted thorough **quality assurance testing** to ensure the **highest standards** in **application functionality**. Maintained **comprehensive development documentation** for future reference, fostering knowledge transfer and ongoing maintenance.
 
@@ -76,7 +78,7 @@ June 2020 – February 2023 (Yangon, Myanmar)
 
 * Developed **comprehensive project specifications** and **documentation**, including **detailed flowcharts** to visualize **website processes** and **functionalities**.
 * Utilized **JavaScript**, **PHP**, **Laravel**, **Google App Script**, and **Excel VBA** to enhance website functionality and improve user experience by implementing new features and optimizing existing functionalities.
-* Played an active role in **testing**and **validating**website **functionalities**, conducting **rigorous testing** to identify and fix **bugs**, and ensuring adherence to **project specifications** and **quality standards**.
+* Played an active role in **testing** and **validating** website **functionalities**, conducting **rigorous testing** to identify and fix **bugs**, and ensuring adherence to **project specifications** and **quality standards**.
 * Generated daily project reports for the **Project Manager**, providing updates on **progress**, **challenges**, and **accomplishments**, and maintaining clear communication with the **project team** to ensure **alignment**and **timely project completion**.
 
 ## Projects
@@ -104,17 +106,6 @@ June 2020 – February 2023 (Yangon, Myanmar)
 * Maintained API documentation and Bitbucket CI/CD deployment pipelines while supporting B2B, B2C, CRM, client, host, and device-facing workflows.
 **Technologies**: **Laravel 12**, **PHP 8.2**, **Laravel Sanctum**, **MySQL**, **Filament 4**, **REST APIs**, **Server-Sent Events (SSE)**, **Laravel WebSockets**, **MQTT**, **Raspberry Pi**, **Redis**, **Stripe**, **Bitbucket Pipelines**.
 
-### Aidely (Receipt Scanner SaaS)
-
-**Objective**: Build a receipt-scanning SaaS that uses OCR and AI to extract structured receipt data, store receipt images in users' Google Drive, and write organized records to Google Sheets.
-**My Role**:
-
-* Owned backend integrations for Google OAuth, Google Drive and Sheets APIs, Google Cloud Vision OCR, and Groq-based receipt parsing with rule-based fallbacks.
-* Implemented receipt history, duplicate detection, user-specific spreadsheet management, usage limits, and billing workflows.
-* Integrated Stripe subscriptions and pay-as-you-go credit purchases, including checkout, customer portal, webhook synchronization, plan changes, cancellations, failed renewals, and refunds.
-* Established GitLab CI/CD pipelines with automated tests and Prisma generation, plus separate staging and production deployments with database migrations and PM2 process management.
-**Technologies**: **Next.js 16**, **TypeScript**, **React 19**, **Prisma**, **MySQL**, **NextAuth**, **Google OAuth**, **Google Drive API**, **Google Sheets API**, **Google Cloud Vision**, **Groq**, **Stripe**, **GitLab CI/CD**, **PM2**.
-
 ### Scalable CSV Ingestion and Processing Platform
 
 **Objective**: Build a resilient ingestion pipeline for processing large CSV datasets, including imports with more than one million records.
@@ -126,19 +117,18 @@ June 2020 – February 2023 (Yangon, Myanmar)
 * Added Redis-backed Laravel Horizon queues and WebSocket events for live upload progress, completion, and failure updates in the browser.
 * Added Docker-based development setup and CI automation for environment setup and test execution.
 **Technologies**: **Laravel 10**, **PHP 8.3**, **MySQL 8**, **Redis**, **Laravel Horizon**, **AWS S3**, **Amazon SQS**, **Laravel WebSockets**, **Docker**, **GitHub Actions**.
-[Link](http://github.com/etharrra/csv-upload)
+[Link](https://github.com/etharrra/csv-upload)
 
-### iPad Analytics CMS for US Pharmacy Company
+### Aidely (Receipt Scanner SaaS)
 
-**Objective**: Build a Laravel-based analytics CMS and API platform powering an internal iPad application for a large US pharmacy company.
+**Objective**: Build a receipt-scanning SaaS that uses OCR and AI to extract structured receipt data, store receipt images in users' Google Drive, and write organized records to Google Sheets.
 **My Role**:
 
-* Designed and implemented the Filament admin portal, relational data models, and authenticated REST APIs consumed by the iPad app.
-* Built validated CSV/XLSX ingestion and export workflows using staged tables, chunked background jobs, bulk database operations, file tracking, and user notifications.
-* Implemented SSO token exchange with Laravel Sanctum, optimized SQL aggregation endpoints for chart data, and scheduled synchronization jobs.
-* Created reusable import/export components and automated feature tests for API, calculation, and file workflows.
-* Maintained Docker/Azure runtime configuration and GitHub Actions deployment workflows for staging and production.
-**Technologies**: **Laravel 12**, **PHP 8.2**, **Filament 3**, **Laravel Sanctum**, **MySQL**, **Maatwebsite Excel**, **Redis/Predis**, **REST APIs**, **PestPHP**, **GitHub Actions**, **Azure**.
+* Owned backend integrations for Google OAuth, Google Drive and Sheets APIs, Google Cloud Vision OCR, and Groq-based receipt parsing with rule-based fallbacks.
+* Implemented receipt history, duplicate detection, user-specific spreadsheet management, usage limits, and billing workflows.
+* Integrated Stripe subscriptions and pay-as-you-go credit purchases, including checkout, customer portal, webhook synchronization, plan changes, cancellations, failed renewals, and refunds.
+* Established GitLab CI/CD pipelines with automated tests and Prisma generation, plus separate staging and production deployments with database migrations and PM2 process management.
+**Technologies**: **Next.js 16**, **TypeScript**, **React 19**, **Prisma**, **MySQL**, **NextAuth**, **Google OAuth**, **Google Drive API**, **Google Sheets API**, **Google Cloud Vision**, **Groq**, **Stripe**, **GitLab CI/CD**, **PM2**.
 
 ### ProHR Admin — Multi-tenant HR Management Platform
 
@@ -152,6 +142,18 @@ June 2020 – February 2023 (Yangon, Myanmar)
 * Added automated tests and performance coverage for key payroll, timesheet, attendance, and approval workflows.
 **Technologies**: **Laravel 12**, **PHP 8.2**, **Blade**, **jQuery**, **MySQL**, **Spatie Laravel Permission**, **Laravel Sanctum**, **Laravel Excel**, **Redis**, **GitHub Actions**, **AWS Lightsail**, **Nginx**, **PHP-FPM**, **Vite**.
 
+### iPad Analytics CMS for US Pharmacy Company
+
+**Objective**: Build a Laravel-based analytics CMS and API platform powering an internal iPad application for a large US pharmacy company.
+**My Role**:
+
+* Designed and implemented the Filament admin portal, relational data models, and authenticated REST APIs consumed by the iPad app.
+* Built validated CSV/XLSX ingestion and export workflows using staged tables, chunked background jobs, bulk database operations, file tracking, and user notifications.
+* Implemented SSO token exchange with Laravel Sanctum, optimized SQL aggregation endpoints for chart data, and scheduled synchronization jobs.
+* Created reusable import/export components and automated feature tests for API, calculation, and file workflows.
+* Maintained Docker/Azure runtime configuration and GitHub Actions deployment workflows for staging and production.
+**Technologies**: **Laravel 12**, **PHP 8.2**, **Filament 3**, **Laravel Sanctum**, **MySQL**, **Maatwebsite Excel**, **Redis/Predis**, **REST APIs**, **PestPHP**, **GitHub Actions**, **Azure**.
+
 ### MySkinRecipes E-commerce Platform Migration
 
 **Objective**: Migration of MySkinRecipes' e-commerce platform to PrestaShop 8.0, significantly enhancing functionality and user experience.
@@ -161,7 +163,7 @@ June 2020 – February 2023 (Yangon, Myanmar)
 * Integrated Stripe for secure payments and built product search, contact form, order history, and product review functionality.
 * Created data migration scripts to support the transition from the previous e-commerce database.
 **Technologies**: **PrestaShop**, **PHP**, **MySQL**, **Redis**, **Symfony Framework**, **MySQL**, **Twig Template Engine (or Smarty Templates)**, and **TypeScript**
-[Link](http://www.myskinrecipes.com/shop)
+[Link](https://www.myskinrecipes.com/shop)
 
 ## Education
 
@@ -184,4 +186,4 @@ December 2015 – December 2019 (Yangon, Myanmar)
 ## Languages
 
 * English: [C2 Proficient](https://cert.efset.org/6QWhJ9)
-* Japanese: N4 Passed
+* Japanese: JLPT N4 (passed)

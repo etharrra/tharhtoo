@@ -1,40 +1,4 @@
-import { featuredProjectIds } from "../content.js";
-
-const projectLedger = [
-	{
-		id: featuredProjectIds.signatureFitout,
-		client: "Signature Fitout",
-		title: "AI-Assisted Fitout Estimation",
-		summary:
-			"Document ingestion, agent workflow checkpoints, source-grounded scope extraction, pricing, and quotation delivery.",
-		outcome: "Made complex fitout estimation more traceable, reviewable, and resilient.",
-		stack: "Laravel / Livewire / Python / FastAPI / PostgreSQL",
-		highlights: ["agent workflow", "source evidence", "quotation delivery"],
-		tone: "bronze"
-	},
-	{
-		id: featuredProjectIds.streamingServiceBackend,
-		client: "Korean Meditech",
-		title: "Streaming Service Backend",
-		summary:
-			"Laravel system-of-record and API layer for real-time host-client streaming, device validation, and analytics.",
-		outcome: "Connected CRM, B2C apps, and Raspberry Pi devices through scalable APIs and live sync.",
-		stack: "Laravel / MySQL / Redis / MQTT / SSE / Stripe",
-		highlights: ["host-client streaming", "device validation", "analytics"],
-		tone: "slate"
-	},
-	{
-		id: featuredProjectIds.aidely,
-		client: "Aidely",
-		title: "Receipt Scanner SaaS",
-		summary:
-			"OCR and AI receipt parsing with Google Drive, Google Sheets, usage limits, duplicate detection, and Stripe billing.",
-		outcome: "Connected document extraction to organized records and dependable SaaS operations.",
-		stack: "Next.js / TypeScript / Prisma / Google APIs / Stripe",
-		highlights: ["OCR and AI", "Google integrations", "billing workflows"],
-		tone: "bronze"
-	}
-];
+import { projectLedger } from "../content.js";
 
 function ProjectHighlights({ highlights }) {
 	return (
@@ -96,19 +60,11 @@ function ProjectLedgerCard({ project, index }) {
 
 export default function ProjectLedgerSection() {
 	return (
-		<section className="project-ledger" id="projects" aria-labelledby="projects-title">
+		<section className="project-ledger" id="projects" aria-label="Selected Engineering Projects">
 			<div className="project-ledger-desktop">
 				<header className="project-ledger-header">
-					<h2 id="projects-title">Backend project ledger.</h2>
-					<p>
-						A compact history of the roles, systems, and team contexts behind
-						the work.
-						<br />
-						<br />
-						<a href={`/project-details/${featuredProjectIds.signatureFitout}`}>
-							VIEW PROJECT DETAILS -&gt;
-						</a>
-					</p>
+					<h2>Selected Engineering Projects</h2>
+					<p><a href="/project-details">VIEW ALL CASE STUDIES →</a></p>
 				</header>
 
 				<div className="project-ledger-table">
@@ -123,14 +79,9 @@ export default function ProjectLedgerSection() {
 			</div>
 
 			<div className="project-ledger-mobile">
-				<p className="project-mobile-label">SELECTED PROJECTS / LEDGER</p>
-				<h2 id="projects-mobile-title">Backend project ledger.</h2>
+				<h2>Selected Engineering Projects</h2>
 				<p className="project-mobile-note">
-					The same proof-first structure adapted for mobile scanning.
-					<br />
-					<a href={`/project-details/${featuredProjectIds.signatureFitout}`}>
-						VIEW PROJECT DETAILS -&gt;
-					</a>
+					<a href="/project-details">VIEW ALL CASE STUDIES →</a>
 				</p>
 
 				<div className="project-card-list">

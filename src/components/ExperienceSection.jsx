@@ -1,21 +1,8 @@
 import { resumeExperienceDetails } from "../content.js";
 
-// ponytail: ledger is cleaner with year-only first period; detail keeps full dual
-function toLedgerDates(period) {
-	const first = period.split(" / ")[0].trim();
-	const years = first.match(/\b(19|20)\d{2}\b/g);
-	if (!years) return first;
-	if (first.includes("Present") && years.length >= 1) return `${years[0]} - Present`;
-	if (years.length >= 2) {
-		if (years[0] === years[1]) return years[0];
-		return `${years[0]} - ${years[1]}`;
-	}
-	return years[0];
-}
-
 const experienceRoles = resumeExperienceDetails.map((entry) => ({
 	number: entry.number,
-	dates: toLedgerDates(entry.period),
+	dates: entry.period.replace(/ \([^)]*\)/g, ""),
 	company: entry.company,
 	title: entry.role,
 	impact: entry.summary || entry.overview || entry.responsibilities[0] || "",
@@ -50,16 +37,12 @@ export default function ExperienceSection() {
 		<section
 			className="experience-section"
 			id="experience"
-			aria-labelledby="experience-title"
+			aria-label="Professional Experience"
 		>
 			<div className="experience-desktop">
 				<header className="experience-header">
-					<h2 id="experience-title">Experience</h2>
+					<h2>Professional Experience</h2>
 					<p>
-						A compact history of the roles, systems, and team contexts behind
-						the work.
-						<br />
-						<br />
 						<a href="/experience-details/01">VIEW EXPERIENCE DETAILS -&gt;</a>
 					</p>
 				</header>
@@ -72,11 +55,8 @@ export default function ExperienceSection() {
 			</div>
 
 			<div className="experience-mobile">
-				<h2>Experience</h2>
-				<p className="experience-mobile-intro">
-					Career context with the useful parts kept visible: role, dates,
-					company, and the kind of backend work delivered.
-				</p>
+				<h2>Professional Experience</h2>
+
 				<a className="experience-mobile-link" href="/experience-details/01">
 					<span>VIEW EXPERIENCE DETAILS</span>
 					<span aria-hidden="true">-&gt;</span>
