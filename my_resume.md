@@ -13,7 +13,7 @@
 
 ## Profile
 
-Senior Software Engineer with 6+ years of experience delivering production software for international clients. Specializes in **PHP/Laravel**, with hands-on experience in **Python/FastAPI**, **Node.js**, and **Go**. Builds production APIs, data pipelines, AI integrations, and full-stack features with **React** and **Next.js**.
+Sr. Software Engineer with 6+ years of experience delivering production software for international clients. Specializes in **PHP/Laravel**, with hands-on experience in **Python/FastAPI**, **Node.js**, and **Go**. Builds production APIs, data pipelines, AI integrations, and full-stack features with **React** and **Next.js**.
 
 Built real-time streaming platforms, AI-assisted document and quotation workflows, and large-scale CSV ingestion pipelines. Experienced with **MySQL**, **PostgreSQL**, **Redis**, queues, WebSockets, SSE, Stripe, and Google APIs. Comfortable owning backend delivery end-to-end — architecture, testing, **AWS** deployment, CI/CD, background processing, and production operations. Has led a small development team, including task delegation, PR review, and delivery workflow.
 
@@ -41,7 +41,7 @@ June 2025 – Present
 * Reviewed pull requests from peers and junior developers on selected backend tasks, with feedback on implementation, edge cases, and test coverage.
 * Participated in sprint planning, reviews, and retrospectives. Shared daily updates on completed work, upcoming tasks, and blockers.
 
-### Backend Developer (Part-time, 2 months) at [ProHR Admin](https://prohrapp.com/)
+### Backend Developer (Part-time) at [ProHR Admin](https://prohrapp.com/)
 
 April 2026 – June 2026
 
@@ -67,12 +67,12 @@ December 2023 – June 2025 (Hong Kong)
 
 February 2023 – December 2023 (Bangkok, Thailand)
 
-* E-commerce Platform Development: **Developed and maintained** an e-commerce platform using **Prestashop 8.0**. **Implemented customized modules** for payment processing, tax calculations, and shipping functionalities, ensuring a **seamless user experience**.
+* E-commerce Platform Development: **Developed and maintained** an e-commerce platform using **PrestaShop 8.0**. **Implemented customized modules** for payment processing, tax calculations, and shipping functionalities, ensuring a **seamless user experience**.
 * Web Application Development with Automation: Developed a web application utilizing **Laravel** and **Roach PHP** to automate **hourly data scraping**. This project demonstrates proficiency in **data extraction** and **efficient scheduling**.
 * Cross-functional Collaboration: **Collaborated effectively** with **cross-functional teams** to **identify and resolve technical website issues**. **Optimized website performance** and **implemented robust security protocols**, contributing to a **secure and efficient e-commerce platform**.
 * Quality Assurance and Documentation: Conducted thorough **quality assurance testing** to ensure the **highest standards** in **application functionality**. Maintained **comprehensive development documentation** for future reference, fostering knowledge transfer and ongoing maintenance.
 
-### Web Developer (Hybrid) at Brain Myanmar Co.,Ltd
+### Web Developer (Hybrid) at Brain Myanmar Co., Ltd.
 
 June 2020 – February 2023 (Yangon, Myanmar)
 
@@ -186,4 +186,4 @@ December 2015 – December 2019 (Yangon, Myanmar)
 ## Languages
 
 * English: [C2 Proficient](https://cert.efset.org/6QWhJ9)
-* Japanese: JLPT N4 (passed)
+* Japanese — JLPT N4 Passed

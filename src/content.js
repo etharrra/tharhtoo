@@ -284,7 +284,7 @@ export const portfolioContent = {
     name: "Thar Htoo",
     role: "Sr. Software Engineer",
     kicker: "Sr. Software Engineer / 6+ years of experience",
-    lead: "I build full-stack applications, backend systems, and production APIs.",
+    lead: "I build scalable backend systems, full-stack applications, and AI-powered software solutions.",
     stack: ["PHP", "Laravel", "Python", "FastAPI", "Node.js", "PostgreSQL", "AWS"],
     intro: "I deliver production software for international clients, from system architecture and development through deployment and operations.",
     meta: ["Bangkok, Thailand", "Open to opportunities"],
@@ -306,7 +306,7 @@ export const portfolioContent = {
       ["Backend", "PHP, Laravel, Python, FastAPI, Node.js, Go"],
       ["Frontend & data", "React, Next.js, PostgreSQL, MySQL, Redis"],
       ["Cloud delivery", "AWS, Docker, CI/CD"],
-      ["Languages", "English C2 · Japanese JLPT N4"],
+      ["Languages", "English C2 · Japanese — JLPT N4 Passed"],
     ],
     education: [
       { school: "University of West Yangon", meta: "Bachelor of Arts in English / 2015–2019" },
@@ -324,6 +324,7 @@ export const portfolioContent = {
     ["frameworks", "React, Next.js, Laravel, FastAPI, Node.js"],
     ["data", "PostgreSQL, MySQL, Redis, MongoDB"],
     ["ops", "AWS, Docker, CI/CD"],
+    ["AI coding tools", "Codex, Claude"],
   ],
   skills: [
     ["Full-Stack Development", "PHP, Laravel, Python, FastAPI, Node.js, Go, REST APIs, GraphQL, React, Next.js, TypeScript, Livewire, Tailwind CSS, Filament"],

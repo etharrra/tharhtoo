@@ -1,0 +1,16 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:tharhtoo:portfolio-guide",
+      "displayName": "Thar Htoo Portfolio Guide",
+      "description": "Find case studies, professional experience, technical skills, and the downloadable CV.",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://tharhtoo.netlify.app/skills/portfolio-guide/SKILL.md",
+      "representativeQueries": [
+        "Which projects demonstrate Thar Htoo's backend engineering experience?",
+        "Where can I find Thar Htoo's CV?"
+      ]
+    }
+  ]
+}

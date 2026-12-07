@@ -1,0 +1,17 @@
+# Thar Htoo
+
+> Portfolio of Thar Htoo, a Sr. Software Engineer in Bangkok with 6+ years of experience building backend systems, full-stack applications, and AI-powered software.
+
+## Portfolio
+
+- [Homepage](/): Profile, technical toolkit, and contact links.
+- [Project case studies](/project-details): Engineering and personal projects.
+- [Professional experience](/experience-details/01): High Ground and earlier roles.
+- [Download CV](/thar-htoo-cv.pdf): Résumé in PDF format.
+
+## Selected case studies
+
+- [Signature Fitout](/project-details/signature-fitout-ai-quotation-platform): AI-assisted fitout estimation and quotation.
+- [Streaming service backend](/project-details/streaming-service-backend): APIs and live synchronization for a meditech streaming platform.
+- [Scalable CSV ingestion](/project-details/scalable-csv-ingestion-and-processing-platform): Queued imports with live progress.
+- [Aidely](/project-details/aidely-receipt-scanner-saas): Receipt extraction and SaaS integrations.
